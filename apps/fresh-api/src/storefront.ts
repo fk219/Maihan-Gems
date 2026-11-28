@@ -8,7 +8,7 @@ const GEM_COLUMNS = `g.ref, g.slug, g.name, g.kind, g.weight_ct, g.price_amount,
   c.name AS colour, o.name AS origin, s.name AS shape, cl.name AS clarity`;
 
 export async function listGemstones(client: AnyClient, q: URLSearchParams) {
-  const where: string[] = [`g.status <> 'ARCHIVED'`];
+  const where: string[] = [`g.status IN ('ACTIVE','SOLD')`];
   const params: unknown[] = [];
   const add = (col: string, key: string, cast = ''): void => {
     const v = q.get(key);
@@ -83,7 +83,7 @@ export async function gemstoneDetail(client: AnyClient, ref: string) {
      LEFT JOIN fresh.gemstone_origins o ON o.id = g.origin_id
      LEFT JOIN fresh.shapes s ON s.id = g.shape_id
      LEFT JOIN fresh.clarities cl ON cl.id = g.clarity_id
-     WHERE (g.ref = upper($1) OR g.slug = lower($1)) AND g.status <> 'ARCHIVED'`,
+     WHERE (g.ref = upper($1) OR g.slug = lower($1)) AND g.status IN ('ACTIVE','SOLD')`,
     [ref],
   );
   if (!rows[0]) return null;
@@ -118,7 +118,7 @@ export async function gemstoneDetail(client: AnyClient, ref: string) {
 
 export async function listProducts(client: AnyClient, q: URLSearchParams) {
   const where: string[] = [
-    `p.status <> 'ARCHIVED'`,
+    `p.status IN ('ACTIVE','SOLD')`,
     `(p.kind <> 'CONFIGURED' OR g.status IS NULL OR g.status NOT IN ('SOLD','ARCHIVED'))`,
   ];
   const params: unknown[] = [];
@@ -163,7 +163,7 @@ export async function productDetail(client: AnyClient, ref: string) {
      LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
      LEFT JOIN fresh.settings s ON s.id = p.setting_id
      LEFT JOIN fresh.gemstones g ON g.id = p.gemstone_id
-     WHERE p.ref = $1 AND p.status <> 'ARCHIVED'`,
+     WHERE p.ref = $1 AND p.status IN ('ACTIVE','SOLD')`,
     [ref.toUpperCase()],
   );
   if (!rows[0]) return null;
@@ -309,7 +309,7 @@ export async function varietiesWithCounts(client: AnyClient) {
             count(g.id)::int AS stones
      FROM fresh.gemstone_varieties v
      JOIN fresh.gemstone_families f ON f.id = v.family_id
-     LEFT JOIN fresh.gemstones g ON g.variety_id = v.id AND g.status <> 'ARCHIVED'
+     LEFT JOIN fresh.gemstones g ON g.variety_id = v.id AND g.status IN ('ACTIVE','SOLD')
      GROUP BY v.id, v.code, v.slug, v.name, v.species, f.code, f.name
      ORDER BY stones DESC, v.name`,
   );
@@ -322,7 +322,7 @@ export async function familiesWithCounts(client: AnyClient) {
             count(g.id)::int AS stones
      FROM fresh.gemstone_families f
      JOIN fresh.gemstone_varieties v ON v.family_id = f.id
-     LEFT JOIN fresh.gemstones g ON g.variety_id = v.id AND g.status <> 'ARCHIVED'
+     LEFT JOIN fresh.gemstones g ON g.variety_id = v.id AND g.status IN ('ACTIVE','SOLD')
      GROUP BY f.id, f.code, f.name, f.description ORDER BY f.sort`,
   );
   return { count: rows.length, items: rows };
@@ -330,9 +330,9 @@ export async function familiesWithCounts(client: AnyClient) {
 
 
 const EXISTS_QUERIES: Record<string, string> = {
-  gemstone: `SELECT 1 FROM fresh.gemstones WHERE (slug = $1 OR ref = upper($1)) AND status <> 'ARCHIVED' LIMIT 1`,
+  gemstone: `SELECT 1 FROM fresh.gemstones WHERE (slug = $1 OR ref = upper($1)) AND status IN ('ACTIVE','SOLD') LIMIT 1`,
   setting: `SELECT 1 FROM fresh.settings WHERE (slug = $1 OR ref = $1) AND status <> 'ARCHIVED' LIMIT 1`,
-  product: `SELECT 1 FROM fresh.products WHERE (slug = $1 OR ref = $1) AND status <> 'ARCHIVED' LIMIT 1`,
+  product: `SELECT 1 FROM fresh.products WHERE (slug = $1 OR ref = $1) AND status IN ('ACTIVE','SOLD') LIMIT 1`,
   variety: `SELECT 1 FROM fresh.gemstone_varieties WHERE slug = $1 OR code = upper($1) LIMIT 1`,
   configuration: `SELECT 1 FROM fresh.configurations WHERE code = $1 LIMIT 1`,
 };
@@ -352,9 +352,9 @@ export async function catalogueExists(client: AnyClient, kind: string, key: stri
 
 
 const SITEMAP_KINDS: Record<string, { table: string; column: string; where: string }> = {
-  gemstone: { table: 'fresh.gemstones', column: 'slug', where: `status <> 'ARCHIVED' AND kind = 'SINGLE'` },
+  gemstone: { table: 'fresh.gemstones', column: 'slug', where: `status IN ('ACTIVE','SOLD') AND kind = 'SINGLE'` },
   setting: { table: 'fresh.settings', column: 'ref', where: `status <> 'ARCHIVED'` },
-  product: { table: 'fresh.products', column: 'slug', where: `status <> 'ARCHIVED'` },
+  product: { table: 'fresh.products', column: 'slug', where: `status IN ('ACTIVE','SOLD')` },
   variety: { table: 'fresh.gemstone_varieties', column: 'slug', where: 'true' },
 };
 

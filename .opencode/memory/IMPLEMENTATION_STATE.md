@@ -1743,3 +1743,26 @@ sellability columns/tables exist. The database also hosts the legacy 88-table
 DB-backed suite now passes **55/55** against this database, with no catalogue,
 vendor, submission or counter rows left behind. No vendor inventory has been
 imported yet.
+
+**2026-11-28 VENDOR CATALOGUE IMPORT — COMMITTED.** The batched importer ran
+`--apply` against Neon `maihan_dev` and committed 8,041 catalogue rows after the
+full `--check` and post-commit SQL verification passed.
+
+- Vendors: Starlanka `V-TH-001`, Gemstock `V-TH-002`, both ACTIVE + onboarding APPROVED.
+- Catalogue: 7,756 gemstones (6,893 singles, 863 pairs), 285 products (277 SETs, 8 READY_MADE).
+- Vendor split: Starlanka 5,301 gemstones; Gemstock 2,455 gemstones + 285 products.
+- Status: 6,384 DRAFT (in stock), 1,657 SOLD; prices 5,914 fixed / 1,626 historical / 501 on request.
+- Supporting rows: 774 set members, 7,540 price-history rows, 8,041 APPROVED submissions, 3 REJECTED submissions.
+- Rejected and preserved: `GS-8304` (no determinable variety), `SL-PA1687` and `SL-ST2287` (source page empty).
+- Code counters: 91 scopes; 88 varieties / 42 aliases.
+- No media or certificate rows yet: 35,618 source image URLs, 6,604 video URLs,
+  892 lab claims and 665 certificate images remain in the vendor payloads.
+- Public catalogue queries now expose only `ACTIVE`/`SOLD`; DRAFT in-stock rows are
+  hidden until review/activation.
+- Post-import suite: 55/55 tests pass; independent `tools/vendor-import/verify-first-load.sql` PASS.
+- MCPs: Cloudflare connected (OAuth), Neon connected (OAuth, read/write).
+- R2: not enabled yet; Cloudflare requires the account owner to complete the R2
+  subscription billing form. Public/private bucket creation is waiting on that step.
+
+Next: activate reviewed in-stock rows; complete R2 billing; create
+`maihan-gems-public` / `maihan-gems-private`; run the media ingest.
