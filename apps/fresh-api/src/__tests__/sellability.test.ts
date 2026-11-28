@@ -82,9 +82,9 @@ describeDb('catalogue sellability', () => {
       expect(line.rows[0]).toMatchObject({
         product_id: null,
         configuration_id: null,
-        gemstone_id: Number(gem.rows[0]!.id),
         code_snapshot: ref,
       });
+      expect(Number(line.rows[0]!.gemstone_id)).toBe(Number(gem.rows[0]!.id));
 
       await payOrder(c as never, order.order_number);
       const sold = await c.query(`SELECT status FROM fresh.gemstones WHERE id = $1`, [gem.rows[0]!.id]);

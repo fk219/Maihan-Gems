@@ -36,9 +36,10 @@ CREATE TABLE IF NOT EXISTS fresh.email_outbox (
 CREATE INDEX IF NOT EXISTS email_outbox_state_idx ON fresh.email_outbox (state, created_at);
 
 -- Search quality: trigram indexes for settings and variety names.
-CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA fresh;
-CREATE INDEX IF NOT EXISTS settings_name_trgm_idx ON fresh.settings USING gin (name fresh.gin_trgm_ops);
-CREATE INDEX IF NOT EXISTS settings_slug_trgm_idx ON fresh.settings USING gin (slug fresh.gin_trgm_ops);
-CREATE INDEX IF NOT EXISTS varieties_name_trgm_idx ON fresh.gemstone_varieties USING gin (name fresh.gin_trgm_ops);
+-- pg_trgm is shared from public (see 0010).
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+CREATE INDEX IF NOT EXISTS settings_name_trgm_idx ON fresh.settings USING gin (name public.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS settings_slug_trgm_idx ON fresh.settings USING gin (slug public.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS varieties_name_trgm_idx ON fresh.gemstone_varieties USING gin (name public.gin_trgm_ops);
 
 COMMIT;

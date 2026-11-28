@@ -50,6 +50,21 @@ describeDb('fresh schema integration', () => {
     }
   }
 
+  /** Use a seeded setting when present; otherwise create one for the test. */
+  async function testSettingId(c: pg.Client): Promise<number> {
+    const existing = await c.query(`SELECT id FROM fresh.settings ORDER BY id LIMIT 1`);
+    if (existing.rows[0]) return Number(existing.rows[0].id);
+    const jt = await c.query(`SELECT id FROM fresh.jewellery_types WHERE code = 'RING' LIMIT 1`);
+    const metal = await c.query(`SELECT id FROM fresh.metals ORDER BY id LIMIT 1`);
+    const n = String(Math.floor(100000 + Math.random() * 899999));
+    const created = await c.query(
+      `INSERT INTO fresh.settings (ref, slug, sku, name, design_code, jewellery_type_id, metal_id, currency, status)
+       VALUES ($1,$2,$1,'Integration Test Setting',$3,$4,$5,'USD','ACTIVE') RETURNING id`,
+      [`S-R-TST-HQ-${n}`, `integration-test-setting-${n}`, `TST${n}`, jt.rows[0]!.id, metal.rows[0]!.id],
+    );
+    return Number(created.rows[0]!.id);
+  }
+
   it('has the ordered migration chain and the reference vocabulary', async () => {
     const mig = await client.query<{ n: string }>('SELECT count(*)::text AS n FROM fresh.schema_migrations');
     expect(Number(mig.rows[0]!.n)).toBeGreaterThanOrEqual(24);
@@ -182,11 +197,11 @@ describeDb('fresh schema integration', () => {
       );
       const gemId = Number(gem.rows[0]!.id);
       const jt = await c.query(`SELECT id FROM fresh.jewellery_types LIMIT 1`);
-      const setting = await c.query(`SELECT id FROM fresh.settings LIMIT 1`);
+      const settingId = await testSettingId(c);
       const product = await c.query(
         `INSERT INTO fresh.products (ref, slug, name, jewellery_type_id, kind, setting_id, gemstone_id, currency, status)
          VALUES ($1,$2,'Cancel Test Piece',$3,'CONFIGURED',$4,$5,'USD','ACTIVE') RETURNING id`,
-        [`J-R-TST-HQ-${suffix}`, `cancel-test-piece-${suffix}`, jt.rows[0]!.id, setting.rows[0]!.id, gemId],
+        [`J-R-TST-HQ-${suffix}`, `cancel-test-piece-${suffix}`, jt.rows[0]!.id, settingId, gemId],
       );
       const productId = Number(product.rows[0]!.id);
       const number = `MG-2026-${suffix}`;
@@ -331,7 +346,7 @@ describeDb('fresh schema integration', () => {
 
   it('pages the sitemap by kind', async () => {
     const varieties = await sitemapPage(client, 'variety', 0, 10);
-    expect(varieties.total).toBe(86);
+    expect(varieties.total).toBe(88);
     expect(varieties.items).toHaveLength(10);
     const bad = await sitemapPage(client, 'nonsense', 0, 10);
     expect(bad.total).toBe(0);
@@ -444,8 +459,8 @@ describeDb('fresh schema integration', () => {
     await inRollback(async (c) => {
       const v = await c.query(`SELECT id FROM fresh.gemstone_varieties LIMIT 1`);
       const jt = await c.query(`SELECT id FROM fresh.jewellery_types LIMIT 1`);
-      const setting = await c.query(`SELECT id FROM fresh.settings LIMIT 1`);
       const suffix = String(Math.floor(100000 + Math.random() * 899999));
+      const settingId = await testSettingId(c);
       const gem = await c.query(
         `INSERT INTO fresh.gemstones (ref, slug, name, variety_id, kind, pieces, currency, quantity, status, origin_type)
          VALUES ($1,$2,'Configured Sync Stone',$3,'SINGLE',1,'USD',1,'ACTIVE','NATURAL') RETURNING id`,
@@ -454,7 +469,7 @@ describeDb('fresh schema integration', () => {
       const prod = await c.query(
         `INSERT INTO fresh.products (ref, slug, name, jewellery_type_id, kind, setting_id, gemstone_id, price_amount, currency, status)
          VALUES ($1,$2,'Configured Sync Piece',$3,'CONFIGURED',$4,$5,250,'USD','ACTIVE') RETURNING id`,
-        [`J-R-CFG-HQ-${suffix}`, `configured-sync-piece-${suffix}`, jt.rows[0]!.id, setting.rows[0]!.id, gem.rows[0]!.id],
+        [`J-R-CFG-HQ-${suffix}`, `configured-sync-piece-${suffix}`, jt.rows[0]!.id, settingId, gem.rows[0]!.id],
       );
       const cart = await getOrCreateCart(c as never, undefined);
       await addProductToCart(c as never, cart.token, `J-R-CFG-HQ-${suffix}`, 1);
@@ -480,9 +495,14 @@ describeDb('fresh schema integration', () => {
 
   it('enables TOTP and requires the second step at login', async () => {
     await inRollback(async (c) => {
-      const admin = await c.query(`SELECT id, email FROM fresh.admin_users ORDER BY id LIMIT 1`);
+      const n = String(Math.floor(100000 + Math.random() * 899999));
+      const email = `totp-int-${n}@test.example`;
+      const admin = await c.query(
+        `INSERT INTO fresh.admin_users (email, password_hash, name, role)
+         VALUES ($1,$2,'TOTP Test','ADMIN_SUPER') RETURNING id`,
+        [email, hashPassword('maihan-admin-dev')],
+      );
       const adminId = Number(admin.rows[0]!.id);
-      const email = String(admin.rows[0]!.email);
 
       const setup = await adminTotpSetup(c as never, adminId, email);
       const counter = Math.floor(Date.now() / 30_000);

@@ -8,8 +8,10 @@ ALTER TABLE fresh.customers      ADD COLUMN IF NOT EXISTS last_login_at timestam
 
 COMMIT;
 
--- Search quality: trigram index for fuzzy gemstone matching (owner: "search quality" follow-up)
-CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA fresh;
+-- Search quality: trigram index for fuzzy gemstone matching.
+-- The shared dev database carries pg_trgm in public; reuse it there so the
+-- fresh schema never moves the extension away from the legacy public schema.
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
-CREATE INDEX IF NOT EXISTS gemstones_name_trgm_idx ON fresh.gemstones USING gin (name fresh.gin_trgm_ops);
-CREATE INDEX IF NOT EXISTS gemstones_slug_trgm_idx ON fresh.gemstones USING gin (slug fresh.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS gemstones_name_trgm_idx ON fresh.gemstones USING gin (name public.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS gemstones_slug_trgm_idx ON fresh.gemstones USING gin (slug public.gin_trgm_ops);

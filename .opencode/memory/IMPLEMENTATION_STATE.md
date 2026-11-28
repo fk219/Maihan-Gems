@@ -1733,3 +1733,13 @@ the 8,044 records, apply 0021–0024 to the approved Neon dev branch, import, va
 counts and constraints, then activate and upload media. Remaining data decisions:
 12 feed listings with no variety, 5 origin unknowns, 8 dimension issues, the 2
 rejected Starlanka pages, and R2/ImageKit credentials.
+
+**2026-11-28 apply result (Neon `maihan_dev`):** the fresh schema was applied
+from `0001` to `0024` on the approved Neon dev database. All 24 migrations are
+recorded, 88 varieties are present, `product_kind` includes `SET`, and the new
+sellability columns/tables exist. The database also hosts the legacy 88-table
+`public` schema; `pg_trgm` stays in `public`, and the fresh trigram indexes use
+`public.gin_trgm_ops` / `public.similarity` (no public table changed). The
+DB-backed suite now passes **55/55** against this database, with no catalogue,
+vendor, submission or counter rows left behind. No vendor inventory has been
+imported yet.

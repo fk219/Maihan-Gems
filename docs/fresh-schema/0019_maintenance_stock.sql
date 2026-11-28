@@ -17,7 +17,7 @@ ALTER TABLE fresh.inventory_reservations
   ADD COLUMN IF NOT EXISTS order_id bigint REFERENCES fresh.orders(id) ON DELETE SET NULL;
 CREATE INDEX IF NOT EXISTS inventory_reservations_order_idx ON fresh.inventory_reservations (order_id);
 
-CREATE INDEX IF NOT EXISTS products_name_trgm_idx ON fresh.products USING gin (name fresh.gin_trgm_ops);
-CREATE INDEX IF NOT EXISTS products_slug_trgm_idx ON fresh.products USING gin (slug fresh.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS products_name_trgm_idx ON fresh.products USING gin (name public.gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS products_slug_trgm_idx ON fresh.products USING gin (slug public.gin_trgm_ops);
 
 COMMIT;

@@ -61,6 +61,12 @@
   9. **Set codes extend doc 42.** A set of stones mints
      `T-{FAM}-{VAR}-{CCVV}-{NNNNN}`; the existing `G-`, `P-`, `S-`, `J-` and
      `V-` formats are unchanged.
+  10. **Shared dev database compatibility.** The Neon `maihan_dev` database also
+      hosts the legacy 88-table `public` schema, and `pg_trgm` is installed in
+      `public`. The fresh schema therefore uses `public.gin_trgm_ops` for its
+      trigram indexes and `public.similarity` for fuzzy search, instead of
+      moving the extension into `fresh` and risking the legacy schema. No
+      `public` table is altered.
 
 - **Alternatives considered:**
   - *Treat a set as a `PAIR` or as a `READY_MADE` product.* Rejected: pairs are

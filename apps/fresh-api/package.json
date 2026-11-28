@@ -9,7 +9,7 @@
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
     "migrate": "tsx src/migrate.ts",
-    "test": "node ../../apps/web/node_modules/vitest/vitest.mjs run",
+    "test": "node ../../apps/web/node_modules/vitest/vitest.mjs run --testTimeout=30000 --hookTimeout=30000",
     "mail:drain": "tsx src/drain-outbox.ts",
     "maintenance": "tsx src/maintenance-cli.ts"
   },

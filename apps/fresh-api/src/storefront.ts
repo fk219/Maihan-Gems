@@ -43,9 +43,9 @@ export async function listGemstones(client: AnyClient, q: URLSearchParams) {
     const raw = params.length;
     where.push(
       `(g.name ILIKE $${like} OR g.slug ILIKE $${like} OR g.ref ILIKE $${like} OR v.name ILIKE $${like}
-        OR fresh.similarity(lower(g.name), lower($${raw})) > 0.2 OR fresh.similarity(lower(v.name), lower($${raw})) > 0.2)`,
+        OR public.similarity(lower(g.name), lower($${raw})) > 0.2 OR public.similarity(lower(v.name), lower($${raw})) > 0.2)`,
     );
-    orderBy = `greatest(fresh.similarity(lower(g.name), lower($${raw})), fresh.similarity(lower(v.name), lower($${raw}))) DESC, g.ref`;
+    orderBy = `greatest(public.similarity(lower(g.name), lower($${raw})), public.similarity(lower(v.name), lower($${raw}))) DESC, g.ref`;
   }
   const refs = q.get('refs');
   if (refs) {
@@ -202,9 +202,9 @@ export async function listSettings(client: AnyClient, q: URLSearchParams) {
     const raw = params.length;
     where.push(
       `(s.name ILIKE $${like} OR s.slug ILIKE $${like} OR s.ref ILIKE $${like} OR s.design_code ILIKE $${like}
-        OR fresh.similarity(lower(s.name), lower($${raw})) > 0.2)`,
+        OR public.similarity(lower(s.name), lower($${raw})) > 0.2)`,
     );
-    orderBy = `greatest(fresh.similarity(lower(s.name), lower($${raw})), fresh.similarity(lower(s.slug), lower($${raw}))) DESC, s.ref`;
+    orderBy = `greatest(public.similarity(lower(s.name), lower($${raw})), public.similarity(lower(s.slug), lower($${raw}))) DESC, s.ref`;
   }
   const refs = q.get('refs');
   if (refs) {
