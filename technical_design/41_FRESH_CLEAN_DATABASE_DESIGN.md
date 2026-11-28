@@ -53,7 +53,7 @@ price_history (append-only price log)
 
 Composition law (carried from INV-01/02/03, re-derived as business rules):
 
-- **F-INV-01** A `CONFIGURED` product has exactly one setting and exactly one gemstone. A `READY_MADE` product has neither.
+- **F-INV-01** A `CONFIGURED` product has exactly one setting and exactly one gemstone. A `READY_MADE` product or a `SET` product has neither.
 - **F-INV-02** A gemstone of kind `PAIR` may be configured only into an `EARRING`.
 - **F-INV-03** A gemstone of kind `SINGLE` may be configured into any jewellery type except `EARRING` (rings, pendants, necklaces, bracelets, nose rings, …).
 
@@ -89,7 +89,7 @@ Enforcement: single-table cases by CHECK constraints; the cross-table compositio
 - Stock: `quantity smallint` default 1, `status` (`DRAFT`/`ACTIVE`/`RESERVED`/`SOLD`/`ARCHIVED`)
 - CHECKs: kind⇔pieces; price ≥ 0; status ∈ full enum
 
-`gemstone_stones` — per-piece rows, **required for pairs** (carries the V8 learning: pair per-stone weights must sum): `(gemstone_id, position 1|2, weight_ct NOT NULL, l/w/d mm)`, unique per position. Cleaning rule C-6 asserts the sum.
+`gemstone_stones` — per-piece rows, **used when per-piece data exists** (carries the V8 learning: pair per-stone weights must sum when both are observed): `(gemstone_id, position 1|2, weight_ct NULLable, l/w/d mm)`, unique per position. For supplier pairs that publish only a total, `gemstones.weight_ct` carries the total and no per-stone row invents a weight. Cleaning rule C-6 asserts the sum only when both per-piece weights are present.
 
 ### 4.3 Settings
 
@@ -107,10 +107,10 @@ Enforcement: single-table cases by CHECK constraints; the cross-table compositio
 `products` — what the customer buys.
 
 - Keys: `id`, `ref` (`J-#####`), `slug`, `name`
-- `jewellery_type_id` FK NOT NULL; `kind` `READY_MADE` | `CONFIGURED`
-- Composition: `setting_id` FK, `gemstone_id` FK (nullable; CHECK law per §3)
-- Money: `price_amount` (ready-made) / computed at quote time (configured) + `making_fee_amount`
-- `status` (`DRAFT`/`ACTIVE`/`ARCHIVED`), `description`
+- `jewellery_type_id` FK **nullable only for `SET`**; `kind` `READY_MADE` | `CONFIGURED` | `SET`
+- Composition: `setting_id` FK, `gemstone_id` FK (nullable; CHECK law per §3). A `SET` has neither; its members live in `product_set_members` with optional per-stone weight and dimensions, plus `set_weight_ct`/`set_pieces` on the product.
+- Money: `price_amount` (ready-made/set) / computed at quote time (configured) + `making_fee_amount`
+- `status` (`DRAFT`/`ACTIVE`/`RESERVED`/`SOLD`/`ARCHIVED`), `description`
 
 `configurations` — Design-Your-Own sessions before they become products.
 
@@ -122,7 +122,7 @@ Enforcement: single-table cases by CHECK constraints; the cross-table compositio
 `assets` — `(owner_kind ∈ {gemstone, setting, product, configuration}, owner_id, role ∈ {PRIMARY, GALLERY, VIDEO, CERTIFICATE}, kind ∈ {IMAGE, VIDEO, GIF, MODEL_3D, CERTIFICATE}, url, position, alt)` + index on owner.
 
 **Media rules (owner-approved 2026-10-28, DDL `0005_media_3d_vto.sql`):**
-- **Limits per item (DB trigger, live-verified):** ≤ 10 images · ≤ 5 videos/GIFs · ≤ 2 3D models. DYO session renders are exempt (runtime scratch).
+- **Limits per item (DB trigger, live-verified):** ≤ 10 images · ≤ 5 videos/GIFs · ≤ 2 3D models. DYO session renders are exempt (runtime scratch). Bulk vendor imports keep the full source gallery in `vendor_submissions.payload` and select the display subset.
 - **3D / virtual try-on:** a `MODEL_3D` asset carries `vto_ready boolean` + `calibration jsonb` (honest NULL until measured). CHECK: `vto_ready` only on `MODEL_3D`.
 - Exactly **one PRIMARY image per item** (partial unique index).
 - **Orphan rule:** `owner_id` is a polymorphic soft reference (no FK) — deleting an owner must delete its assets in the same application transaction; the cleaning gate asserts 0 orphans.
@@ -162,7 +162,7 @@ Cleaning reads `naturalgemstones/` read-only (protections intact) and writes the
 |---|---|
 | C-1 | **Varieties**: distinct source base slugs → `gemstone_varieties` verbatim (they are already clean names). |
 | C-2 | **Stones**: loose `K#####` + pair `PR#####` refs → new `G-`/`P-` refs, sequential. Attributes from slug + specifications; **unknown → NULL**. |
-| C-3 | **Pairs**: `kind='PAIR'`, `pieces=2`, two `gemstone_stones` rows. Acceptance: per-stone weights sum to the pair's stated total (all 113/113 source-checked pairs). |
+| C-3 | **Pairs**: `kind='PAIR'`, `pieces=2`; two `gemstone_stones` rows **when per-stone data was observed**. When the supplier publishes only a total, `gemstones.weight_ct` carries that total and the stone rows are absent (never split the total by two). Acceptance: any per-stone weights that exist sum to the pair's stated total. |
 | C-4 | **Settings**: 951 design cores × metals → `settings` rows (target 10,349). `design_code` groups metals; `sku` minted by the new grammar; jewellery type from the source family mapped onto the owner's `jewellery_types` list. |
 | C-5 | **Products**: 88 ready-made → `READY_MADE`. The 1,024 DYO URLs with an **observed** SKU → `CONFIGURED` products. The 8,788 unobserved DYO URL permutations and the 221 failed-fetch identities → **dropped** (zero provenance ⇒ zero inferred rows). |
 | C-6 | **Prices**: the 1,024 observed prices land on their entities; every priced change also appends `price_history`. |
@@ -193,6 +193,7 @@ Cleaning reads `naturalgemstones/` read-only (protections intact) and writes the
 | Stone pair | `P-#####` | `P-00001` |
 | Setting ref / sku | `S-#####` / `S-{design}-{metal}-{seq}` | `S-0042`, `S-0042-G18Y-7` |
 | Product | `J-#####` | `J-00001` |
+| Set of stones | `T-{FAM}-{VAR}-{CCVV}-{NNNNN}` | `T-BER-AQU-TH001-00003` |
 | Configuration | `DYO-####` | `DYO-0031` |
 
 Slugs are kebab-case, unique, and minted by `normaliseSlug` (already in `packages/domain`).

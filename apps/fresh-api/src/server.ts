@@ -26,7 +26,7 @@ import {
 import { conciergeQuery } from './concierge.js';
 import { sweepMaintenance } from './maintenance.js';
 import {
-  getOrCreateCart, viewCart, addProductToCart, updateCartItem, removeCartItem,
+  getOrCreateCart, viewCart, addProductToCart, addGemstoneToCart, updateCartItem, removeCartItem,
   checkoutCart, quoteCart, payOrder, getOrderAuthorized, cancelOrder, listOrders, type CheckoutInput,
 } from './commerce.js';
 import { createConfiguration, getConfiguration, addConfigurationToCart } from './configurations.js';
@@ -241,13 +241,17 @@ const routes: Array<{ method: string; pattern: RegExp; handler: Handler }> = [
       discount_code: ctx.query.get('discount'),
     }))) },
   { method: 'POST', pattern: /^\/api\/v1\/carts\/(?<token>[a-f0-9-]{36})\/items$/, handler: async (ctx, p) => {
-    const body = (ctx.body ?? {}) as { ref?: string; quantity?: number; configuration_code?: string };
+    const body = (ctx.body ?? {}) as { ref?: string; gemstone_ref?: string; quantity?: number; configuration_code?: string };
     if (body.configuration_code) {
       await withTx(async (c) => addConfigurationToCart(c, p.token!, body.configuration_code ?? ''));
       return ok(await withTx((c) => viewCart(c, p.token!)));
     }
+    const gemRef = body.gemstone_ref ?? (/^[GP]-[A-Z0-9-]+$/i.test(body.ref ?? '') ? body.ref : null);
+    if (gemRef) {
+      return ok(await withTx((c) => addGemstoneToCart(c, p.token!, gemRef)));
+    }
     if (!body.ref) {
-      const e = new Error('ref or configuration_code is required') as Error & { status?: number }; e.status = 422; throw e;
+      const e = new Error('ref, gemstone_ref or configuration_code is required') as Error & { status?: number }; e.status = 422; throw e;
     }
     return ok(await withTx((c) => addProductToCart(c, p.token!, body.ref!, Number(body.quantity) || 1)));
   } },
@@ -405,7 +409,7 @@ const routes: Array<{ method: string; pattern: RegExp; handler: Handler }> = [
     return d ? ok(d) : notFound(`gemstone ${p.ref}`);
   } },
   { method: 'GET', pattern: /^\/api\/v1\/catalogue\/products$/, handler: async (ctx) => ok(await listProducts(pool, ctx.query)) },
-  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/products\/(?<ref>J-[A-Z0-9-]+)$/, handler: async (_ctx, p) => {
+  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/products\/(?<ref>(?:J|T)-[A-Z0-9-]+)$/, handler: async (_ctx, p) => {
     const d = await productDetail(pool, p.ref!);
     return d ? ok(d) : notFound(`product ${p.ref}`);
   } },
@@ -468,9 +472,9 @@ const routes: Array<{ method: string; pattern: RegExp; handler: Handler }> = [
     const r = await withTx(async (c: Db) => {
       const { rows } = await c.query(`SELECT id FROM fresh.vendors WHERE code = $1`, [p.code!.toUpperCase()]);
       const inserted = await c.query(
-        `INSERT INTO fresh.vendor_submissions (vendor_id, submission_kind, payload, status)
-         VALUES ($1,$2,$3::jsonb,'SUBMITTED') RETURNING id`,
-        [rows[0]!.id, kind, JSON.stringify(payload)],
+        `INSERT INTO fresh.vendor_submissions (vendor_id, submission_kind, payload, status, vendor_ref)
+         VALUES ($1,$2,$3::jsonb,'SUBMITTED',$4) RETURNING id`,
+        [rows[0]!.id, kind, JSON.stringify(payload), payload.vendor_ref],
       );
       return { submission_id: Number(inserted.rows[0]!.id) };
     });

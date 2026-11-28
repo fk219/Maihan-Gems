@@ -137,11 +137,12 @@ export async function listProducts(client: AnyClient, q: URLSearchParams) {
   params.push(limit, offset);
   const { rows } = await client.query(
     `SELECT p.ref, p.slug, p.name, p.kind, p.price_amount, p.currency, p.status, jt.code AS jewellery_type,
+      p.set_weight_ct, p.set_pieces,
       g.weight_ct AS gemstone_weight_ct, g.ref AS gemstone_ref, g.kind AS gemstone_kind,
       v.slug AS variety_slug, c.name AS colour,
       (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.products p
-     JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
+     LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
      LEFT JOIN fresh.gemstones g ON g.id = p.gemstone_id
      LEFT JOIN fresh.gemstone_varieties v ON v.id = g.variety_id
      LEFT JOIN fresh.gemstone_colours c ON c.id = g.colour_id
@@ -154,11 +155,12 @@ export async function listProducts(client: AnyClient, q: URLSearchParams) {
 export async function productDetail(client: AnyClient, ref: string) {
   const { rows } = await client.query(
     `SELECT p.ref, p.slug, p.name, p.kind, p.description, p.price_amount, p.making_fee_amount, p.currency, p.status,
+      p.set_weight_ct, p.set_pieces,
       jt.code AS jewellery_type,
       s.ref AS setting_ref, s.name AS setting_name, s.sku AS setting_sku,
       g.ref AS gemstone_ref, g.name AS gemstone_name, g.weight_ct AS gemstone_weight_ct
      FROM fresh.products p
-     JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
+     LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
      LEFT JOIN fresh.settings s ON s.id = p.setting_id
      LEFT JOIN fresh.gemstones g ON g.id = p.gemstone_id
      WHERE p.ref = $1 AND p.status <> 'ARCHIVED'`,
@@ -170,7 +172,16 @@ export async function productDetail(client: AnyClient, ref: string) {
     `SELECT role, kind, url, position FROM fresh.assets WHERE owner_kind = 'product' AND owner_id = (SELECT id FROM fresh.products WHERE ref = $1) ORDER BY position`,
     [ref.toUpperCase()],
   );
-  return { ...p, media: media.rows };
+  const setMembers = await client.query(
+    `SELECT m.position, m.gemstone_id, g.ref AS gemstone_ref, g.name AS gemstone_name,
+            m.weight_ct, m.length_mm, m.width_mm, m.depth_mm, m.note
+     FROM fresh.product_set_members m
+     LEFT JOIN fresh.gemstones g ON g.id = m.gemstone_id
+     WHERE m.product_id = (SELECT id FROM fresh.products WHERE ref = $1)
+     ORDER BY m.position`,
+    [ref.toUpperCase()],
+  );
+  return { ...p, media: media.rows, set_members: setMembers.rows };
 }
 
 export async function listSettings(client: AnyClient, q: URLSearchParams) {

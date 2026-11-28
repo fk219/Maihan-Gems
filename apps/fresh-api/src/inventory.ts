@@ -17,7 +17,7 @@ export interface InventoryItem {
   ref: string;
   slug: string;
   name: string;
-  kind: 'SINGLE' | 'PAIR' | 'READY_MADE' | 'CONFIGURED';
+  kind: 'SINGLE' | 'PAIR' | 'READY_MADE' | 'CONFIGURED' | 'SET';
   weight_ct: number | null;
   price_amount: number | null;
   currency: string;
@@ -56,13 +56,13 @@ export async function vendorInventory(client: AnyClient, vendorId: number): Prom
      LEFT JOIN fresh.gemstone_origins o ON o.id = g.origin_id
      WHERE g.vendor_id = $1 AND g.status <> 'ARCHIVED'
      UNION ALL
-     SELECT p.ref, p.slug, p.name, p.kind::text AS kind, NULL AS weight_ct,
+     SELECT p.ref, p.slug, p.name, p.kind::text AS kind, p.set_weight_ct::text AS weight_ct,
             p.price_amount::text AS price_amount, p.currency, p.status, 'NATURAL' AS origin_type,
-            jt.name AS variety, NULL AS colour, NULL AS shape, NULL AS origin, p.created_at::text AS created_at,
+            COALESCE(jt.name, 'Set') AS variety, NULL AS colour, NULL AS shape, NULL AS origin, p.created_at::text AS created_at,
             'product' AS owner_kind, p.quantity,
             (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.products p
-     JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
+     LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
      WHERE p.vendor_id = $1 AND p.status <> 'ARCHIVED'
      ORDER BY created_at DESC`,
     [vendorId],

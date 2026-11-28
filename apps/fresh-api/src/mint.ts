@@ -53,6 +53,18 @@ export async function mintGemstoneCode(
   return `${prefix}-${familyCode}-${varietyCode}-${vendorSegment}-${pad(n, 5)}`;
 }
 
+// set-of-stones codes: T-{FAM}-{VAR}-{CCVV}-{seq} (doc 42 §2, set entity)
+export async function mintSetCode(
+  client: AnyClient,
+  familyCode: string,
+  varietyCode: string,
+  vendorSegment: string,
+): Promise<string> {
+  const scopeKey = `T|${familyCode}|${varietyCode}|${vendorSegment}`;
+  const n = await mintNumber(client, scopeKey);
+  return `T-${familyCode}-${varietyCode}-${vendorSegment}-${pad(n, 5)}`;
+}
+
 // jewellery codes: J-{JT}-C/M-{MET}-{CCVV}-{seq}
 export async function mintProductCode(
   client: AnyClient,

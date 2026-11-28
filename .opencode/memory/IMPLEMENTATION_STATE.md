@@ -1685,3 +1685,51 @@ Deviations (honest-labelled, data-seam only):
 5. Outbound applet links to `/concierge` (about/policy) 404 honestly today —
    the applet's /concierge page was NOT in the M6 page list; /ai-gemologist
    is the repo's AI page. Report as a link-target gap.
+
+## 2026-11-28 — Vendor import blockers fixed (fresh catalogue sellability)
+
+Owner direction: fix the seven fresh-schema blockers found while planning the
+Starlanka/Gemstock import, then report before moving the 8,044 listings.
+
+Delivered on branch `feat/fresh-import-blockers` (from `develop`):
+- `docs/fresh-schema/0021_product_kind_set.sql` — `SET` product kind, split so
+  PostgreSQL commits the enum value before 0022 uses it.
+- `docs/fresh-schema/0022_catalogue_sellability.sql` — loose gemstones in
+  `cart_items`/`order_items`; `product_set_members`; `products.set_weight_ct`,
+  `set_pieces`; full product status enum; nullable `gemstone_stones.weight_ct`;
+  nullable `certificates.cert_no` with a number-or-document CHECK.
+- `docs/fresh-schema/0023_vendor_submission_provenance.sql` — `vendor_ref`,
+  `source_url`, `source_snapshot_path`, `source_sha256`, `import_batch` on
+  `vendor_submissions`, unique `(vendor_id, vendor_ref)` for idempotent re-import.
+- `docs/fresh-schema/0024_taxonomy_vendor_import.sql` — `gemstone_variety_aliases`;
+  Opal (`OPL`) and Prehnite (`PRE`); feed aliases (Blue Spinel, Paraiba,
+  Ethiopian Opal, Tsavorite, …) resolve to canonical varieties.
+- `apps/fresh-api/src/mint.ts` — `mintSetCode` (`T-{FAM}-{VAR}-{CCVV}-{NNNNN}`).
+- `apps/fresh-api/src/commerce.ts` — `addGemstoneToCart`, loose-stone cart/order
+  lines, SET quantity cap, product `SOLD` on zero stock, status restore on cancel,
+  product reservation `previous_status`.
+- `apps/fresh-api/src/certificates.ts` — document-only certificates.
+- `apps/fresh-api/src/storefront.ts` — LEFT JOIN jewellery types for SET,
+  `set_weight_ct`/`set_pieces`/`set_members` in product detail.
+- `apps/fresh-api/src/inventory.ts` / `admin.ts` — SET rows in vendor/admin
+  inventory (LEFT JOIN, set weight).
+- `apps/fresh-api/src/server.ts` — `POST /carts/:token/items` accepts
+  `gemstone_ref` (or G-/P- in `ref`); product detail route accepts `T-`.
+- `apps/fresh-api/src/validation.ts` — variety aliases in `resolveVariety`.
+- `apps/fresh-api/src/__tests__/sellability.test.ts` — DB-backed loose-stone
+  checkout/pay/cancel, SET members, null pair weights, numberless certificate,
+  set-code minting; integration test counts updated to 24 migrations / 88 varieties.
+- `docs/adr/ADR-038-catalogue-sellability-and-vendor-import.md`; docs 41, 42, 43
+  updated.
+
+Status: schema and code changes written; not yet applied to a database and no
+vendor records imported. Media rule unchanged (≤10 images / ≤5 videos / ≤2 3D);
+the full source media list stays in `vendor_submissions.payload`, selected display
+media becomes `fresh.assets`. Provenance uses the vendor submission ledger, not a
+new staging schema (ADR-038 revises the bulk-import reading of ADR-035).
+
+Next: build the deterministic Starlanka/Gemstock importer against `fresh`, dry-run
+the 8,044 records, apply 0021–0024 to the approved Neon dev branch, import, validate
+counts and constraints, then activate and upload media. Remaining data decisions:
+12 feed listings with no variety, 5 origin unknowns, 8 dimension issues, the 2
+rejected Starlanka pages, and R2/ImageKit credentials.

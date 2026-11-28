@@ -79,7 +79,11 @@ export async function resolveVariety(client: AnyClient, key: string): Promise<{ 
   const { rows } = await client.query(
     `SELECT v.id, v.code, v.slug, f.code AS family_code
      FROM fresh.gemstone_varieties v JOIN fresh.gemstone_families f ON f.id = v.family_id
-     WHERE v.slug = lower($1) OR v.code = upper($1)`,
+     WHERE v.slug = lower($1) OR v.code = upper($1)
+        OR EXISTS (
+          SELECT 1 FROM fresh.gemstone_variety_aliases a
+          WHERE a.alias = lower($1) AND a.variety_id = v.id
+        )`,
     [key],
   );
   if (!rows[0]) throw new VocabError(`unknown variety '${key}'`);

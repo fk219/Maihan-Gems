@@ -29,12 +29,14 @@ G - COR - RUB - AE 014 - 00317
 | 6 | DYO configuration (runtime) | `DYO-{NNNN}` | `DYO-0031` | — |
 | 7 | Vendor | `V-{CC}-{NNN}` | `V-HQ-000` (code segment only; DB keeps `vendor_id NULL` = house) | `V-AE-014`, `V-TH-009` |
 | 8 | Vendor's own reference | vendor's own format | — | `RB-123` — **vendor portal/admin only; never shown on the storefront** |
+| 9 | Set of stones | `T-{FAM}-{VAR}-{CCVV}-{NNNNN}` | `T-QUA-AME-HQ-00007` | `T-BER-AQU-TH001-00003` |
 
 **Legend**
 
 | Symbol | Meaning |
 |---|---|
 | `G` / `P` / `S` / `J` / `DYO` / `V` | gemstone single / pair / setting / jewellery / configuration session / vendor |
+| `T` | set of stones (3+ stones sold as one lot; not jewellery) |
 | `{FAM}` | family code, §4 (3 letters) |
 | `{VAR}` | variety code, §5 (3–4 letters, unique) |
 | `{JT}` | jewellery type: R ring · E earring · P pendant · N necklace · B bracelet · X nose ring |
@@ -81,9 +83,9 @@ One join answers "which vendor's stone and which vendor's setting are in this pi
 | `SIN` | Single-species | diamond, peridot, zircon, turquoise, opals, tanzanite, jade, lapis, fluorite, and the rare/species stones |
 | `ORG` | Organic | pearl, coral, amber |
 
-## 5. Variety code registry (86 varieties)
+## 5. Variety code registry (88 varieties)
 
-Existing 76 (cleaned from the source routes) + 10 owner-added. Codes are unique across the whole variety registry (collision-checked at mint).
+Existing 76 (cleaned from the source routes) + 10 owner-added + 2 import additions. Codes are unique across the whole variety registry (collision-checked at mint).
 
 | Code | Variety | Family | Source |
 |---|---|---|---|
@@ -173,6 +175,12 @@ Existing 76 (cleaned from the source routes) + 10 owner-added. Codes are unique 
 | **AVN** | **aventurine** | **QUA** | **owner-added** |
 | **CEC** | **cat's-eye chrysoberyl** | **CHB** | **owner-added** |
 | **AMZ** | **amazonite** | **FEL** | **owner-added** |
+| **PRE** | **prehnite** | **SIN** | **import addition** |
+| **OPL** | **opal** | **SIN** | **import addition** |
+
+Feed trade names such as `Blue Spinel`, `Paraiba`, `Ethiopian Opal` and
+`Tsavorite` are resolved through `fresh.gemstone_variety_aliases`; they never
+create a second variety row. Exact slug/code matches win before an alias.
 
 ## 6. Minting rules — how codes are born and why they never repeat
 

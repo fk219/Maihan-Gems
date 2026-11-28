@@ -175,6 +175,7 @@ export async function listSubmissions(client: AnyClient, status: string | null, 
   }
   const { rows } = await client.query(
     `SELECT s.id, s.submission_kind AS kind, s.status, s.payload, s.resulting_ref, s.created_at,
+            s.vendor_ref, s.source_url, s.source_snapshot_path, s.source_sha256, s.import_batch,
             s.reviewer_note, s.reviewed_at, v.code AS vendor_code, v.name AS vendor_name
      FROM fresh.vendor_submissions s JOIN fresh.vendors v ON v.id = s.vendor_id
      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}

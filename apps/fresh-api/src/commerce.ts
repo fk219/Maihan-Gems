@@ -23,13 +23,14 @@ const num = (v: string | number | null | undefined): number => (v == null ? 0 : 
 
 export interface CartLine {
   id: number;
-  owner_kind: 'product' | 'configuration';
+  owner_kind: 'product' | 'configuration' | 'gemstone';
   product_id: number | null;
   configuration_id: number | null;
+  gemstone_id: number | null;
   product_ref: string;
   product_slug: string;
   product_name: string;
-  product_kind: 'READY_MADE' | 'CONFIGURED';
+  product_kind: 'READY_MADE' | 'CONFIGURED' | 'SET' | 'GEMSTONE';
   gemstone_ref: string | null;
   quantity: number;
   unit_price: number;
@@ -64,28 +65,30 @@ export async function getOrCreateCart(client: Db, token: string | undefined): Pr
 
 async function loadCartView(client: Db, token: string): Promise<CartView> {
   const { rows } = await client.query(
-    `SELECT ci.id, ci.owner_kind, ci.product_id, ci.configuration_id, ci.quantity,
+    `SELECT ci.id, ci.owner_kind, ci.product_id, ci.configuration_id, ci.gemstone_id, ci.quantity,
             ci.unit_price::text AS unit_price, ci.currency,
             p.ref AS product_ref, p.slug AS product_slug, p.name AS product_name, p.kind AS product_kind,
-            g.ref AS gemstone_ref
+            cfg.code AS configuration_code,
+            g.ref AS gemstone_ref, g.slug AS gemstone_slug, g.name AS gemstone_name
      FROM fresh.carts c
      JOIN fresh.cart_items ci ON ci.cart_id = c.id
      LEFT JOIN fresh.products p ON p.id = ci.product_id
      LEFT JOIN fresh.configurations cfg ON cfg.id = ci.configuration_id
-     LEFT JOIN fresh.gemstones g ON g.id = COALESCE(p.gemstone_id, cfg.gemstone_id)
+     LEFT JOIN fresh.gemstones g ON g.id = COALESCE(p.gemstone_id, cfg.gemstone_id, ci.gemstone_id)
      WHERE c.token = $1 AND c.status = 'ACTIVE'
      ORDER BY ci.id`,
     [token],
   );
   const items: CartLine[] = rows.map((r) => ({
     id: Number(r.id),
-    owner_kind: r.owner_kind,
+    owner_kind: r.owner_kind as CartLine['owner_kind'],
     product_id: r.product_id == null ? null : Number(r.product_id),
     configuration_id: r.configuration_id == null ? null : Number(r.configuration_id),
-    product_ref: r.product_ref ?? r.product_ref,
-    product_slug: r.product_slug ?? '',
-    product_name: r.product_name ?? 'Commissioned piece',
-    product_kind: (r.product_kind ?? 'CONFIGURED') as CartLine['product_kind'],
+    gemstone_id: r.gemstone_id == null ? null : Number(r.gemstone_id),
+    product_ref: r.product_ref ?? r.configuration_code ?? r.gemstone_ref ?? '',
+    product_slug: r.product_slug ?? r.gemstone_slug ?? '',
+    product_name: r.product_name ?? (r.configuration_code ? 'Commissioned piece' : r.gemstone_name ?? 'Loose gemstone'),
+    product_kind: (r.product_kind ?? (r.configuration_code ? 'CONFIGURED' : 'GEMSTONE')) as CartLine['product_kind'],
     gemstone_ref: r.gemstone_ref == null ? null : String(r.gemstone_ref),
     quantity: Number(r.quantity),
     unit_price: num(r.unit_price),
@@ -113,13 +116,19 @@ export async function addProductToCart(client: Db, token: string, productRef: st
   const p = rows[0];
   if (!p) throw err(`product '${productRef}' not found or not purchasable`, 404);
   if (p.price_amount == null) throw err(`product '${productRef}' is unpriced (Price on request)`, 409);
+  if (p.kind === 'CONFIGURED' && String(p.gem_status) !== 'ACTIVE') {
+    throw err(`product '${productRef}' is no longer available`, 409);
+  }
   const qty = Math.max(1, Math.min(Number(quantity) || 1, 10));
-  // One-of-one compositions: a configured product carries a unique gemstone —
-  // quantity is capped at 1 honestly. Ready-made pieces are capped by stock.
-  if (p.kind === 'READY_MADE' && Number(p.quantity) <= 0) {
+  // One-of-one compositions: a configured product or a set carries a unique
+  // composition — quantity is capped at 1 honestly. Ready-made pieces are
+  // capped by stock.
+  if ((p.kind === 'READY_MADE' || p.kind === 'SET') && Number(p.quantity) <= 0) {
     throw err(`'${p.name}' is out of stock`, 409);
   }
-  const maxQty = p.kind === 'CONFIGURED' ? 1 : Math.max(1, Math.min(10, Number(p.quantity)));
+  const maxQty = p.kind === 'CONFIGURED' || p.kind === 'SET'
+    ? 1
+    : Math.max(1, Math.min(10, Number(p.quantity)));
   const finalQty = Math.min(qty, maxQty);
 
   const cart = await getOrCreateCart(client, token);
@@ -142,21 +151,58 @@ export async function addProductToCart(client: Db, token: string, productRef: st
   return loadCartView(client, cart.token);
 }
 
+/** Add a loose, one-of-one gemstone to the cart. */
+export async function addGemstoneToCart(client: Db, token: string, gemRef: string): Promise<CartView> {
+  const { rows } = await client.query(
+    `SELECT id, ref, name, price_amount, currency, status, quantity
+     FROM fresh.gemstones
+     WHERE (ref = $1 OR slug = $1) AND status = 'ACTIVE' LIMIT 1`,
+    [gemRef],
+  );
+  const g = rows[0];
+  if (!g) throw err(`gemstone '${gemRef}' not found or not purchasable`, 404);
+  if (g.price_amount == null) throw err(`gemstone '${gemRef}' is unpriced (Price on request)`, 409);
+  if (Number(g.quantity) <= 0) throw err(`gemstone '${g.ref}' is sold out`, 409);
+
+  const cart = await getOrCreateCart(client, token);
+  const cartId = (await client.query(`SELECT id FROM fresh.carts WHERE token = $1`, [cart.token])).rows[0]!.id;
+
+  const existing = await client.query(
+    `SELECT id FROM fresh.cart_items WHERE cart_id = $1 AND gemstone_id = $2`,
+    [cartId, g.id],
+  );
+  if (!existing.rows[0]) {
+    await client.query(
+      `INSERT INTO fresh.cart_items (cart_id, owner_kind, gemstone_id, quantity, unit_price, currency)
+       VALUES ($1,'gemstone',$2,1,$3,$4)`,
+      [cartId, g.id, g.price_amount, g.currency ?? 'USD'],
+    );
+  }
+  return loadCartView(client, cart.token);
+}
+
 export async function updateCartItem(client: Db, token: string, itemId: number, quantity: number): Promise<CartView> {
   if (quantity <= 0) return removeCartItem(client, token, itemId);
   const item = await client.query(
-    `SELECT ci.product_id, p.kind::text AS kind, p.quantity
+    `SELECT ci.product_id, ci.gemstone_id, p.kind::text AS kind, p.quantity,
+            g.status AS gem_status, g.quantity AS gem_quantity
      FROM fresh.cart_items ci
      JOIN fresh.carts c ON c.id = ci.cart_id
      LEFT JOIN fresh.products p ON p.id = ci.product_id
+     LEFT JOIN fresh.gemstones g ON g.id = ci.gemstone_id
      WHERE ci.id = $1 AND c.token = $2 AND c.status = 'ACTIVE'`,
     [itemId, token],
   );
   if (!item.rows[0]) throw err(`cart item ${itemId} not found`, 404);
   const row = item.rows[0];
   let max = 10;
-  if (row.product_id != null) {
-    const stock = row.kind === 'CONFIGURED' ? 1 : Number(row.quantity);
+  if (row.gemstone_id != null) {
+    if (String(row.gem_status) !== 'ACTIVE' || Number(row.gem_quantity) <= 0) {
+      throw err('item is out of stock', 409);
+    }
+    max = 1;
+  } else if (row.product_id != null) {
+    const stock = row.kind === 'CONFIGURED' || row.kind === 'SET' ? 1 : Number(row.quantity);
     if (stock <= 0) throw err('item is out of stock', 409);
     max = Math.max(1, Math.min(10, stock));
   }
@@ -308,11 +354,13 @@ export async function checkoutCart(client: Db, token: string, input: CheckoutInp
     await client.query(
       `INSERT INTO fresh.order_items (order_id, product_id, configuration_id, description, code_snapshot,
          gemstone_id, setting_id, quantity, unit_price, line_total)
-       SELECT $1, ci.product_id, ci.configuration_id, $2, COALESCE(p.ref, cfg.code), COALESCE(p.gemstone_id, cfg.gemstone_id),
+       SELECT $1, ci.product_id, ci.configuration_id, $2, COALESCE(p.ref, cfg.code, cg.ref),
+         COALESCE(p.gemstone_id, cfg.gemstone_id, ci.gemstone_id),
          cfg.setting_id, ci.quantity, ci.unit_price, ci.unit_price * ci.quantity
        FROM fresh.cart_items ci
        LEFT JOIN fresh.products p ON p.id = ci.product_id
        LEFT JOIN fresh.configurations cfg ON cfg.id = ci.configuration_id
+       LEFT JOIN fresh.gemstones cg ON cg.id = ci.gemstone_id
        WHERE ci.id = $3`,
       [orderId, `${item.product_name} — ${item.product_ref}`, item.id],
     );
@@ -337,15 +385,23 @@ export async function checkoutCart(client: Db, token: string, input: CheckoutInp
         [gem.id, token, gem.status, orderId],
       );
     } else if (item.product_id != null) {
+      const prod = await client.query(
+        `SELECT status FROM fresh.products WHERE id = $1 FOR UPDATE`,
+        [item.product_id],
+      );
+      const p = prod.rows[0];
+      if (!p || String(p.status) !== 'ACTIVE') {
+        throw new ConflictError(`'${item.product_name}' is no longer available`);
+      }
       const dec = await client.query(
         `UPDATE fresh.products SET quantity = quantity - $2 WHERE id = $1 AND quantity >= $2 RETURNING id`,
         [item.product_id, item.quantity],
       );
       if (!dec.rows[0]) throw new ConflictError(`'${item.product_name}' is out of stock`);
       await client.query(
-        `INSERT INTO fresh.inventory_reservations (owner_kind, owner_id, cart_id, state, expires_at, order_id)
-         VALUES ('product', $1, (SELECT id FROM fresh.carts WHERE token = $2), 'ACTIVE', now() + interval '24 hours', $3)`,
-        [item.product_id, token, orderId],
+        `INSERT INTO fresh.inventory_reservations (owner_kind, owner_id, cart_id, state, expires_at, previous_status, order_id)
+         VALUES ('product', $1, (SELECT id FROM fresh.carts WHERE token = $2), 'ACTIVE', now() + interval '24 hours', $3, $4)`,
+        [item.product_id, token, String(p.status), orderId],
       );
     }
   }
@@ -409,6 +465,17 @@ export async function payOrder(client: Db, orderNumberStr: string): Promise<{ or
     if (item.product_id != null) {
       await client.query(
         `UPDATE fresh.inventory_reservations SET state = 'CONSUMED' WHERE owner_kind = 'product' AND owner_id = $1 AND state = 'ACTIVE'`,
+        [item.product_id],
+      );
+      // Ready-made pieces and sets become SOLD when their stock reaches zero.
+      // A configured piece stays ACTIVE; its one-of-one stone carries SOLD.
+      await client.query(
+        `UPDATE fresh.products
+         SET status = CASE
+           WHEN kind <> 'CONFIGURED' AND quantity <= 0 THEN 'SOLD'::fresh.catalog_status
+           ELSE status
+         END
+         WHERE id = $1`,
         [item.product_id],
       );
     }
@@ -554,9 +621,25 @@ export async function cancelOrder(
       );
 
     }
-    if (item.product_id != null) {
+    if (item.product_id != null && item.gemstone_id == null) {
+      // Only ready-made pieces and sets decremented product stock at checkout.
+      // A configured product is one-of-one; its stone is the inventory record,
+      // so restoring the product quantity here would invent stock.
       await client.query(
-        `UPDATE fresh.products SET quantity = quantity + $2 WHERE id = $1`,
+        `UPDATE fresh.products p
+         SET quantity = p.quantity + $2,
+             status = CASE
+               WHEN p.kind <> 'CONFIGURED' AND p.status = 'SOLD'
+                 THEN COALESCE(
+                   (SELECT r.previous_status::fresh.catalog_status
+                    FROM fresh.inventory_reservations r
+                    WHERE r.owner_kind = 'product' AND r.owner_id = p.id
+                      AND r.previous_status IS NOT NULL
+                    ORDER BY r.created_at DESC LIMIT 1),
+                   'ACTIVE'::fresh.catalog_status)
+               ELSE p.status
+             END
+         WHERE p.id = $1`,
         [item.product_id, item.quantity],
       );
     }

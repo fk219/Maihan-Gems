@@ -16,6 +16,9 @@
 # Drafts added during the audit remediation (all Proposed until ratified):
 #   ADR-028 invariants, ADR-029 RLS runtime, ADR-030 identity, ADR-031 payouts,
 #   ADR-032 authenticity claim, ADR-033 FX/currency lock, ADR-034 RMA+saved-DYO.
+# Fresh-era decisions (approved in their own files):
+#   ADR-035 fresh clean schema, ADR-036 CMS, ADR-037 media pipeline,
+#   ADR-038 catalogue sellability + bulk vendor import increments.
 #     plan-owner decision. Moving them would break the rank-3 authority chain in
 #     AGENTS.md section 3, and every cross-document "doc 40" reference.
 #

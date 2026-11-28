@@ -140,13 +140,13 @@ export async function adminInventory(client: AnyClient, q: { q?: string; status?
       UNION ALL
       SELECT p.ref, p.name, p.kind::text, p.status::text,
              p.price_amount::text, p.currency,
-             NULL AS weight_ct, jt.name AS variety,
+             p.set_weight_ct::text AS weight_ct, COALESCE(jt.name, 'Set') AS variety,
              NULL AS origin, 'NATURAL' AS origin_type,
              vend.code AS vendor_code, vend.name AS vendor_name,
              'products' AS table_name, p.created_at::text AS created_at, p.quantity,
              (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id ORDER BY position LIMIT 1) AS primary_image
       FROM fresh.products p
-      JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
+      LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
       LEFT JOIN fresh.vendors vend ON vend.id = p.vendor_id
      ) inv
      WHERE ${where.join(' AND ')}

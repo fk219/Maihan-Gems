@@ -8,7 +8,7 @@ import { StateError } from './validation.js';
 
 export interface CertificateInput {
   agency: string;
-  cert_no: string;
+  cert_no?: string | null;
   url?: string;
   issued_at?: string;
 }
@@ -39,9 +39,12 @@ export async function listVendorCertificates(client: AnyClient, vendorCode: stri
 
 export async function addCertificate(client: AnyClient, vendorCode: string, ref: string, input: CertificateInput, actor: string) {
   const agency = input.agency.trim();
-  const certNo = input.cert_no.trim();
-  if (!agency || !certNo) throw new StateError('agency and cert_no are required');
-  if (agency.length > 80 || certNo.length > 80) throw new StateError('agency/cert_no too long');
+  const certNo = input.cert_no?.trim() || null;
+  if (!agency) throw new StateError('agency is required');
+  // A certificate row is either a numbered report or a document we can show.
+  // It is never an empty claim.
+  if (!certNo && !input.url) throw new StateError('cert_no or url is required');
+  if (agency.length > 80 || (certNo?.length ?? 0) > 80) throw new StateError('agency/cert_no too long');
   if (input.url && !/^https:\/\//i.test(input.url)) throw new StateError('certificate url must be https');
   const gem = await ownedGemstone(client, vendorCode, ref);
   const count = await client.query(`SELECT count(*)::int AS n FROM fresh.certificates WHERE owner_kind='gemstone' AND owner_id=$1`, [gem.id]);

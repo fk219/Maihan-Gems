@@ -52,9 +52,9 @@ describeDb('fresh schema integration', () => {
 
   it('has the ordered migration chain and the reference vocabulary', async () => {
     const mig = await client.query<{ n: string }>('SELECT count(*)::text AS n FROM fresh.schema_migrations');
-    expect(Number(mig.rows[0]!.n)).toBeGreaterThanOrEqual(14);
+    expect(Number(mig.rows[0]!.n)).toBeGreaterThanOrEqual(24);
     const varieties = await client.query<{ n: string }>('SELECT count(*)::text AS n FROM fresh.gemstone_varieties');
-    expect(Number(varieties.rows[0]!.n)).toBe(86);
+    expect(Number(varieties.rows[0]!.n)).toBe(88);
     const families = await client.query<{ n: string }>('SELECT count(*)::text AS n FROM fresh.gemstone_families');
     expect(Number(families.rows[0]!.n)).toBe(11);
   });
@@ -463,15 +463,16 @@ describeDb('fresh schema integration', () => {
         shipping_address: { recipient: 'Configured Tester', line1: '1 Road', city: 'Dubai', postal_code: '00000', country: 'AE' },
       });
       await payOrder(c as never, order.order_number);
-      // Products keep DRAFT/ACTIVE/ARCHIVED; availability follows the stone.
+      // A configured product stays ACTIVE; its one-of-one stone carries SOLD.
       const product = await c.query(`SELECT status FROM fresh.products WHERE id = $1`, [prod.rows[0]!.id]);
       expect(product.rows[0]!.status).toBe('ACTIVE');
       const gemSold = await c.query(`SELECT status FROM fresh.gemstones WHERE id = $1`, [gem.rows[0]!.id]);
       expect(gemSold.rows[0]!.status).toBe('SOLD');
 
       await cancelOrder(c as never, order.order_number, 'configured sync test', 'admin');
-      const productAfter = await c.query(`SELECT status FROM fresh.products WHERE id = $1`, [prod.rows[0]!.id]);
+      const productAfter = await c.query(`SELECT status, quantity FROM fresh.products WHERE id = $1`, [prod.rows[0]!.id]);
       expect(productAfter.rows[0]!.status).toBe('ACTIVE');
+      expect(productAfter.rows[0]!.quantity).toBe(1);
       const gemRestored = await c.query(`SELECT status FROM fresh.gemstones WHERE id = $1`, [gem.rows[0]!.id]);
       expect(gemRestored.rows[0]!.status).toBe('ACTIVE');
     });
