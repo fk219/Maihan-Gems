@@ -1766,3 +1766,11 @@ full `--check` and post-commit SQL verification passed.
 
 Next: activate reviewed in-stock rows; complete R2 billing; create
 `maihan-gems-public` / `maihan-gems-private`; run the media ingest.
+
+**2026-11-29 CATALOGUE ACTIVATED.** The 6,384 in-stock DRAFT rows were moved to
+ACTIVE in one transaction after the import verification. Current visibility:
+6,369 active gemstones + 1,387 sold gemstones = 7,756; 15 active products +
+270 sold products = 285; total 8,041 public catalogue rows. Quantity/status
+invariants passed. The 1,657 sold rows remain SOLD and quantity 0. Media and
+certificates are still empty; R2 subscription is still waiting on the account
+owner's billing completion.
