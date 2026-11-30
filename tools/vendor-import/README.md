@@ -24,6 +24,19 @@ Optional flags:
 --batch vendor-import-YYYY-MM-DD
 ```
 
+## Attach media
+
+After the catalogue is committed, attach the vendor source media into
+`fresh.assets` (10 images / 5 videos per item):
+
+```bash
+pnpm --filter @maihan/fresh-api run media:attach -- --check
+pnpm --filter @maihan/fresh-api run media:attach -- --apply
+```
+
+The URLs stay vendor-hosted for the interim; the R2/ImageKit ingest replaces
+them later without changing the catalogue rows.
+
 ## Folder rules
 
 ```text

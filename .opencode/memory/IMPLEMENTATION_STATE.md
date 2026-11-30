@@ -1774,3 +1774,25 @@ ACTIVE in one transaction after the import verification. Current visibility:
 invariants passed. The 1,657 sold rows remain SOLD and quantity 0. Media and
 certificates are still empty; R2 subscription is still waiting on the account
 owner's billing completion.
+
+**2026-12-01 MEDIA ATTACHED (source-hosted interim).** The vendor image/video
+arrays were attached to `fresh.assets` for the live catalogue:
+- 39,750 assets across 8,040 items: 33,146 images, 6,604 videos, 8,040 primary images.
+- Gemstones: 31,769 images + 6,604 videos; products: 1,377 images.
+- Limits, one-primary-per-owner, https URLs and alt text all verified.
+- 0 certificate assets; certificates remain deferred to the private R2 flow.
+- One product has no source media: `T-TOU-TRM-TH002-00009` (vendor ref
+  `GS-20261102`, a multicolour tourmaline lot). The frontend needs an honest
+  placeholder for it.
+- Sample Starlanka/Gemstock image and video URLs were HEAD-checked: HTTP 200.
+- The URLs are vendor-hosted for now; the R2/ImageKit ingest will replace
+  `assets.url` without changing catalogue rows.
+- Public primary-image queries now filter `role='PRIMARY'`; the web adapter
+  separates `IMAGE` from `VIDEO` so videos do not enter the image gallery.
+- Fresh-api suite: 55/55 pass; `@maihan/web` typecheck passes.
+- R2 still returns `Please enable R2 through the Cloudflare Dashboard`; the
+  account owner must complete the billing activation before bucket creation.
+
+Next: frontend can consume `primary_image` / `media` from the fresh API now.
+Complete R2 billing, then replace source URLs with R2 originals + ImageKit
+delivery and attach private certificates.

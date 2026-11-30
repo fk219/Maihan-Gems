@@ -132,7 +132,7 @@ export async function adminInventory(client: AnyClient, q: { q?: string; status?
              o.name AS origin, g.origin_type::text AS origin_type,
              vend.code AS vendor_code, vend.name AS vendor_name,
              'gemstones' AS table_name, g.created_at::text AS created_at, NULL::integer AS quantity,
-             (SELECT url FROM fresh.assets a WHERE a.owner_kind='gemstone' AND a.owner_id=g.id ORDER BY position LIMIT 1) AS primary_image
+             (SELECT url FROM fresh.assets a WHERE a.owner_kind='gemstone' AND a.owner_id=g.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
       FROM fresh.gemstones g
       LEFT JOIN fresh.gemstone_varieties v ON v.id = g.variety_id
       LEFT JOIN fresh.gemstone_origins o ON o.id = g.origin_id
@@ -144,7 +144,7 @@ export async function adminInventory(client: AnyClient, q: { q?: string; status?
              NULL AS origin, 'NATURAL' AS origin_type,
              vend.code AS vendor_code, vend.name AS vendor_name,
              'products' AS table_name, p.created_at::text AS created_at, p.quantity,
-             (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id ORDER BY position LIMIT 1) AS primary_image
+             (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
       FROM fresh.products p
       LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
       LEFT JOIN fresh.vendors vend ON vend.id = p.vendor_id

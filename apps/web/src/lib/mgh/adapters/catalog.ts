@@ -411,7 +411,7 @@ async function resolveStoneWebarAssetId(colourText: string): Promise<string | nu
 function pdpStoneFromDetail(detail: FreshGemDetail): GemstoneItem {
   const stone = toGemstoneItem(detail);
   if (detail.media?.length) {
-    stone.images = detail.media.map((m) => m.url);
+    stone.images = detail.media.filter((m) => m.kind === 'IMAGE').map((m) => m.url);
   }
   if (detail.treatments?.length) {
     stone.treatmentDisclosed = detail.treatments.join(', ');
@@ -427,8 +427,8 @@ function productDetailFromGem(
   const media = (detail.media ?? []).map((m, i) => ({
     id: `${detail.ref}-media-${i}`,
     url: m.url,
-    kind: 'IMAGE',
-    role: m.role === 'PRIMARY' ? 'PRIMARY_IMAGE' : 'GALLERY',
+    kind: m.kind === 'VIDEO' ? 'VIDEO' : m.kind === 'CERTIFICATE' ? 'CERTIFICATE' : 'IMAGE',
+    role: m.role === 'PRIMARY' ? 'PRIMARY_IMAGE' : m.role === 'VIDEO' ? 'VIDEO' : 'GALLERY',
     position: m.position,
     alt: null,
   }));

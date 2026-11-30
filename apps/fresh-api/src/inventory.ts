@@ -48,7 +48,7 @@ export async function vendorInventory(client: AnyClient, vendorId: number): Prom
             g.price_amount::text AS price_amount, g.currency, g.status, g.origin_type::text AS origin_type,
             v.name AS variety, c.name AS colour, sh.name AS shape, o.name AS origin, g.created_at::text AS created_at,
             'gemstone' AS owner_kind, NULL::integer AS quantity,
-            (SELECT url FROM fresh.assets a WHERE a.owner_kind='gemstone' AND a.owner_id=g.id ORDER BY position LIMIT 1) AS primary_image
+            (SELECT url FROM fresh.assets a WHERE a.owner_kind='gemstone' AND a.owner_id=g.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.gemstones g
      JOIN fresh.gemstone_varieties v ON v.id = g.variety_id
      LEFT JOIN fresh.gemstone_colours c ON c.id = g.colour_id
@@ -60,7 +60,7 @@ export async function vendorInventory(client: AnyClient, vendorId: number): Prom
             p.price_amount::text AS price_amount, p.currency, p.status, 'NATURAL' AS origin_type,
             COALESCE(jt.name, 'Set') AS variety, NULL AS colour, NULL AS shape, NULL AS origin, p.created_at::text AS created_at,
             'product' AS owner_kind, p.quantity,
-            (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id ORDER BY position LIMIT 1) AS primary_image
+            (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.products p
      LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
      WHERE p.vendor_id = $1 AND p.status <> 'ARCHIVED'

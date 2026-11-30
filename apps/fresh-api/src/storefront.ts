@@ -63,7 +63,7 @@ export async function listGemstones(client: AnyClient, q: URLSearchParams) {
   const { rows } = await client.query(
     `SELECT ${GEM_COLUMNS},
       g.pieces, g.length_mm, g.width_mm, g.depth_mm, g.description,
-      (SELECT url FROM fresh.assets a WHERE a.owner_kind='gemstone' AND a.owner_id=g.id ORDER BY position LIMIT 1) AS primary_image,
+      (SELECT url FROM fresh.assets a WHERE a.owner_kind='gemstone' AND a.owner_id=g.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image,
       (SELECT json_agg(json_build_object('position', st.position, 'weight_ct', st.weight_ct, 'l', st.length_mm, 'w', st.width_mm, 'h', st.depth_mm) ORDER BY st.position)
          FROM fresh.gemstone_stones st WHERE st.gemstone_id = g.id) AS pieces_detail
      ${join} WHERE ${where.join(' AND ')} ORDER BY ${orderBy} LIMIT $${params.length - 1} OFFSET $${params.length}`,
@@ -140,7 +140,7 @@ export async function listProducts(client: AnyClient, q: URLSearchParams) {
       p.set_weight_ct, p.set_pieces,
       g.weight_ct AS gemstone_weight_ct, g.ref AS gemstone_ref, g.kind AS gemstone_kind,
       v.slug AS variety_slug, c.name AS colour,
-      (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id ORDER BY position LIMIT 1) AS primary_image
+      (SELECT url FROM fresh.assets a WHERE a.owner_kind='product' AND a.owner_id=p.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.products p
      LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
      LEFT JOIN fresh.gemstones g ON g.id = p.gemstone_id
@@ -222,7 +222,7 @@ export async function listSettings(client: AnyClient, q: URLSearchParams) {
       s.min_ct, s.max_ct, s.description,
       jt.code AS jewellery_type, st.name AS style, st.slug AS style_slug, m.code AS metal, m.name AS metal_name,
       (SELECT json_agg(sh.slug) FROM fresh.setting_compatible_shapes cs JOIN fresh.shapes sh ON sh.id = cs.shape_id WHERE cs.setting_id = s.id) AS compatible_shapes,
-      (SELECT url FROM fresh.assets a WHERE a.owner_kind='setting' AND a.owner_id=s.id ORDER BY position LIMIT 1) AS primary_image
+      (SELECT url FROM fresh.assets a WHERE a.owner_kind='setting' AND a.owner_id=s.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.settings s
      JOIN fresh.jewellery_types jt ON jt.id = s.jewellery_type_id
      JOIN fresh.metals m ON m.id = s.metal_id
