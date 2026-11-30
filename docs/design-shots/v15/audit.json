@@ -1,0 +1,833 @@
+{
+  "base": "http://localhost:3115",
+  "generatedAt": "2026-11-30T21:01:04.207Z",
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "scores": {
+    "axeViolationNodes": 0,
+    "axeIncomplete": 460,
+    "overflowCaptures": 0,
+    "pageErrorCaptures": 0,
+    "nonOkCaptures": 0,
+    "sectionsOver70vh": [
+      "320:design-your-own:79.7",
+      "320:certificate:72.6",
+      "320:footer:70.4",
+      "768:varieties:81.3",
+      "768:collection:79",
+      "768:certificate:83.3",
+      "1440:varieties:84.9",
+      "1440:collection:93.1",
+      "1440:jewellery:76.9",
+      "1440:about:77.9",
+      "1440:try-on:74.1"
+    ]
+  },
+  "results": [
+    {
+      "width": 320,
+      "height": 844,
+      "status": 200,
+      "overflowPx": 0,
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "bodyScrollWidth": 320
+      },
+      "axe": [],
+      "axeIncomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 87
+        }
+      ],
+      "errors": [],
+      "screenshot": "docs/design-shots/v15/home-320.png",
+      "documentHeight": 6114,
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "sections": [
+        {
+          "name": "hero",
+          "ground": "photo",
+          "radius": "0px",
+          "height": 844,
+          "vh": 100,
+          "width": 320,
+          "heading": "The stone comes first.",
+          "actions": 2
+        },
+        {
+          "name": "varieties",
+          "ground": "obsidian-top",
+          "radius": "28px",
+          "height": 589,
+          "vh": 69.8,
+          "width": 300,
+          "heading": "Every variety, photographed.",
+          "actions": 9
+        },
+        {
+          "name": "collection",
+          "ground": "gold-leaf",
+          "radius": "28px",
+          "height": 568,
+          "vh": 67.3,
+          "width": 300,
+          "heading": "Loose stones.",
+          "actions": 4
+        },
+        {
+          "name": "jewellery",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 529,
+          "vh": 62.7,
+          "width": 300,
+          "heading": "Finished at the bench.",
+          "actions": 3
+        },
+        {
+          "name": "about",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 492,
+          "vh": 58.3,
+          "width": 300,
+          "heading": "A gemstone house, not a marketplace.",
+          "actions": 1
+        },
+        {
+          "name": "design-your-own",
+          "ground": "obsidian-side",
+          "radius": "28px",
+          "height": 673,
+          "vh": 79.7,
+          "width": 300,
+          "heading": "Design it stone first.",
+          "actions": 1
+        },
+        {
+          "name": "gemologist",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 293,
+          "vh": 34.7,
+          "width": 300,
+          "heading": "Where was this stone mined?",
+          "actions": 1
+        },
+        {
+          "name": "try-on",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 584,
+          "vh": 69.2,
+          "width": 300,
+          "heading": "See it on your hand.",
+          "actions": 1
+        },
+        {
+          "name": "certificate",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 613,
+          "vh": 72.6,
+          "width": 300,
+          "heading": "Every field the laboratory returned.",
+          "actions": 1
+        },
+        {
+          "name": "closing",
+          "ground": "obsidian-rising",
+          "radius": "28px",
+          "height": 224,
+          "vh": 26.5,
+          "width": 300,
+          "heading": "See the stone before you decide.",
+          "actions": 1
+        },
+        {
+          "name": "footer",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 594,
+          "vh": 70.4,
+          "width": 300,
+          "heading": "The collection",
+          "actions": 50
+        }
+      ],
+      "hero": {
+        "width": 320,
+        "height": 844,
+        "vh": 100,
+        "h1": "The stone comes first.",
+        "fontFamily": "Montserrat",
+        "fontSize": "40px",
+        "fontWeight": "300",
+        "letterSpacing": "-1.4px",
+        "lines": 2,
+        "centerOffset": 0,
+        "inputWidth": 180,
+        "formWidth": 280,
+        "formHeight": 60,
+        "formRadius": "9999px",
+        "formBackdrop": "blur(18px) saturate(1.3)",
+        "submitWidth": 44,
+        "submitHeight": 44,
+        "submitRadius": "9999px",
+        "submitLabel": "Search",
+        "keyHint": "none",
+        "links": 1
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflowPx": 0,
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "bodyScrollWidth": 390
+      },
+      "axe": [],
+      "axeIncomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 87
+        }
+      ],
+      "errors": [],
+      "screenshot": "docs/design-shots/v15/home-390.png",
+      "documentHeight": 5855,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "sections": [
+        {
+          "name": "hero",
+          "ground": "photo",
+          "radius": "0px",
+          "height": 844,
+          "vh": 100,
+          "width": 390,
+          "heading": "The stone comes first.",
+          "actions": 2
+        },
+        {
+          "name": "varieties",
+          "ground": "obsidian-top",
+          "radius": "28px",
+          "height": 581,
+          "vh": 68.8,
+          "width": 370,
+          "heading": "Every variety, photographed.",
+          "actions": 9
+        },
+        {
+          "name": "collection",
+          "ground": "gold-leaf",
+          "radius": "28px",
+          "height": 582,
+          "vh": 69,
+          "width": 370,
+          "heading": "Loose stones.",
+          "actions": 4
+        },
+        {
+          "name": "jewellery",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 557,
+          "vh": 66,
+          "width": 370,
+          "heading": "Finished at the bench.",
+          "actions": 3
+        },
+        {
+          "name": "about",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 403,
+          "vh": 47.7,
+          "width": 370,
+          "heading": "A gemstone house, not a marketplace.",
+          "actions": 1
+        },
+        {
+          "name": "design-your-own",
+          "ground": "obsidian-side",
+          "radius": "28px",
+          "height": 580,
+          "vh": 68.7,
+          "width": 370,
+          "heading": "Design it stone first.",
+          "actions": 1
+        },
+        {
+          "name": "gemologist",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 293,
+          "vh": 34.7,
+          "width": 370,
+          "heading": "Where was this stone mined?",
+          "actions": 1
+        },
+        {
+          "name": "try-on",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 559,
+          "vh": 66.2,
+          "width": 370,
+          "heading": "See it on your hand.",
+          "actions": 1
+        },
+        {
+          "name": "certificate",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 547,
+          "vh": 64.8,
+          "width": 370,
+          "heading": "Every field the laboratory returned.",
+          "actions": 1
+        },
+        {
+          "name": "closing",
+          "ground": "obsidian-rising",
+          "radius": "28px",
+          "height": 224,
+          "vh": 26.5,
+          "width": 370,
+          "heading": "See the stone before you decide.",
+          "actions": 1
+        },
+        {
+          "name": "footer",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 574,
+          "vh": 68,
+          "width": 370,
+          "heading": "The collection",
+          "actions": 50
+        }
+      ],
+      "hero": {
+        "width": 390,
+        "height": 844,
+        "vh": 100,
+        "h1": "The stone comes first.",
+        "fontFamily": "Montserrat",
+        "fontSize": "40px",
+        "fontWeight": "300",
+        "letterSpacing": "-1.4px",
+        "lines": 2,
+        "centerOffset": 0,
+        "inputWidth": 218,
+        "formWidth": 350,
+        "formHeight": 60,
+        "formRadius": "9999px",
+        "formBackdrop": "blur(18px) saturate(1.3)",
+        "submitWidth": 44,
+        "submitHeight": 44,
+        "submitRadius": "9999px",
+        "submitLabel": "Search",
+        "keyHint": "flex",
+        "links": 1
+      }
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "status": 200,
+      "overflowPx": 0,
+      "overflow": {
+        "scrollWidth": 430,
+        "clientWidth": 430,
+        "bodyScrollWidth": 430
+      },
+      "axe": [],
+      "axeIncomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 87
+        }
+      ],
+      "errors": [],
+      "screenshot": "docs/design-shots/v15/home-430.png",
+      "documentHeight": 5790,
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "sections": [
+        {
+          "name": "hero",
+          "ground": "photo",
+          "radius": "0px",
+          "height": 844,
+          "vh": 100,
+          "width": 430,
+          "heading": "The stone comes first.",
+          "actions": 2
+        },
+        {
+          "name": "varieties",
+          "ground": "obsidian-top",
+          "radius": "28px",
+          "height": 570,
+          "vh": 67.5,
+          "width": 410,
+          "heading": "Every variety, photographed.",
+          "actions": 9
+        },
+        {
+          "name": "collection",
+          "ground": "gold-leaf",
+          "radius": "28px",
+          "height": 582,
+          "vh": 69,
+          "width": 410,
+          "heading": "Loose stones.",
+          "actions": 4
+        },
+        {
+          "name": "jewellery",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 536,
+          "vh": 63.5,
+          "width": 410,
+          "heading": "Finished at the bench.",
+          "actions": 3
+        },
+        {
+          "name": "about",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 413,
+          "vh": 48.9,
+          "width": 410,
+          "heading": "A gemstone house, not a marketplace.",
+          "actions": 1
+        },
+        {
+          "name": "design-your-own",
+          "ground": "obsidian-side",
+          "radius": "28px",
+          "height": 580,
+          "vh": 68.7,
+          "width": 410,
+          "heading": "Design it stone first.",
+          "actions": 1
+        },
+        {
+          "name": "gemologist",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 293,
+          "vh": 34.7,
+          "width": 410,
+          "heading": "Where was this stone mined?",
+          "actions": 1
+        },
+        {
+          "name": "try-on",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 559,
+          "vh": 66.2,
+          "width": 410,
+          "heading": "See it on your hand.",
+          "actions": 1
+        },
+        {
+          "name": "certificate",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 547,
+          "vh": 64.8,
+          "width": 410,
+          "heading": "Every field the laboratory returned.",
+          "actions": 1
+        },
+        {
+          "name": "closing",
+          "ground": "obsidian-rising",
+          "radius": "28px",
+          "height": 224,
+          "vh": 26.5,
+          "width": 410,
+          "heading": "See the stone before you decide.",
+          "actions": 1
+        },
+        {
+          "name": "footer",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 532,
+          "vh": 63,
+          "width": 410,
+          "heading": "The collection",
+          "actions": 50
+        }
+      ],
+      "hero": {
+        "width": 430,
+        "height": 844,
+        "vh": 100,
+        "h1": "The stone comes first.",
+        "fontFamily": "Montserrat",
+        "fontSize": "40px",
+        "fontWeight": "300",
+        "letterSpacing": "-1.4px",
+        "lines": 2,
+        "centerOffset": 0,
+        "inputWidth": 258,
+        "formWidth": 390,
+        "formHeight": 60,
+        "formRadius": "9999px",
+        "formBackdrop": "blur(18px) saturate(1.3)",
+        "submitWidth": 44,
+        "submitHeight": 44,
+        "submitRadius": "9999px",
+        "submitLabel": "Search",
+        "keyHint": "flex",
+        "links": 1
+      }
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "status": 200,
+      "overflowPx": 0,
+      "overflow": {
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "bodyScrollWidth": 768
+      },
+      "axe": [],
+      "axeIncomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 97
+        }
+      ],
+      "errors": [],
+      "screenshot": "docs/design-shots/v15/home-768.png",
+      "documentHeight": 6304,
+      "viewport": {
+        "width": 768,
+        "height": 844
+      },
+      "sections": [
+        {
+          "name": "hero",
+          "ground": "photo",
+          "radius": "0px",
+          "height": 844,
+          "vh": 100,
+          "width": 768,
+          "heading": "The stone comes first.",
+          "actions": 2
+        },
+        {
+          "name": "varieties",
+          "ground": "obsidian-top",
+          "radius": "28px",
+          "height": 686,
+          "vh": 81.3,
+          "width": 744,
+          "heading": "Every variety, photographed.",
+          "actions": 9
+        },
+        {
+          "name": "collection",
+          "ground": "gold-leaf",
+          "radius": "28px",
+          "height": 667,
+          "vh": 79,
+          "width": 744,
+          "heading": "Loose stones.",
+          "actions": 4
+        },
+        {
+          "name": "jewellery",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 569,
+          "vh": 67.4,
+          "width": 744,
+          "heading": "Finished at the bench.",
+          "actions": 3
+        },
+        {
+          "name": "about",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 547,
+          "vh": 64.8,
+          "width": 744,
+          "heading": "A gemstone house, not a marketplace.",
+          "actions": 1
+        },
+        {
+          "name": "design-your-own",
+          "ground": "obsidian-side",
+          "radius": "28px",
+          "height": 484,
+          "vh": 57.3,
+          "width": 744,
+          "heading": "Design it stone first.",
+          "actions": 1
+        },
+        {
+          "name": "gemologist",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 357,
+          "vh": 42.3,
+          "width": 744,
+          "heading": "Where was this stone mined?",
+          "actions": 1
+        },
+        {
+          "name": "try-on",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 568,
+          "vh": 67.3,
+          "width": 744,
+          "heading": "See it on your hand.",
+          "actions": 1
+        },
+        {
+          "name": "certificate",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 703,
+          "vh": 83.3,
+          "width": 744,
+          "heading": "Every field the laboratory returned.",
+          "actions": 1
+        },
+        {
+          "name": "closing",
+          "ground": "obsidian-rising",
+          "radius": "28px",
+          "height": 191,
+          "vh": 22.6,
+          "width": 744,
+          "heading": "See the stone before you decide.",
+          "actions": 1
+        },
+        {
+          "name": "footer",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 556,
+          "vh": 65.9,
+          "width": 744,
+          "heading": "The collection",
+          "actions": 50
+        }
+      ],
+      "hero": {
+        "width": 768,
+        "height": 844,
+        "vh": 100,
+        "h1": "The stone comes first.",
+        "fontFamily": "Montserrat",
+        "fontSize": "51.456px",
+        "fontWeight": "300",
+        "letterSpacing": "-1.80096px",
+        "lines": 1,
+        "centerOffset": 0,
+        "inputWidth": 355.4,
+        "formWidth": 560,
+        "formHeight": 64,
+        "formRadius": "9999px",
+        "formBackdrop": "blur(18px) saturate(1.3)",
+        "submitWidth": 116.6,
+        "submitHeight": 48,
+        "submitRadius": "9999px",
+        "submitLabel": "Search",
+        "keyHint": "flex",
+        "links": 1
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflowPx": 0,
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "bodyScrollWidth": 1440
+      },
+      "axe": [],
+      "axeIncomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 102
+        }
+      ],
+      "errors": [],
+      "screenshot": "docs/design-shots/v15/home-1440.png",
+      "documentHeight": 6801,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "sections": [
+        {
+          "name": "hero",
+          "ground": "photo",
+          "radius": "0px",
+          "height": 900,
+          "vh": 100,
+          "width": 1440,
+          "heading": "The stone comes first.",
+          "actions": 2
+        },
+        {
+          "name": "varieties",
+          "ground": "obsidian-top",
+          "radius": "28px",
+          "height": 764,
+          "vh": 84.9,
+          "width": 1400,
+          "heading": "Every variety, photographed.",
+          "actions": 9
+        },
+        {
+          "name": "collection",
+          "ground": "gold-leaf",
+          "radius": "28px",
+          "height": 838,
+          "vh": 93.1,
+          "width": 1400,
+          "heading": "Loose stones.",
+          "actions": 4
+        },
+        {
+          "name": "jewellery",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 692,
+          "vh": 76.9,
+          "width": 1400,
+          "heading": "Finished at the bench.",
+          "actions": 3
+        },
+        {
+          "name": "about",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 701,
+          "vh": 77.9,
+          "width": 1400,
+          "heading": "A gemstone house, not a marketplace.",
+          "actions": 1
+        },
+        {
+          "name": "design-your-own",
+          "ground": "obsidian-side",
+          "radius": "28px",
+          "height": 393,
+          "vh": 43.7,
+          "width": 1400,
+          "heading": "Design it stone first.",
+          "actions": 1
+        },
+        {
+          "name": "gemologist",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 313,
+          "vh": 34.8,
+          "width": 1400,
+          "heading": "Where was this stone mined?",
+          "actions": 1
+        },
+        {
+          "name": "try-on",
+          "ground": "obsidian",
+          "radius": "28px",
+          "height": 667,
+          "vh": 74.1,
+          "width": 1400,
+          "heading": "See it on your hand.",
+          "actions": 1
+        },
+        {
+          "name": "certificate",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 589,
+          "vh": 65.4,
+          "width": 1400,
+          "heading": "Every field the laboratory returned.",
+          "actions": 1
+        },
+        {
+          "name": "closing",
+          "ground": "obsidian-rising",
+          "radius": "28px",
+          "height": 206,
+          "vh": 22.9,
+          "width": 1400,
+          "heading": "See the stone before you decide.",
+          "actions": 1
+        },
+        {
+          "name": "footer",
+          "ground": "paper",
+          "radius": "28px",
+          "height": 563,
+          "vh": 62.6,
+          "width": 1400,
+          "heading": "The collection",
+          "actions": 50
+        }
+      ],
+      "hero": {
+        "width": 1440,
+        "height": 900,
+        "vh": 100,
+        "h1": "The stone comes first.",
+        "fontFamily": "Montserrat",
+        "fontSize": "96px",
+        "fontWeight": "300",
+        "letterSpacing": "-3.36px",
+        "lines": 1,
+        "centerOffset": 0,
+        "inputWidth": 355.4,
+        "formWidth": 560,
+        "formHeight": 64,
+        "formRadius": "9999px",
+        "formBackdrop": "blur(18px) saturate(1.3)",
+        "submitWidth": 116.6,
+        "submitHeight": 48,
+        "submitRadius": "9999px",
+        "submitLabel": "Search",
+        "keyHint": "flex",
+        "links": 1
+      }
+    }
+  ]
+}

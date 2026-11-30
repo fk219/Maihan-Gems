@@ -1,0 +1,2316 @@
+{
+  "base": "http://localhost:3115",
+  "generatedAt": "2026-11-30T20:58:18.885Z",
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "minimum": {
+    "label": "closing button",
+    "ratio": 4.64
+  },
+  "failures": 0,
+  "measured": 189,
+  "results": [
+    {
+      "width": 320,
+      "results": [
+        {
+          "label": "hero title",
+          "ratio": 13.56,
+          "large": true,
+          "fontSize": 40,
+          "pixel": [
+            31,
+            44,
+            58
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero field",
+          "ratio": 11.75,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            43,
+            53,
+            73
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero quiet link",
+          "ratio": 9.53,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            26,
+            41,
+            58
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties h2",
+          "ratio": 12.97,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            37,
+            44,
+            46
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties lede",
+          "ratio": 9.11,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            23,
+            33,
+            40
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card name",
+          "ratio": 13.95,
+          "large": false,
+          "fontSize": 15.5,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card fact",
+          "ratio": 8.64,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties note",
+          "ratio": 10.05,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            9,
+            19,
+            31
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection h2",
+          "ratio": 14.68,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            247,
+            235,
+            206
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection lede",
+          "ratio": 6.64,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            246,
+            234,
+            202
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection card fact",
+          "ratio": 7.5,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            253,
+            248,
+            235
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection note",
+          "ratio": 4.86,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            224,
+            200,
+            143
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery lede",
+          "ratio": 9.88,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            35
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery ledger fact",
+          "ratio": 8.47,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            30,
+            40,
+            52
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery mountings",
+          "ratio": 10,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            9,
+            20,
+            32
+          ],
+          "passes": true
+        },
+        {
+          "label": "about statement",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 36,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about body",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about caption",
+          "ratio": 5.07,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            234,
+            228,
+            216
+          ],
+          "passes": true
+        },
+        {
+          "label": "design h2",
+          "ratio": 12.8,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            39,
+            45,
+            44
+          ],
+          "passes": true
+        },
+        {
+          "label": "design lede",
+          "ratio": 8.03,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            41,
+            45,
+            43
+          ],
+          "passes": true
+        },
+        {
+          "label": "design step meta",
+          "ratio": 7.77,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            40,
+            48,
+            54
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist question",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 34,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist line",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on lede",
+          "ratio": 9.87,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on caption",
+          "ratio": 10.11,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            8,
+            18,
+            30
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate h2",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate lede",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier term",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 10,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier value",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 12.5,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (paper)",
+          "ratio": 17.25,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            254,
+            251
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (dark)",
+          "ratio": 15.1,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            22,
+            31,
+            46
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (gold)",
+          "ratio": 14.78,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            246,
+            236,
+            210
+          ],
+          "passes": true
+        },
+        {
+          "label": "closing button",
+          "ratio": 4.66,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            146,
+            111,
+            26
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer note",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer legal",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer column link",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "results": [
+        {
+          "label": "hero title",
+          "ratio": 13.56,
+          "large": true,
+          "fontSize": 40,
+          "pixel": [
+            31,
+            44,
+            58
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero field",
+          "ratio": 11.75,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            43,
+            53,
+            73
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero quiet link",
+          "ratio": 9.53,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            26,
+            41,
+            58
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties h2",
+          "ratio": 13,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            36,
+            44,
+            46
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties lede",
+          "ratio": 9.11,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            23,
+            33,
+            40
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card name",
+          "ratio": 13.95,
+          "large": false,
+          "fontSize": 15.5,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card fact",
+          "ratio": 8.64,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties note",
+          "ratio": 10.05,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            9,
+            19,
+            31
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection h2",
+          "ratio": 15.2,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            249,
+            239,
+            215
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection lede",
+          "ratio": 6.65,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            246,
+            234,
+            203
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection card fact",
+          "ratio": 7.51,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            253,
+            248,
+            236
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection note",
+          "ratio": 4.91,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            225,
+            201,
+            144
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery lede",
+          "ratio": 9.88,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            35
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery ledger fact",
+          "ratio": 8.54,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            30,
+            39,
+            51
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery mountings",
+          "ratio": 10,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            9,
+            20,
+            32
+          ],
+          "passes": true
+        },
+        {
+          "label": "about statement",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 36,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about body",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about caption",
+          "ratio": 5.06,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            233,
+            228,
+            216
+          ],
+          "passes": true
+        },
+        {
+          "label": "design h2",
+          "ratio": 14.56,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            26,
+            35,
+            41
+          ],
+          "passes": true
+        },
+        {
+          "label": "design lede",
+          "ratio": 8.07,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            39,
+            45,
+            43
+          ],
+          "passes": true
+        },
+        {
+          "label": "design step meta",
+          "ratio": 7.84,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            40,
+            47,
+            53
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist question",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 34,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist line",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on lede",
+          "ratio": 9.87,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on caption",
+          "ratio": 10.11,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            8,
+            18,
+            30
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate h2",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate lede",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier term",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 10,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier value",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 12.5,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (paper)",
+          "ratio": 17.25,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            254,
+            251
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (dark)",
+          "ratio": 15.1,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            22,
+            31,
+            46
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (gold)",
+          "ratio": 15.03,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            247,
+            238,
+            213
+          ],
+          "passes": true
+        },
+        {
+          "label": "closing button",
+          "ratio": 4.65,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            146,
+            111,
+            27
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer note",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer legal",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer column link",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "results": [
+        {
+          "label": "hero title",
+          "ratio": 13.7,
+          "large": true,
+          "fontSize": 40,
+          "pixel": [
+            31,
+            43,
+            58
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero field",
+          "ratio": 11.75,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            43,
+            53,
+            73
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero quiet link",
+          "ratio": 9.53,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            26,
+            41,
+            58
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties h2",
+          "ratio": 13.1,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            37,
+            43,
+            46
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties lede",
+          "ratio": 8.83,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            29,
+            36,
+            42
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card name",
+          "ratio": 13.95,
+          "large": false,
+          "fontSize": 15.5,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card fact",
+          "ratio": 8.64,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties note",
+          "ratio": 10.05,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            9,
+            19,
+            31
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection h2",
+          "ratio": 15.37,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            250,
+            240,
+            219
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection lede",
+          "ratio": 6.65,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            246,
+            234,
+            205
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection card fact",
+          "ratio": 7.5,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            253,
+            248,
+            235
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection note",
+          "ratio": 4.72,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            222,
+            197,
+            138
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery lede",
+          "ratio": 9.88,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            35
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery ledger fact",
+          "ratio": 8.54,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            30,
+            39,
+            51
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery mountings",
+          "ratio": 10.05,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            9,
+            19,
+            32
+          ],
+          "passes": true
+        },
+        {
+          "label": "about statement",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 36,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about body",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about caption",
+          "ratio": 5.06,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            233,
+            228,
+            216
+          ],
+          "passes": true
+        },
+        {
+          "label": "design h2",
+          "ratio": 15.08,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            22,
+            32,
+            40
+          ],
+          "passes": true
+        },
+        {
+          "label": "design lede",
+          "ratio": 8.05,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            40,
+            45,
+            43
+          ],
+          "passes": true
+        },
+        {
+          "label": "design step meta",
+          "ratio": 7.85,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            39,
+            47,
+            54
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist question",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 34,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist line",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on lede",
+          "ratio": 9.87,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on caption",
+          "ratio": 10.11,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            8,
+            18,
+            30
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate h2",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 28,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate lede",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier term",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 10,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier value",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 12.5,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (paper)",
+          "ratio": 17.25,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            254,
+            251
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (dark)",
+          "ratio": 15.1,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            22,
+            31,
+            46
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (gold)",
+          "ratio": 15.02,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            247,
+            238,
+            212
+          ],
+          "passes": true
+        },
+        {
+          "label": "closing button",
+          "ratio": 4.64,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            147,
+            111,
+            27
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer note",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer legal",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer column link",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "results": [
+        {
+          "label": "hero title",
+          "ratio": 12.12,
+          "large": true,
+          "fontSize": 51.456,
+          "pixel": [
+            51,
+            49,
+            65
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero field",
+          "ratio": 11.88,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            43,
+            52,
+            73
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero quiet link",
+          "ratio": 9.72,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            25,
+            39,
+            56
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties h2",
+          "ratio": 13.34,
+          "large": true,
+          "fontSize": 32.256,
+          "pixel": [
+            34,
+            42,
+            45
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties lede",
+          "ratio": 8.93,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            26,
+            35,
+            42
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card name",
+          "ratio": 13.95,
+          "large": false,
+          "fontSize": 15.5,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card fact",
+          "ratio": 8.64,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties note",
+          "ratio": 10.04,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            10,
+            19,
+            32
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection h2",
+          "ratio": 15.71,
+          "large": true,
+          "fontSize": 32.256,
+          "pixel": [
+            250,
+            243,
+            225
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection lede",
+          "ratio": 6.67,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            247,
+            234,
+            206
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection card fact",
+          "ratio": 7.51,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            253,
+            248,
+            237
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection note",
+          "ratio": 5.09,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            227,
+            205,
+            149
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 32.256,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery lede",
+          "ratio": 9.88,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            35
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery ledger fact",
+          "ratio": 8.47,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            30,
+            40,
+            52
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery mountings",
+          "ratio": 9.99,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            10,
+            20,
+            33
+          ],
+          "passes": true
+        },
+        {
+          "label": "about statement",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 36,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about body",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about caption",
+          "ratio": 5.06,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            233,
+            228,
+            216
+          ],
+          "passes": true
+        },
+        {
+          "label": "design h2",
+          "ratio": 16.46,
+          "large": true,
+          "fontSize": 32.256,
+          "pixel": [
+            12,
+            23,
+            37
+          ],
+          "passes": true
+        },
+        {
+          "label": "design lede",
+          "ratio": 9.56,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            16,
+            27,
+            37
+          ],
+          "passes": true
+        },
+        {
+          "label": "design step meta",
+          "ratio": 8.63,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            29,
+            38,
+            50
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist question",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 41.472,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist line",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on h2",
+          "ratio": 16.77,
+          "large": true,
+          "fontSize": 32.256,
+          "pixel": [
+            10,
+            21,
+            34
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on lede",
+          "ratio": 9.94,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            10,
+            21,
+            34
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on caption",
+          "ratio": 10.11,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            8,
+            18,
+            30
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate h2",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 32.256,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate lede",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier term",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier value",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (paper)",
+          "ratio": 17.25,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            254,
+            251
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (dark)",
+          "ratio": 15.29,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            21,
+            30,
+            44
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (gold)",
+          "ratio": 15.07,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            248,
+            238,
+            214
+          ],
+          "passes": true
+        },
+        {
+          "label": "closing button",
+          "ratio": 4.7,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            146,
+            110,
+            26
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer note",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer legal",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer column link",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "results": [
+        {
+          "label": "hero title",
+          "ratio": 12.7,
+          "large": true,
+          "fontSize": 96,
+          "pixel": [
+            46,
+            46,
+            64
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero field",
+          "ratio": 11.75,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            43,
+            53,
+            73
+          ],
+          "passes": true
+        },
+        {
+          "label": "hero quiet link",
+          "ratio": 9.62,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            26,
+            40,
+            57
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties h2",
+          "ratio": 13.34,
+          "large": true,
+          "fontSize": 44.64,
+          "pixel": [
+            34,
+            42,
+            45
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties lede",
+          "ratio": 9.1,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            23,
+            33,
+            41
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card name",
+          "ratio": 13.95,
+          "large": false,
+          "fontSize": 15.5,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "variety card fact",
+          "ratio": 8.64,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            29,
+            38,
+            49
+          ],
+          "passes": true
+        },
+        {
+          "label": "varieties note",
+          "ratio": 10.04,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            10,
+            19,
+            32
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection h2",
+          "ratio": 15.72,
+          "large": true,
+          "fontSize": 44.64,
+          "pixel": [
+            250,
+            243,
+            226
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection lede",
+          "ratio": 6.55,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            246,
+            232,
+            200
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection card fact",
+          "ratio": 7.51,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            253,
+            248,
+            237
+          ],
+          "passes": true
+        },
+        {
+          "label": "collection note",
+          "ratio": 5.9,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            237,
+            221,
+            177
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery h2",
+          "ratio": 16.6,
+          "large": true,
+          "fontSize": 44.64,
+          "pixel": [
+            11,
+            22,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery lede",
+          "ratio": 9.88,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            11,
+            22,
+            35
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery ledger fact",
+          "ratio": 8.47,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            30,
+            40,
+            52
+          ],
+          "passes": true
+        },
+        {
+          "label": "jewellery mountings",
+          "ratio": 9.99,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            10,
+            20,
+            33
+          ],
+          "passes": true
+        },
+        {
+          "label": "about statement",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 48,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about body",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "about caption",
+          "ratio": 5.06,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            233,
+            228,
+            216
+          ],
+          "passes": true
+        },
+        {
+          "label": "design h2",
+          "ratio": 16.49,
+          "large": true,
+          "fontSize": 44.64,
+          "pixel": [
+            11,
+            23,
+            36
+          ],
+          "passes": true
+        },
+        {
+          "label": "design lede",
+          "ratio": 9.99,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            10,
+            20,
+            33
+          ],
+          "passes": true
+        },
+        {
+          "label": "design step meta",
+          "ratio": 8.47,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            30,
+            40,
+            52
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist question",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 66,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "gemologist line",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on h2",
+          "ratio": 16.77,
+          "large": true,
+          "fontSize": 44.64,
+          "pixel": [
+            10,
+            21,
+            34
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on lede",
+          "ratio": 9.94,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            10,
+            21,
+            34
+          ],
+          "passes": true
+        },
+        {
+          "label": "try-on caption",
+          "ratio": 10.12,
+          "large": false,
+          "fontSize": 11.5,
+          "pixel": [
+            8,
+            18,
+            29
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate h2",
+          "ratio": 17.11,
+          "large": true,
+          "fontSize": 44.64,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "certificate lede",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 16,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier term",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 12,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "dossier value",
+          "ratio": 17.11,
+          "large": false,
+          "fontSize": 14,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (paper)",
+          "ratio": 17.25,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            254,
+            251
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (dark)",
+          "ratio": 15.29,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            21,
+            30,
+            44
+          ],
+          "passes": true
+        },
+        {
+          "label": "action pill (gold)",
+          "ratio": 15.17,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            248,
+            239,
+            215
+          ],
+          "passes": true
+        },
+        {
+          "label": "closing button",
+          "ratio": 4.7,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            146,
+            110,
+            26
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer note",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 13,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer legal",
+          "ratio": 6.32,
+          "large": false,
+          "fontSize": 11,
+          "pixel": [
+            255,
+            253,
+            248
+          ],
+          "passes": true
+        },
+        {
+          "label": "footer column link",
+          "missing": true
+        }
+      ]
+    }
+  ]
+}

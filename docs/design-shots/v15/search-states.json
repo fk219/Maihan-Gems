@@ -1,0 +1,36 @@
+{
+  "base": "http://localhost:3115",
+  "generatedAt": "2026-11-30T20:58:46.119Z",
+  "states": [
+    {
+      "state": "idle",
+      "caption": "At rest: empty field, the \"/\" hint, the arrow control",
+      "file": "search-idle-390.png"
+    },
+    {
+      "state": "focus",
+      "caption": "Focus: a 2 px pale-gold ring on the field",
+      "file": "search-focus-390.png"
+    },
+    {
+      "state": "loading",
+      "caption": "Typing: the clear control replaces the hint, the panel reads the catalogue",
+      "file": "search-loading-390.png"
+    },
+    {
+      "state": "results",
+      "caption": "Results: one row active, arrow keys move through it",
+      "file": "search-results-390.png"
+    },
+    {
+      "state": "empty",
+      "caption": "No match: the panel says so and offers the full catalogue",
+      "file": "search-empty-390.png"
+    },
+    {
+      "state": "error",
+      "caption": "Error: the record cannot be read, and says it",
+      "file": "search-error-390.png"
+    }
+  ]
+}
