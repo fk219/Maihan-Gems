@@ -40,7 +40,7 @@ square by design.
 | 3 | Collection | `gold-leaf` (light gold gradient) | 28 | 582 | 838 | Enter the collection → `/gemstones` |
 | 4 | Jewellery | `obsidian` | 28 | 557 | 692 | Enter the jewellery rooms → `/jewellery` |
 | 5 | About | `paper` | 28 | 403 | 701 | Read about the house → `/about` |
-| 6 | Design your own | `obsidian-side` (same light, from the right) | 28 | 580 | 393 | Open the configurator → `/design-your-own` |
+| 6 | Design your own | `obsidian` (flat) | 28 | 580 | 393 | Open the configurator → `/design-your-own` |
 | 7 | AI gemologist | `paper` | 28 | 293 | 313 | Ask the AI gemologist → `/concierge` |
 | 8 | Try-on | `obsidian` | 28 | 559 | 667 | Open the try-on studio → `/ar/webar-tz-0131` |
 | 9 | Certificate | `paper` | 28 | 547 | 589 | Open the record → `/products/...` |
@@ -48,8 +48,9 @@ square by design.
 | 11 | Footer | `paper` | 28 | 574 | 563 | Navigation surface (disclosures on a phone, columns from 1024) |
 
 The rhythm is the brief's: gradient → warm paper → obsidian → gradient. Three
-sections carry a gradient ground (2, 3, 10); the two obsidian bands (4, 8) are
-flat so the gradients read as light rather than as a theme.
+sections carry a gradient ground (2, 3 and 10: the two lit obsidian bands and
+the gold field). The other three dark bands (4, 6, 8) are flat obsidian, so the
+light stays a signal instead of becoming wallpaper.
 
 ### Radius inventory
 
@@ -66,7 +67,7 @@ flat so the gradients read as light rather than as a theme.
 
 | Where | Treatment |
 |---|---|
-| Section grounds | `obsidian-top`, `gold-leaf`, `obsidian-side`, `obsidian-rising` |
+| Section grounds | three: `obsidian-top` (lit from above), `gold-leaf` (a full gold field), `obsidian-rising` (molten from below) |
 | Every card and mount | 1 px masked gradient hairline (`#E8C96A → #C9A84C → #8B6914` at low alpha) |
 | The one gradient word | "stone" in the Design your own heading (`background-clip: text`, solid gold fallback) |
 | The closing line | full-line gold gradient text at 8.2:1 or better against the band |

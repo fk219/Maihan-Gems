@@ -18,7 +18,7 @@
      collection  gold-leaf       gold leaf: the vault lining
      jewellery   obsidian        the bench
      about       paper           the house, in daylight
-     design      obsidian-side   the same light, entering from the right
+     design      obsidian        flat: the bench band, no second light
      gemologist  paper
      try-on      obsidian
      certificate paper
@@ -300,7 +300,6 @@ html body .mh15-home .mh15-note {
    owns its own `background` without a specificity fight. */
 .mh15-plate[data-ground="obsidian"],
 .mh15-plate[data-ground="obsidian-top"],
-.mh15-plate[data-ground="obsidian-side"],
 .mh15-plate[data-ground="obsidian-rising"] {
   color: #f1f5f9;
   box-shadow: var(--mh15-shadow-dark);
@@ -322,13 +321,6 @@ html body .mh15-home .mh15-note {
   background:
     radial-gradient(90% 78% at 50% -18%, rgba(232, 201, 106, 0.22) 0%, rgba(232, 201, 106, 0) 62%),
     linear-gradient(180deg, #0c1826 0%, var(--mh15-deep) 70%, #0a1320 100%);
-}
-
-/* The same light, entering from the right, for the commission band. */
-.mh15-plate[data-ground="obsidian-side"] {
-  background:
-    radial-gradient(86% 100% at 104% 4%, rgba(201, 168, 76, 0.2) 0%, rgba(201, 168, 76, 0) 62%),
-    linear-gradient(180deg, #0c1826 0%, var(--mh15-deep) 74%, #0a1320 100%);
 }
 
 /* The closing: the metal molten below the fold, rising into the plate. */
@@ -396,17 +388,14 @@ html body .mh15-home .mh15-note {
 
 .mh15-plate[data-ground="obsidian"] .mh15-card,
 .mh15-plate[data-ground="obsidian-top"] .mh15-card,
-.mh15-plate[data-ground="obsidian-side"] .mh15-card,
 .mh15-plate[data-ground="obsidian-rising"] .mh15-card,
 .mh15-plate[data-ground="obsidian"] .mh15-panel,
-.mh15-plate[data-ground="obsidian-top"] .mh15-panel,
-.mh15-plate[data-ground="obsidian-side"] .mh15-panel {
+.mh15-plate[data-ground="obsidian-top"] .mh15-panel {
   box-shadow: var(--mh15-shadow-dark-card);
 }
 
 .mh15-plate[data-ground="obsidian"] .mh15-card:is(:hover, :focus-visible),
-.mh15-plate[data-ground="obsidian-top"] .mh15-card:is(:hover, :focus-visible),
-.mh15-plate[data-ground="obsidian-side"] .mh15-card:is(:hover, :focus-visible) {
+.mh15-plate[data-ground="obsidian-top"] .mh15-card:is(:hover, :focus-visible) {
   box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 1);
 }
 
@@ -1077,8 +1066,7 @@ html body .mh15-home .mh15-note {
 }
 
 .mh15-plate[data-ground="obsidian"] .mh15-mount,
-.mh15-plate[data-ground="obsidian-top"] .mh15-mount,
-.mh15-plate[data-ground="obsidian-side"] .mh15-mount {
+.mh15-plate[data-ground="obsidian-top"] .mh15-mount {
   box-shadow: var(--mh15-shadow-dark-card);
 }
 

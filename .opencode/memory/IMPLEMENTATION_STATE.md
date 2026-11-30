@@ -16,9 +16,10 @@
   plate padding. Each section carries `data-ground` and the ground sets its own
   ink, surface, hairline and focus ring.
 - **Rhythm.** Hero (photo) → `obsidian-top` → `gold-leaf` → `obsidian` → `paper`
-  → `obsidian-side` → `paper` → `obsidian` → `paper` → `obsidian-rising` →
-  `paper` footer. Sections 81/581, 582/838, 557/692, 403/701, 580/393,
-  293/313, 559/667, 547/589, 224/206, 574/563 (390/1440, px).
+  → `obsidian` (flat: the commission band is the page's breath) → `paper` →
+  `obsidian` → `paper` → `obsidian-rising` → `paper` footer. Sections
+  81/581, 582/838, 557/692, 403/701, 580/393, 293/313, 559/667, 547/589,
+  224/206, 574/563 (390/1440, px).
 - **Hero search.** 58 px → 60/64 px, 12 px → pill, flat hairline → masked gold
   gradient, glass surface (the page's only glass), gold-gradient submit (circle
   on a phone, named pill from 560), `/` key cap from 360 px, 20 px panel with a

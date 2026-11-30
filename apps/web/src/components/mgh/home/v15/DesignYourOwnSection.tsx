@@ -5,10 +5,11 @@ import { SectionAction } from './SectionAction';
  * numbers are a sequence, not decoration: the studio genuinely moves from the
  * stone to the mounting to the price in that order.
  *
- * The band is the page's text-only surface on obsidian, with the gold light
- * entering from the right. "stone" is the page's one metallic word: a gold
- * gradient clipped to the type, with a solid gold fallback that already
- * clears AA on this ground.
+ * The band is the page's text-only surface on obsidian: flat, so the two lit
+ * bands (the variety rail above and the closing invitation below) keep the
+ * light as a signal rather than as wallpaper. "stone" is the page's one
+ * metallic word: a gold gradient clipped to the type, with a solid gold
+ * fallback that already clears AA on this ground.
  */
 const STEPS = [
   {
@@ -33,7 +34,7 @@ export function DesignYourOwnSection(): React.JSX.Element {
     <section
       className="mh15-plate mh15-dyo"
       data-section="design-your-own"
-      data-ground="obsidian-side"
+      data-ground="obsidian"
       aria-labelledby="mh15-dyo-title"
     >
       <div className="mh15-wrap mh15-dyo__grid">

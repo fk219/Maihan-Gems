@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:3115",
-  "generatedAt": "2026-11-30T21:01:04.207Z",
+  "generatedAt": "2026-11-30T21:08:12.665Z",
   "widths": [
     320,
     390,
@@ -106,7 +106,7 @@
         },
         {
           "name": "design-your-own",
-          "ground": "obsidian-side",
+          "ground": "obsidian",
           "radius": "28px",
           "height": 673,
           "vh": 79.7,
@@ -266,7 +266,7 @@
         },
         {
           "name": "design-your-own",
-          "ground": "obsidian-side",
+          "ground": "obsidian",
           "radius": "28px",
           "height": 580,
           "vh": 68.7,
@@ -426,7 +426,7 @@
         },
         {
           "name": "design-your-own",
-          "ground": "obsidian-side",
+          "ground": "obsidian",
           "radius": "28px",
           "height": 580,
           "vh": 68.7,
@@ -586,7 +586,7 @@
         },
         {
           "name": "design-your-own",
-          "ground": "obsidian-side",
+          "ground": "obsidian",
           "radius": "28px",
           "height": 484,
           "vh": 57.3,
@@ -746,7 +746,7 @@
         },
         {
           "name": "design-your-own",
-          "ground": "obsidian-side",
+          "ground": "obsidian",
           "radius": "28px",
           "height": 393,
           "vh": 43.7,
