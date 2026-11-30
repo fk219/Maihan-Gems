@@ -1,3 +1,49 @@
+# STOREFRONT v15 - CUT AND POLISHED: ROUNDED PLATES, GOLD AS MATERIAL (2026-11-30)
+
+- **Scope.** Homepage only (`app/(storefront)/page.tsx`,
+  `components/mgh/home/v15/`, `styles/home-v15.css`, `styles/home-hero.css`),
+  the shared footer's material, and the hero search's skin. The navbar and the
+  hero composition are untouched. No new dependency, no new client component.
+- **Client brief answered.** Rounded corners throughout (section plates 28 px,
+  cards 20 px, images 16 px inside them, buttons and the field pills); the brand
+  gold used as a gradient material (four gradient grounds, gradient hairlines on
+  every card, two gradient words, the gold CTA); the whole page below the hero
+  redesigned; the hero search rebuilt as an Apple-grade ask field while keeping
+  its behaviour, keyboard contract and ARIA.
+- **System.** `maihan-system.css` tokens plus one local step: `--mh15-r-section`
+  28. Gold `#C9A84C` with `#E8C96A` and `#8B6914` for every gradient; Montserrat
+  300 display, Manrope body, tabular numerals; softened shadows; 40/64/88 px
+  plate padding. Each section carries `data-ground` and the ground sets its own
+  ink, surface, hairline and focus ring.
+- **Rhythm.** Hero (photo) → `obsidian-top` → `gold-leaf` → `obsidian` → `paper`
+  → `obsidian-side` → `paper` → `obsidian` → `paper` → `obsidian-rising` →
+  `paper` footer. Sections 81/581, 582/838, 557/692, 403/701, 580/393,
+  293/313, 559/667, 547/589, 224/206, 574/563 (390/1440, px).
+- **Hero search.** 58 px → 60/64 px, 12 px → pill, flat hairline → masked gold
+  gradient, glass surface (the page's only glass), gold-gradient submit (circle
+  on a phone, named pill from 560), `/` key cap from 360 px, 20 px panel with a
+  176 px phone cap so the demo notice is never covered. ARIA and the keyboard
+  contract unchanged and re-verified end to end.
+- **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` empty; tests
+  618 passed / 21 skipped; slop clean; axe 0 at 320/390/430/768/1440 and 0 with
+  reduced motion; overflow 0 px; home initial JS 210.8 KB gzip, unchanged; 189
+  measured text/ground pairs, 0 fail, worst 4.64:1; 39/39 links resolve; 26/26
+  keyboard stops paint a focus indicator; hero centre offset 0 px.
+- **Removed / refused.** The v14 section system (`home-v14.css`,
+  `components/mgh/home/v14/`) is superseded and deleted; its evidence stays in
+  `docs/design-shots/v14/`. No arrow on the eight section pills (the page keeps
+  two directional cues that mean something). No new copy except the `/` key
+  cap. No fabricated product, price, certificate, testimonial or promise.
+- **Evidence.** `docs/design-shots/v15/README.md`, `home-*.png` at five widths
+  plus reduced motion, `hero-search-states.png` and six single states,
+  `audit.json`, `contrast.json`. Re-run: `scripts/v15-home-audit.mjs`,
+  `v15-contrast.mjs`, `v15-search-states.mjs`, `v15-link-focus.mjs`.
+- **Known conditions.** At 320 three bands exceed 70vh (79.7/72.6/70.4); the
+  70vh rule is a 390 rule. `/about` carries 3 pre-existing contrast nodes in its
+  own `portal-badge` / `client-list` markup, not the footer.
+
+---
+
 # STOREFRONT v14 - RESTORED CENTRED HERO, FULL HOMEPAGE REBUILD (2026-11-28)
 
 - **Scope.** Homepage only (`app/(storefront)/page.tsx`,

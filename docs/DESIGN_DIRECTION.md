@@ -32,6 +32,29 @@ passing through, or leaving, it does not belong.
 | Colour | Stone colour is the only saturated colour on the page. Chrome stays neutral |
 | Density | Generous. One idea per viewport |
 
+### Amendment A1 (2026-11-30, client brief v15): gold is also a material
+
+The table above was written when gold was cast strictly as light: hairlines,
+specular edges, sweep gradients, never a fill. The client's v15 brief reverses
+that for the storefront homepage:
+
+> "Use the MAIHAN BRAND COLOUR AS A GRADIENT: gold, visible and generous, not
+> just hairlines." and "use ROUNDED CORNERS throughout: Apple-like softness,
+> not the current square editorial plates."
+
+So for the homepage the rules above are amended, not replaced:
+
+| Was | Now |
+|---|---|
+| Gold is light, never a fill | Gold is light **and** metal: gradient grounds on three sections (obsidian lit, gold leaf, obsidian rising), gradient hairlines on every card, two gradient words, one gradient CTA. Still one light source, still no gold fill on body text or on a control that is not the primary action. |
+| Surfaces are square editorial plates | Section plates are 28 px, cards 20 px, images inside them 16 px, buttons and the search field are pills. The rounding is the "polished" half of the concept, not a trend: a cut stone has no hard corner. |
+| No filled cards; depth comes from falloff | Cards exist, in a 4 px mount, with a masked gold hairline and a soft lift on hover. Depth still comes from the section's own light; the card does not add a second one. |
+
+What did **not** change: one light source, one gradient per section at most, no
+glow, no glass except the hero field that floats on a photograph, no gradient
+on body copy, and every gradient stop checked against its real ground
+(`docs/design-shots/v15/contrast.json`).
+
 ---
 
 ## 3. Motion system
@@ -144,6 +167,8 @@ forbids rendering unverified fields as truth; this extends it to adjectives.
 1. **Fake social proof** - named testimonials without an attributed, dated
    source, and hardcoded demo products presented as inventory.
 2. **Gradient everywhere** - one light source, not a gradient per component.
+   (Amended by A1: three gradient grounds and one gradient per component family
+   is the ceiling; a gradient on every section is still a defect.)
 3. **Uniform rhythm** - eyebrow + heading + 3-card grid on every section.
 4. **Icon clutter** - an icon per feature. Icons only on actions.
 5. **Eyebrow inflation** - more than one uppercase tracked label per page.
