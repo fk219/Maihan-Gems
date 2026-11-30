@@ -257,7 +257,13 @@ export function HomeSearch() {
           <button type="button" className="mh6-search__clear" onClick={clear} aria-label="Clear search">
             <X aria-hidden="true" />
           </button>
-        ) : null}
+        ) : (
+          /* The shortcut this component already binds, shown while the field
+             is empty. Presentational only: aria-hidden, never focusable. */
+          <kbd className="mh6-search__key" aria-hidden="true">
+            /
+          </kbd>
+        )}
 
         <button type="submit" className="mh6-search__submit" aria-label="Search the catalogue">
           <span>Search</span>

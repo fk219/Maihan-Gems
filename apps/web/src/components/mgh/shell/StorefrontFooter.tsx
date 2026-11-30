@@ -91,20 +91,21 @@ export function StorefrontFooter() {
 
   return (
     <footer
-      className="mh14-footer"
+      className="mh15-footer"
       data-section="footer"
       data-surface="paper"
+      data-ground="paper"
       aria-label="Maihan Gems footer"
     >
-      <div className="mh14-footer__inner">
-        <div className="mh14-footer__brand">
-          <Link href="/" className="mh14-footer__wordmark">
+      <div className="mh15-footer__inner">
+        <div className="mh15-footer__brand">
+          <Link href="/" className="mh15-footer__wordmark">
             Maihan Gems
           </Link>
-          <p className="mh14-footer__tagline">
+          <p className="mh15-footer__tagline">
             Natural gemstones and atelier mountings, published with the record behind them.
           </p>
-          <address className="mh14-footer__address">
+          <address className="mh15-footer__address">
             {identity.streetAddress}
             <br />
             {identity.addressLocality}, {identity.addressRegion} {identity.postalCode}
@@ -113,15 +114,15 @@ export function StorefrontFooter() {
           </address>
         </div>
 
-        <div className="mh14-footer__accordions">
+        <div className="mh15-footer__accordions">
           {GROUPS.map((group) => (
-            <details className="mh14-fcol" key={group.id}>
-              <summary className="mh14-fcol__summary">
-                <span className="mh14-label">{group.title}</span>
-                <span aria-hidden="true" className="mh14-fcol__mark" />
+            <details className="mh15-fcol" key={group.id}>
+              <summary className="mh15-fcol__summary">
+                <span className="mh15-label">{group.title}</span>
+                <span aria-hidden="true" className="mh15-fcol__mark" />
               </summary>
               <nav aria-label={group.title}>
-                <ul className="mh14-footer__list">
+                <ul className="mh15-footer__list">
                   {group.links.map((link) => (
                     <li key={`${group.id}-${link.href}`}>
                       <Link href={link.href}>{link.label}</Link>
@@ -133,11 +134,11 @@ export function StorefrontFooter() {
           ))}
         </div>
 
-        <div className="mh14-footer__columns">
+        <div className="mh15-footer__columns">
           {GROUPS.map((group) => (
-            <nav aria-label={group.title} key={`${group.id}-wide`} className="mh14-fcol-wide">
-              <h2 className="mh14-label mh14-fcol-wide__title">{group.title}</h2>
-              <ul className="mh14-footer__list">
+            <nav aria-label={group.title} key={`${group.id}-wide`} className="mh15-fcol-wide">
+              <h2 className="mh15-label mh15-fcol-wide__title">{group.title}</h2>
+              <ul className="mh15-footer__list">
                 {group.links.map((link) => (
                   <li key={`${group.id}-wide-${link.href}`}>
                     <Link href={link.href}>{link.label}</Link>
@@ -148,18 +149,18 @@ export function StorefrontFooter() {
           ))}
         </div>
 
-        <p className="mh14-footer__note">
+        <p className="mh15-footer__note">
           <strong>Evidence, not adjectives.</strong> Every specification is shown with the
           evidence status its record carries (INV-07).
         </p>
 
-        <div className="mh14-footer__base">
+        <div className="mh15-footer__base">
           <p>&copy; {currentYear} Maihan Gems</p>
-          <div className="mh14-footer__base-end">
+          <div className="mh15-footer__base-end">
             {demoEnabled ? (
               <DemoLoginButton surface="customer" redirectTo="/account" quiet />
             ) : null}
-            <ul className="mh14-footer__legal">
+            <ul className="mh15-footer__legal">
               {LEGAL.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>

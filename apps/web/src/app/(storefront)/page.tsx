@@ -3,16 +3,16 @@ import type { GemstoneItem } from '@/lib/mgh/fixtures';
 import { VARIETIES_META } from '@/lib/mgh/fixtures';
 import { getHomeCatalogGemstones } from '@/lib/mgh/adapters/catalog';
 
-import { HeroSection } from '@/components/mgh/home/v14/HeroSection';
-import { VarietyBand, type Variety } from '@/components/mgh/home/v14/VarietyBand';
-import { CollectionSection, type Stone } from '@/components/mgh/home/v14/CollectionSection';
-import { JewellerySection, type Piece } from '@/components/mgh/home/v14/JewellerySection';
-import { AboutSection } from '@/components/mgh/home/v14/AboutSection';
-import { DesignYourOwnSection } from '@/components/mgh/home/v14/DesignYourOwnSection';
-import { GemologistSection } from '@/components/mgh/home/v14/GemologistSection';
-import { TryOnSection } from '@/components/mgh/home/v14/TryOnSection';
-import { CertificateSection } from '@/components/mgh/home/v14/CertificateSection';
-import { ClosingSection } from '@/components/mgh/home/v14/ClosingSection';
+import { HeroSection } from '@/components/mgh/home/v15/HeroSection';
+import { VarietyBand, type Variety } from '@/components/mgh/home/v15/VarietyBand';
+import { CollectionSection, type Stone } from '@/components/mgh/home/v15/CollectionSection';
+import { JewellerySection, type Piece } from '@/components/mgh/home/v15/JewellerySection';
+import { AboutSection } from '@/components/mgh/home/v15/AboutSection';
+import { DesignYourOwnSection } from '@/components/mgh/home/v15/DesignYourOwnSection';
+import { GemologistSection } from '@/components/mgh/home/v15/GemologistSection';
+import { TryOnSection } from '@/components/mgh/home/v15/TryOnSection';
+import { CertificateSection } from '@/components/mgh/home/v15/CertificateSection';
+import { ClosingSection } from '@/components/mgh/home/v15/ClosingSection';
 
 export const dynamic = 'force-dynamic';
 
@@ -129,7 +129,9 @@ function firstOfEachVariety(records: readonly GemstoneItem[]): GemstoneItem[] {
  * certificate intelligence, the closing invitation. The footer comes from the
  * storefront layout.
  *
- * Every section carries one idea and one action. Cards are the sections'
+ * Every section carries one idea and one action, and one ground: the grounds
+ * alternate paper, gold leaf and obsidian so the page reads warm rather than
+ * monochrome (styles/home-v15.css, "the rhythm"). Cards are the sections'
  * content: each is one link to one record. Only records that hold a photograph
  * are rendered, so the page never borrows a neighbour's image.
  */
@@ -152,7 +154,7 @@ export default async function HomePage() {
     stones.find((record) => (record.evidence.reportNumber ?? '').trim().length > 0) ?? null;
 
   return (
-    <div className="mh14-home">
+    <div className="mh15-home">
       <HeroSection />
       <VarietyBand varieties={buildVarieties()} />
       <CollectionSection stones={stones.map(toStone)} />

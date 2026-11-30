@@ -12,10 +12,10 @@ import { SectionAction } from './SectionAction';
  * photograph becomes a portrait plate on the right, so the section reads as a
  * bench sheet rather than as a card row.
  *
- * The lead plate is the first piece's own catalogue photograph. The two pieces
- * print with the carat and price the record carries. The mounting line is
- * text, not a second action; the section's one action opens the jewellery
- * rooms.
+ * The lead plate is the first piece's own catalogue photograph, mounted in the
+ * same 20 px frame and 16 px window every other image on the page uses. The
+ * two pieces print with the carat and price the record carries; the ledger
+ * rows are cards because they are links.
  */
 export interface Piece {
   id: string;
@@ -26,28 +26,29 @@ export interface Piece {
   price: number;
 }
 
-export function JewellerySection({ pieces }: { pieces: readonly Piece[] }) {
+export function JewellerySection({ pieces }: { pieces: readonly Piece[] }): React.JSX.Element {
   const lead = pieces[0];
 
   return (
     <section
-      className="mh14-jewellery"
+      className="mh15-plate mh15-jewellery"
       data-section="jewellery"
-      aria-labelledby="mh14-jewellery-title"
+      data-ground="obsidian"
+      aria-labelledby="mh15-jewellery-title"
     >
-      <div className="mh14-wrap mh14-jewellery__grid">
-        <header className="mh14-jewellery__head">
-          <h2 id="mh14-jewellery-title" className="mh14-h2">
+      <div className="mh15-wrap mh15-jewellery__grid">
+        <header className="mh15-jewellery__head">
+          <h2 id="mh15-jewellery-title" className="mh15-h2">
             Finished at the bench.
           </h2>
-          <p className="mh14-lede mh14-lede--dark">
+          <p className="mh15-lede">
             Two atelier pieces, and the mountings a loose stone can be set into.
           </p>
         </header>
 
         {lead === undefined ? null : (
-          <figure className="mh14-jewellery__plate">
-            <span className="mh14-jewellery__frame">
+          <figure className="mh15-jewellery__plate">
+            <span className="mh15-mount mh15-hairline mh15-jewellery__frame">
               <img
                 src={lead.image}
                 alt=""
@@ -57,23 +58,23 @@ export function JewellerySection({ pieces }: { pieces: readonly Piece[] }) {
                 decoding="async"
               />
             </span>
-            <figcaption className="mh14-jewellery__caption">Record photograph</figcaption>
+            <figcaption className="mh15-note mh15-jewellery__caption">Record photograph</figcaption>
           </figure>
         )}
 
-        <div className="mh14-jewellery__body">
+        <div className="mh15-jewellery__body">
           {pieces.length > 0 ? (
-            <ul className="mh14-jewellery__ledger" role="list">
+            <ul className="mh15-ledger" role="list">
               {pieces.map((piece) => (
                 <li key={piece.id}>
-                  <Link href={piece.href} className="mh14-jewellery__row">
-                    <span className="mh14-jewellery__row-name">{piece.name}</span>
-                    <span className="mh14-jewellery__row-fact">
+                  <Link href={piece.href} className="mh15-ledger__row mh15-hairline">
+                    <span className="mh15-ledger__name">{piece.name}</span>
+                    <span className="mh15-ledger__fact">
                       {formatCarat(piece.carat)}
                       <span aria-hidden="true"> · </span>
                       {formatUsd(piece.price)}
                     </span>
-                    <span aria-hidden="true" className="mh14-jewellery__row-arrow">
+                    <span aria-hidden="true" className="mh15-ledger__arrow">
                       &rarr;
                     </span>
                   </Link>
@@ -82,13 +83,11 @@ export function JewellerySection({ pieces }: { pieces: readonly Piece[] }) {
             </ul>
           ) : null}
 
-          <p className="mh14-jewellery__mountings">
+          <p className="mh15-jewellery__mountings">
             Mountings are catalogued for rings, earrings and pendants.
           </p>
 
-          <SectionAction href="/jewellery" tone="dark">
-            Enter the jewellery rooms
-          </SectionAction>
+          <SectionAction href="/jewellery">Enter the jewellery rooms</SectionAction>
         </div>
       </div>
     </section>

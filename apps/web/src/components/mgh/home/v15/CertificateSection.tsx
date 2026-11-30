@@ -15,8 +15,8 @@ import { SectionAction } from './SectionAction';
  * join them from the tablet breakpoint, where the sheet has room. The full set
  * is always on the record's own page.
  *
- * The dossier is the page's document composition: ruled fields in one bordered
- * sheet, named at the top by the specimen and its report number.
+ * The sheet is a 20 px card with the metal rule across its head: the page's
+ * document composition, in the same material as everything else.
  */
 function value(raw: string | null | undefined): string {
   const text = raw?.trim();
@@ -30,7 +30,11 @@ interface Field {
   wide?: boolean;
 }
 
-export function CertificateSection({ record }: { record: GemstoneItem | null }) {
+export function CertificateSection({
+  record,
+}: {
+  record: GemstoneItem | null;
+}): React.JSX.Element | null {
   if (record === null) return null;
   const report = record.evidence.reportNumber?.trim() ?? '';
   if (report.length === 0) return null;
@@ -47,43 +51,42 @@ export function CertificateSection({ record }: { record: GemstoneItem | null }) 
 
   return (
     <section
-      className="mh14-certificate"
+      className="mh15-plate mh15-certificate"
       data-section="certificate"
-      aria-labelledby="mh14-certificate-title"
+      data-ground="paper"
+      aria-labelledby="mh15-certificate-title"
     >
-      <div className="mh14-wrap mh14-certificate__grid">
-        <div className="mh14-certificate__head">
-          <h2 id="mh14-certificate-title" className="mh14-h2">
+      <div className="mh15-wrap mh15-certificate__grid">
+        <div className="mh15-certificate__head">
+          <h2 id="mh15-certificate-title" className="mh15-h2">
             Every field the laboratory returned.
           </h2>
-          <p className="mh14-lede">
+          <p className="mh15-lede">
             One record, opened. A field the record does not carry prints as not recorded.
           </p>
-          <div className="mh14-certificate__action">
-            <SectionAction href={`/products/${record.slug}`}>Open the record</SectionAction>
-          </div>
+          <SectionAction href={`/products/${record.slug}`}>Open the record</SectionAction>
         </div>
 
-        <article className="mh14-dossier" aria-label={`Certificate fields for ${record.name}`}>
-          <header className="mh14-dossier__head">
-            <h3 className="mh14-dossier__specimen">{record.name}</h3>
-            <p className="mh14-dossier__number">{report}</p>
+        <article className="mh15-dossier mh15-hairline" aria-label={`Certificate fields for ${record.name}`}>
+          <header className="mh15-dossier__head">
+            <h3 className="mh15-dossier__specimen">{record.name}</h3>
+            <p className="mh15-dossier__number">{report}</p>
           </header>
 
-          <dl className="mh14-dossier__fields">
+          <dl className="mh15-dossier__fields">
             {fields.map((field) => (
               <div
                 className={[
-                  'mh14-dossier__row',
-                  field.optional === true ? 'mh14-dossier__row--optional' : '',
-                  field.wide === true ? 'mh14-dossier__row--wide' : '',
+                  'mh15-dossier__row',
+                  field.optional === true ? 'mh15-dossier__row--optional' : '',
+                  field.wide === true ? 'mh15-dossier__row--wide' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
                 key={field.label}
               >
-                <dt className="mh14-dossier__term">{field.label}</dt>
-                <dd className="mh14-dossier__value">{field.value}</dd>
+                <dt className="mh15-dossier__term">{field.label}</dt>
+                <dd className="mh15-dossier__value">{field.value}</dd>
               </div>
             ))}
           </dl>

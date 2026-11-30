@@ -1,0 +1,2001 @@
+/* =============================================================================
+   home-v15.css — "Cut and polished", the Maihan homepage, third edition
+   =============================================================================
+   Built on the gold / navy system in styles/maihan-system.css (ADR-030).
+
+   THE IDEA. v14 was an editorial grid: hard-edged plates butted together, gold
+   held back to hairlines. A cut gemstone has no hard corner and no matte
+   metal. v15 keeps the same structure and the same words, and changes the
+   material: every section is a polished plate with a 28 px edge, every card is
+   a 20 px stone tray with a 16 px image, and the brand gold is used as metal —
+   gradient grounds, gradient hairlines, gradient text and one gradient CTA —
+   instead of as a line drawn round things.
+
+   THE RHYTHM. The page alternates grounds so it reads warm, not monochrome:
+
+     hero (photograph)          verse 1  vanishing point
+     varieties   obsidian-top    gold light entering obsidian from above
+     collection  gold-leaf       gold leaf: the vault lining
+     jewellery   obsidian        the bench
+     about       paper           the house, in daylight
+     design      obsidian-side   the same light, entering from the right
+     gemologist  paper
+     try-on      obsidian
+     certificate paper
+     closing     obsidian-rising gold molten from below
+     footer      paper
+
+   Every rule is scoped to .mh15-home or .mh15-footer (the footer is the shared
+   storefront component, restyled once for every route). The navbar is not
+   touched anywhere in this file.
+
+   Radius, from the system scale plus one section step:
+     section plate 28 · card 20 · image inside a card 16 · input 12 · pill full
+   ========================================================================== */
+
+.mh15-home,
+.mh15-footer {
+  /* ── grounds ─────────────────────────────────────────────────────────── */
+  --mh15-paper: #fbf8f2;
+  --mh15-paper-plate: #fffdf8;
+  --mh15-paper-soft: #f6f1e6;
+  --mh15-deep: #08121e;
+  --mh15-deep-2: #0b1624;
+  --mh15-ink: #0d1b2a;
+  --mh15-ink-soft: #334155;
+  --mh15-muted: #526071;
+  --mh15-muted-on-gold: #47525f;
+  --mh15-muted-dark: rgba(241, 245, 249, 0.76);
+
+  /* ── gold ────────────────────────────────────────────────────────────── */
+  --mh15-gold: #c9a84c;
+  --mh15-gold-bright: #e8c96a;
+  --mh15-gold-pale: #f1dc9b;
+  --mh15-gold-deep: #8b6914;
+  --mh15-gold-ink: #7a5b10;
+  --mh15-gold-text: linear-gradient(96deg, #f1dc9b 0%, #e8c96a 46%, #c9a84c 100%);
+
+  /* ── lines ───────────────────────────────────────────────────────────── */
+  --mh15-line: rgba(13, 27, 42, 0.12);
+  --mh15-line-soft: rgba(13, 27, 42, 0.07);
+  --mh15-line-gold: rgba(139, 105, 20, 0.22);
+  --mh15-line-dark: rgba(241, 245, 249, 0.16);
+
+  /* ── radius (system scale + the section step) ────────────────────────── */
+  --mh15-r-section: 28px;
+  --mh15-r-card: var(--mi-r-dialog); /* 20px */
+  --mh15-r-image: var(--mi-r-card); /* 16px */
+  --mh15-r-input: var(--mi-r-input); /* 12px */
+  --mh15-r-pill: var(--mi-r-pill);
+
+  /* ── elevation, softened ─────────────────────────────────────────────── */
+  --mh15-shadow-plate: 0 1px 2px rgba(13, 27, 42, 0.04), 0 18px 40px -32px rgba(139, 105, 20, 0.4);
+  --mh15-shadow-plate-gold: 0 2px 4px rgba(139, 105, 20, 0.08),
+    0 30px 60px -42px rgba(139, 105, 20, 0.6);
+  --mh15-shadow-card: 0 1px 2px rgba(13, 27, 42, 0.05), 0 14px 30px -22px rgba(139, 105, 20, 0.36);
+  --mh15-shadow-card-hover: 0 2px 4px rgba(13, 27, 42, 0.06),
+    0 26px 46px -26px rgba(139, 105, 20, 0.46);
+  --mh15-shadow-dark: 0 24px 60px -44px rgba(0, 0, 0, 0.66);
+  --mh15-shadow-dark-card: 0 18px 40px -32px rgba(0, 0, 0, 0.9);
+
+  /* ── seam between plates ─────────────────────────────────────────────── */
+  --mh15-seam: 10px;
+  --mh15-plate-pad: 10px;
+
+  /* ── type & motion ───────────────────────────────────────────────────── */
+  --mh15-display: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --mh15-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --mh15-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mh15-focus: #7a5b10;
+}
+
+/* ── the page stage ───────────────────────────────────────────────────────
+   The warm paper the plates float on. The gradient is the same gold wash the
+   applet uses, at a third of the strength: it keeps the seams from reading as
+   dead margin on a long scroll. */
+
+.mh15-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--mh15-seam);
+  overflow-x: clip;
+  background-color: var(--mh15-paper);
+  background-image:
+    radial-gradient(70% 26% at 50% 0%, rgba(201, 168, 76, 0.09) 0%, rgba(201, 168, 76, 0) 70%),
+    linear-gradient(180deg, #fcf9f3 0%, #fbf8f2 42%, #f7f2e8 100%);
+  color: var(--mh15-ink);
+  font-family: var(--mh15-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.mh15-home *,
+.mh15-footer * {
+  box-sizing: border-box;
+}
+
+.mh15-home img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── the type roles ──────────────────────────────────────────────────────── */
+
+html body .mh15-home :is(h1, h2, h3),
+html body .mh15-footer :is(h1, h2, h3) {
+  margin: 0;
+  color: inherit;
+  font-family: var(--mh15-display);
+  font-weight: 300;
+  text-wrap: balance;
+}
+
+html body .mh15-home .mh15-h2 {
+  font-size: clamp(28px, 4.2vw, 44px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+html body .mh15-home .mh15-h3 {
+  font-size: 19px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+html body .mh15-home .mh15-body {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+html body .mh15-home .mh15-meta {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-wrap: pretty;
+}
+
+html body .mh15-home .mh15-label,
+html body .mh15-footer .mh15-label {
+  margin: 0;
+  font-family: var(--mh15-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+html body .mh15-home .mh15-lede {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--mh15-text-muted, var(--mh15-muted));
+  font-size: 16px;
+  line-height: 25px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+/* The small honest line: "illustrative", "record photograph". */
+html body .mh15-home .mh15-note {
+  margin: 0;
+  color: var(--mh15-text-muted, var(--mh15-muted));
+  font-size: 11.5px;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 1024px) {
+  html body .mh15-home .mh15-h2 {
+    font-size: clamp(36px, 3.1vw, 46px);
+  }
+}
+
+/* ── the grid ────────────────────────────────────────────────────────────── */
+
+.mh15-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+/* ── the section plate ────────────────────────────────────────────────────
+   `overflow: clip` cuts the plate's contents to the rounded edge (the variety
+   rail runs out to it) without creating a scroll container, so nothing inside
+   is silently scrolled and no descendant's sticky/absolute geometry changes. */
+
+.mh15-plate {
+  position: relative;
+  width: min(100% - (var(--mh15-seam) * 2), 1400px);
+  margin-inline: auto;
+  padding-block: 40px;
+  padding-inline: var(--mh15-plate-pad);
+  border-radius: var(--mh15-r-section);
+  overflow: clip;
+
+  /* Every ground re-declares this small surface vocabulary; the components
+     below read it and never carry a tone of their own. */
+  --mh15-text-muted: var(--mh15-muted);
+  --mh15-surface: var(--mh15-paper-plate);
+  --mh15-surface-hover: #ffffff;
+  --mh15-surface-line-a: rgba(201, 168, 76, 0.6);
+  --mh15-surface-line-b: rgba(139, 105, 20, 0.16);
+  --mh15-hairline: rgba(13, 27, 42, 0.14);
+  --mh15-hairline-strong: rgba(139, 105, 20, 0.5);
+  --mh15-action-bg: rgba(255, 255, 255, 0.4);
+  --mh15-action-bg-hover: #ffffff;
+  --mh15-focus: #7a5b10;
+}
+
+@media (min-width: 768px) {
+  .mh15-home,
+  .mh15-footer {
+    --mh15-seam: 12px;
+    --mh15-plate-pad: 20px;
+  }
+
+  .mh15-plate {
+    padding-block: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-home,
+  .mh15-footer {
+    --mh15-seam: 16px;
+    --mh15-plate-pad: 40px;
+  }
+
+  .mh15-plate {
+    padding-block: 88px;
+  }
+}
+
+/* ── grounds ─────────────────────────────────────────────────────────────── */
+
+.mh15-plate[data-ground="paper"] {
+  background: var(--mh15-paper-plate);
+  border: 1px solid var(--mh15-line-gold);
+  box-shadow: var(--mh15-shadow-plate);
+  color: var(--mh15-ink);
+}
+
+/* Gold leaf. Light from the top-left corner, the metal deepening towards the
+   bottom-right. Every ink on it is checked against the darkest stop. */
+.mh15-plate[data-ground="gold-leaf"] {
+  background:
+    radial-gradient(110% 84% at 6% 0%, #fffdf6 0%, rgba(255, 253, 246, 0) 52%),
+    radial-gradient(98% 80% at 98% 108%, rgba(176, 132, 26, 0.34) 0%, rgba(176, 132, 26, 0) 62%),
+    linear-gradient(166deg, #fbf1d7 0%, #f5e7c5 44%, #ecd9a9 100%);
+  border: 1px solid rgba(139, 105, 20, 0.2);
+  box-shadow: var(--mh15-shadow-plate-gold);
+  color: var(--mh15-ink);
+  --mh15-text-muted: var(--mh15-muted-on-gold);
+  --mh15-surface: rgba(255, 253, 246, 0.82);
+  --mh15-surface-hover: #fffdf6;
+  --mh15-surface-line-a: rgba(139, 105, 20, 0.5);
+  --mh15-surface-line-b: rgba(139, 105, 20, 0.14);
+  --mh15-hairline: rgba(139, 105, 20, 0.28);
+  --mh15-hairline-strong: rgba(139, 105, 20, 0.6);
+  --mh15-action-bg: rgba(255, 253, 246, 0.5);
+  --mh15-action-bg-hover: rgba(255, 253, 246, 0.92);
+  --mh15-focus: #6f5310;
+}
+
+/* Obsidian, flat: the bench and the device. */
+.mh15-plate[data-ground="obsidian"] {
+  background: linear-gradient(180deg, var(--mh15-deep-2) 0%, var(--mh15-deep) 100%);
+  box-shadow: var(--mh15-shadow-dark);
+}
+
+/* The four dark grounds share one ink and one surface vocabulary; only the
+   light's origin changes. Written as a token-only rule so each ground below
+   owns its own `background` without a specificity fight. */
+.mh15-plate[data-ground="obsidian"],
+.mh15-plate[data-ground="obsidian-top"],
+.mh15-plate[data-ground="obsidian-side"],
+.mh15-plate[data-ground="obsidian-rising"] {
+  color: #f1f5f9;
+  box-shadow: var(--mh15-shadow-dark);
+  --mh15-text-muted: var(--mh15-muted-dark);
+  --mh15-surface: rgba(241, 245, 249, 0.085);
+  --mh15-surface-hover: rgba(241, 245, 249, 0.13);
+  --mh15-surface-line-a: rgba(232, 201, 106, 0.66);
+  --mh15-surface-line-b: rgba(201, 168, 76, 0.16);
+  --mh15-hairline: rgba(241, 245, 249, 0.2);
+  --mh15-hairline-strong: rgba(232, 201, 106, 0.62);
+  --mh15-action-bg: rgba(241, 245, 249, 0.05);
+  --mh15-action-bg-hover: rgba(241, 245, 249, 0.11);
+  --mh15-focus: var(--mh15-gold-pale);
+}
+
+/* Obsidian with the gold light entering from above: the first dark section
+   under the hero, and the reason the band reads as lit rather than black. */
+.mh15-plate[data-ground="obsidian-top"] {
+  background:
+    radial-gradient(90% 78% at 50% -18%, rgba(232, 201, 106, 0.22) 0%, rgba(232, 201, 106, 0) 62%),
+    linear-gradient(180deg, #0c1826 0%, var(--mh15-deep) 70%, #0a1320 100%);
+}
+
+/* The same light, entering from the right, for the commission band. */
+.mh15-plate[data-ground="obsidian-side"] {
+  background:
+    radial-gradient(86% 100% at 104% 4%, rgba(201, 168, 76, 0.2) 0%, rgba(201, 168, 76, 0) 62%),
+    linear-gradient(180deg, #0c1826 0%, var(--mh15-deep) 74%, #0a1320 100%);
+}
+
+/* The closing: the metal molten below the fold, rising into the plate. */
+.mh15-plate[data-ground="obsidian-rising"] {
+  background:
+    radial-gradient(104% 130% at 82% 132%, rgba(201, 168, 76, 0.42) 0%, rgba(201, 168, 76, 0) 64%),
+    radial-gradient(70% 90% at 4% -30%, rgba(232, 201, 106, 0.14) 0%, rgba(232, 201, 106, 0) 58%),
+    linear-gradient(160deg, #0c1826 0%, var(--mh15-deep) 62%, #0a1320 100%);
+}
+
+/* ── the card ─────────────────────────────────────────────────────────────
+   20 px outside, 4 px mount, 16 px image: concentric by construction, with the
+   gold gradient hairline living in the mount. One fact line, one link.
+
+   `.mh15-panel` is the same surface with no lift, for content that is not
+   clickable (the three commission stages). A card that rises under the
+   pointer has promised a destination. */
+
+.mh15-card,
+.mh15-panel {
+  position: relative;
+  display: block;
+  border-radius: var(--mh15-r-card);
+  background: var(--mh15-surface);
+  box-shadow: var(--mh15-shadow-card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.mh15-card {
+  padding: 4px;
+  transition:
+    transform 220ms var(--mh15-ease),
+    box-shadow 220ms var(--mh15-ease),
+    background-color 220ms var(--mh15-ease);
+}
+
+.mh15-card::after,
+.mh15-panel::after,
+.mh15-hairline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    142deg,
+    var(--mh15-surface-line-a) 0%,
+    var(--mh15-surface-line-b) 44%,
+    var(--mh15-surface-line-a) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.mh15-card:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  background: var(--mh15-surface-hover);
+  box-shadow: var(--mh15-shadow-card-hover);
+}
+
+.mh15-plate[data-ground="obsidian"] .mh15-card,
+.mh15-plate[data-ground="obsidian-top"] .mh15-card,
+.mh15-plate[data-ground="obsidian-side"] .mh15-card,
+.mh15-plate[data-ground="obsidian-rising"] .mh15-card,
+.mh15-plate[data-ground="obsidian"] .mh15-panel,
+.mh15-plate[data-ground="obsidian-top"] .mh15-panel,
+.mh15-plate[data-ground="obsidian-side"] .mh15-panel {
+  box-shadow: var(--mh15-shadow-dark-card);
+}
+
+.mh15-plate[data-ground="obsidian"] .mh15-card:is(:hover, :focus-visible),
+.mh15-plate[data-ground="obsidian-top"] .mh15-card:is(:hover, :focus-visible),
+.mh15-plate[data-ground="obsidian-side"] .mh15-card:is(:hover, :focus-visible) {
+  box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 1);
+}
+
+.mh15-card__media {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--mh15-r-image);
+  background: #05080d;
+}
+
+.mh15-card__media img {
+  width: 100%;
+  object-fit: cover;
+  transition:
+    transform 400ms var(--mh15-ease),
+    opacity 300ms var(--mh15-ease);
+}
+
+.mh15-card:is(:hover, :focus-visible) .mh15-card__media img {
+  transform: scale(1.02);
+}
+
+/* ── the one action ───────────────────────────────────────────────────────
+   A soft pill with a 1 px hairline. No arrow: the page has two directional
+   cues (the field's submit and the closing CTA) and eight more would turn the
+   arrow into decoration. */
+
+.mh15-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--mh15-hairline);
+  border-radius: var(--mh15-r-pill);
+  background: var(--mh15-action-bg);
+  color: inherit;
+  font-family: var(--mh15-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition:
+    transform 200ms var(--mh15-ease),
+    border-color 200ms var(--mh15-ease),
+    background-color 200ms var(--mh15-ease),
+    box-shadow 200ms var(--mh15-ease);
+}
+
+.mh15-action:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  border-color: var(--mh15-hairline-strong);
+  background: var(--mh15-action-bg-hover);
+  box-shadow: 0 12px 24px -18px rgba(139, 105, 20, 0.5);
+}
+
+.mh15-action:active {
+  transform: translateY(0);
+}
+
+/* ── focus ────────────────────────────────────────────────────────────────
+   2 px, on the surface's own light: gold ink on paper and gold leaf, pale gold
+   on obsidian. Never removed, never colour-only. */
+
+.mh15-home :focus-visible,
+.mh15-footer :focus-visible {
+  outline: 2px solid var(--mh15-focus);
+  outline-offset: 3px;
+}
+
+/* ══ 1. HERO ═══════════════════════════════════════════════════════════════
+   The hero's own rules live in styles/home-hero.css, together with the ask
+   field. This file only sets the plate that follows it. */
+
+/* ══ 2. VARIETIES ═════════════════════════════════════════════════════════ */
+
+.mh15-varieties__intro {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* The band moves only from the desktop breakpoint, so the pause control is
+   shown there and hidden (not merely covered) below it. */
+.mh15-varieties__pause-input,
+.mh15-varieties__pause {
+  display: none;
+}
+
+.mh15-varieties__rail {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+
+.mh15-varieties__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.mh15-varieties__track {
+  display: flex;
+  width: max-content;
+  padding-inline: var(--mh15-plate-pad);
+}
+
+.mh15-varieties__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  list-style: none;
+}
+
+.mh15-varieties__list > li {
+  flex: 0 0 min(48vw, 214px);
+  scroll-snap-align: start;
+}
+
+.mh15-varieties__list--echo {
+  display: none;
+}
+
+/* The echo is a duplicate of the same links, aria-hidden and untabbable: it
+   must not answer the pointer either, or the seam would lift a card nobody
+   can press. */
+.mh15-varieties__list--echo .mh15-card {
+  pointer-events: none;
+}
+
+.mh15-variety__body {
+  display: block;
+  padding: 12px 10px 12px;
+}
+
+.mh15-variety .mh15-card__media img {
+  aspect-ratio: 1 / 1;
+}
+
+.mh15-variety__name {
+  display: block;
+  font-family: var(--mh15-display);
+  font-size: 15.5px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.mh15-variety__fact {
+  display: block;
+  margin-top: 3px;
+  color: var(--mh15-text-muted);
+  font-size: 12px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh15-varieties__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .mh15-varieties__intro {
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .mh15-variety .mh15-card__media img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .mh15-varieties__list {
+    gap: 20px;
+  }
+
+  .mh15-varieties__list > li {
+    flex-basis: 30vw;
+  }
+
+  .mh15-varieties__foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-varieties {
+    padding-block: 72px 56px;
+  }
+
+  .mh15-varieties__rail {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  .mh15-varieties__track {
+    padding-inline: 0;
+  }
+
+  .mh15-varieties__list {
+    padding-right: 20px;
+  }
+
+  .mh15-varieties__list > li {
+    flex: 0 0 236px;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .mh15-varieties__list--echo {
+    display: flex;
+  }
+
+  .mh15-varieties__track {
+    animation: mh15-band 72s linear infinite;
+  }
+
+  .mh15-varieties__rail:hover .mh15-varieties__track,
+  .mh15-varieties__rail:focus-within .mh15-varieties__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes mh15-band {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .mh15-varieties__pause-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .mh15-varieties__pause {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 2px;
+    color: var(--mh15-text-muted);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .mh15-varieties__pause-play {
+    display: none;
+  }
+
+  .mh15-varieties__pause-input:focus-visible ~ .mh15-varieties__intro .mh15-varieties__pause {
+    outline: 2px solid var(--mh15-gold-pale);
+    outline-offset: 2px;
+  }
+
+  .mh15-varieties__pause-input:checked ~ .mh15-varieties__intro .mh15-varieties__pause-play {
+    display: inline;
+  }
+
+  .mh15-varieties__pause-input:checked ~ .mh15-varieties__intro .mh15-varieties__pause-pause {
+    display: none;
+  }
+
+  .mh15-varieties__pause-input:checked ~ .mh15-varieties__rail .mh15-varieties__track {
+    animation-play-state: paused;
+  }
+}
+
+/* ══ 3. THE COLLECTION ════════════════════════════════════════════════════ */
+
+.mh15-collection__head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mh15-tray {
+  display: flex;
+  margin: 0;
+  padding: 0 0 2px;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  /* The rail runs out to the plate's own edge, so a card can be swiped off the
+     rounded corner instead of stopping inside a dead gutter. */
+  margin-inline: calc(var(--mh15-plate-pad) * -1);
+  padding-inline: var(--mh15-plate-pad);
+  list-style: none;
+}
+
+.mh15-tray::-webkit-scrollbar {
+  display: none;
+}
+
+.mh15-tray__item {
+  flex: 0 0 min(56vw, 236px);
+  scroll-snap-align: start;
+}
+
+.mh15-stone .mh15-card__media img {
+  aspect-ratio: 1 / 1;
+}
+
+.mh15-stone__body {
+  display: block;
+  padding: 12px 8px 10px;
+}
+
+.mh15-stone__name {
+  display: block;
+  font-family: var(--mh15-display);
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.mh15-stone__fact {
+  display: block;
+  margin-top: 2px;
+  color: var(--mh15-text-muted);
+  font-size: 12px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh15-stone__record {
+  display: none;
+}
+
+.mh15-collection__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  .mh15-tray {
+    display: grid;
+    margin-inline: 0;
+    padding-inline: 0;
+    max-width: 660px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .mh15-tray__item {
+    flex: none;
+  }
+
+  .mh15-tray__item:nth-child(2) {
+    margin-top: 30px;
+  }
+
+  .mh15-stone__body {
+    padding: 14px 10px 12px;
+  }
+
+  .mh15-stone__name {
+    font-size: 17px;
+    line-height: 23px;
+  }
+
+  .mh15-stone__fact {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .mh15-stone__record {
+    display: block;
+    margin-top: 5px;
+    max-width: 26ch;
+    color: var(--mh15-text-muted);
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .mh15-collection__foot {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    margin-top: 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-collection__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 48px;
+    margin-bottom: 34px;
+  }
+
+  .mh15-collection__head .mh15-lede {
+    justify-self: end;
+  }
+
+  .mh15-tray {
+    max-width: 940px;
+    gap: 26px;
+  }
+
+  .mh15-stone .mh15-card__media img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .mh15-tray__item:nth-child(2) {
+    margin-top: 40px;
+  }
+}
+
+/* ══ 4. JEWELLERY ═════════════════════════════════════════════════════════ */
+
+.mh15-jewellery__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 116px;
+  column-gap: 14px;
+  row-gap: 22px;
+}
+
+.mh15-jewellery__head {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.mh15-jewellery__body {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  justify-items: start;
+}
+
+.mh15-jewellery__plate {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin: 0;
+}
+
+.mh15-jewellery__frame {
+  display: block;
+}
+
+.mh15-jewellery__frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 55%;
+  border-radius: var(--mh15-r-image);
+}
+
+.mh15-jewellery__caption {
+  margin-top: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.mh15-ledger {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  list-style: none;
+}
+
+.mh15-ledger__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 16px;
+  border-radius: var(--mh15-r-card);
+  background: var(--mh15-surface);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 200ms var(--mh15-ease),
+    background-color 200ms var(--mh15-ease);
+}
+
+.mh15-ledger__row:is(:hover, :focus-visible) {
+  transform: translateY(-1px);
+  background: var(--mh15-surface-hover);
+}
+
+.mh15-ledger__name {
+  font-family: var(--mh15-display);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.mh15-ledger__fact {
+  color: var(--mh15-text-muted);
+  font-size: 13px;
+  line-height: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh15-ledger__arrow {
+  color: var(--mh15-gold-bright);
+  transition: transform 300ms var(--mh15-ease);
+}
+
+.mh15-ledger__row:is(:hover, :focus-visible) .mh15-ledger__arrow {
+  transform: translateX(3px);
+}
+
+.mh15-jewellery__mountings {
+  margin: 0;
+  color: var(--mh15-text-muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+@media (min-width: 360px) {
+  .mh15-jewellery__grid {
+    grid-template-columns: minmax(0, 1fr) 136px;
+    column-gap: 16px;
+  }
+
+  .mh15-jewellery__frame img {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (min-width: 768px) {
+  .mh15-jewellery__grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    row-gap: 24px;
+  }
+
+  .mh15-jewellery__head {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+
+  .mh15-jewellery__body {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    gap: 20px;
+  }
+
+  .mh15-jewellery__plate {
+    grid-column: 5 / 9;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .mh15-jewellery__frame img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .mh15-jewellery__caption {
+    font-size: 10px;
+    line-height: 15px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-jewellery__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: 24px;
+    row-gap: 24px;
+  }
+
+  .mh15-jewellery__head {
+    grid-column: 1 / 7;
+    grid-row: 1;
+  }
+
+  .mh15-jewellery__body {
+    grid-column: 1 / 7;
+    grid-row: 2;
+    gap: 20px;
+    padding-top: 4px;
+  }
+
+  .mh15-jewellery__plate {
+    grid-column: 8 / 13;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+/* ══ 5. THE HOUSE ═════════════════════════════════════════════════════════ */
+
+.mh15-about__statement {
+  max-width: 20ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: clamp(30px, 4.8vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  font-weight: 300;
+}
+
+.mh15-about__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.mh15-about__plate {
+  margin: 0;
+}
+
+.mh15-mount {
+  position: relative;
+  display: block;
+  padding: 4px;
+  border-radius: var(--mh15-r-card);
+  background: var(--mh15-surface);
+  box-shadow: var(--mh15-shadow-card);
+}
+
+.mh15-mount img {
+  width: 100%;
+  border-radius: var(--mh15-r-image);
+}
+
+.mh15-plate[data-ground="obsidian"] .mh15-mount,
+.mh15-plate[data-ground="obsidian-top"] .mh15-mount,
+.mh15-plate[data-ground="obsidian-side"] .mh15-mount {
+  box-shadow: var(--mh15-shadow-dark-card);
+}
+
+.mh15-about__frame img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.mh15-about__caption {
+  margin-top: 10px;
+}
+
+.mh15-about__copy {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding-top: 4px;
+}
+
+@media (min-width: 768px) {
+  .mh15-about__body {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: 32px;
+    margin-top: 34px;
+  }
+
+  .mh15-about__copy {
+    padding-top: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-about__statement {
+    max-width: 18ch;
+  }
+
+  .mh15-about__body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    margin-top: 44px;
+  }
+
+  .mh15-about__plate {
+    grid-column: 3 / 6;
+    max-width: 310px;
+    justify-self: center;
+  }
+
+  .mh15-about__copy {
+    grid-column: 7 / 11;
+    padding-top: 40px;
+  }
+}
+
+/* ══ 6. DESIGN YOUR OWN ═══════════════════════════════════════════════════ */
+
+.mh15-dyo__grid {
+  display: grid;
+  gap: 22px;
+}
+
+.mh15-dyo__head {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+/* Gradient text is the page's one metallic word. The fallback colour is the
+   same gold at a stop that clears AA on obsidian, so a browser that cannot
+   clip a background to text still paints readable type. */
+.mh15-gold-text {
+  color: var(--mh15-gold-bright);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .mh15-gold-text {
+    background-image: var(--mh15-gold-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.mh15-dyo__steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.mh15-dyo__step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 14px 16px 16px;
+}
+
+.mh15-dyo__num {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 3px;
+  color: var(--mh15-gold-bright);
+}
+
+.mh15-dyo__step .mh15-h3 {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mh15-dyo__step .mh15-meta {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--mh15-text-muted);
+}
+
+@media (min-width: 768px) {
+  .mh15-dyo__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .mh15-dyo__step {
+    display: block;
+    padding: 20px 20px 24px;
+  }
+
+  .mh15-dyo__step .mh15-label {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .mh15-dyo__step .mh15-meta {
+    margin-top: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-dyo__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  /* No sticky heading: the storefront wrapper sets `overflow-x: clip`, which
+     makes it the sticky container, so a `position: sticky` head here would
+     never move. The section is short enough at desktop that pinning it buys
+     nothing; the declaration is gone rather than dead. */
+  .mh15-dyo__head {
+    grid-column: 1 / 5;
+  }
+
+  .mh15-dyo__steps {
+    grid-column: 6 / 13;
+  }
+}
+
+/* ══ 7. THE AI GEMOLOGIST ════════════════════════════════════════════════ */
+
+.mh15-gemologist__grid {
+  display: grid;
+  gap: 24px;
+}
+
+html body .mh15-home .mh15-gemologist__question {
+  max-width: 17ch;
+  font-size: clamp(34px, 5.4vw, 66px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 300;
+}
+
+.mh15-gemologist__mark {
+  color: var(--mh15-gold-ink);
+}
+
+.mh15-gemologist__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 18px;
+  position: relative;
+}
+
+/* The gold rule above the footnote, as metal rather than a hairline. */
+.mh15-gemologist__foot::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.5px;
+  border-radius: var(--mh15-r-pill);
+  background: linear-gradient(90deg, var(--mh15-gold) 0%, rgba(201, 168, 76, 0.08) 100%);
+}
+
+.mh15-gemologist__line {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--mh15-text-muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+@media (min-width: 1024px) {
+  .mh15-gemologist__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: end;
+  }
+
+  .mh15-gemologist__question {
+    grid-column: 1 / 8;
+  }
+
+  .mh15-gemologist__foot {
+    grid-column: 8 / 13;
+    padding-top: 22px;
+  }
+}
+
+/* ══ 8. TRY-ON ═══════════════════════════════════════════════════════════ */
+
+.mh15-tryon__stage {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.mh15-tryon__copy {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.mh15-tryon__phone {
+  position: relative;
+  width: min(100%, 156px);
+  margin: 0;
+  justify-self: center;
+}
+
+/* The bench light behind the device: one soft gold wash, not a glow. */
+.mh15-tryon__phone::before {
+  content: "";
+  position: absolute;
+  inset: -22% -34% -10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(201, 168, 76, 0.22) 0%, rgba(201, 168, 76, 0) 72%);
+  pointer-events: none;
+}
+
+.mh15-tryon__screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  padding: 7px;
+  border-radius: var(--mi-r-dock);
+  background: rgba(241, 245, 249, 0.06);
+  box-shadow: var(--mh15-shadow-dark-card);
+}
+
+.mh15-tryon__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    142deg,
+    rgba(232, 201, 106, 0.62) 0%,
+    rgba(201, 168, 76, 0.12) 46%,
+    rgba(232, 201, 106, 0.5) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.mh15-tryon__glass {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #000;
+}
+
+.mh15-tryon__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.mh15-tryon__caption {
+  margin: 10px 0 0;
+  text-align: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+@media (min-width: 768px) {
+  .mh15-tryon__stage {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .mh15-tryon__copy {
+    grid-column: 1 / 5;
+  }
+
+  .mh15-tryon__phone {
+    grid-column: 5 / 9;
+    width: min(100%, 200px);
+  }
+
+  .mh15-tryon__screen {
+    aspect-ratio: 9 / 19;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-tryon__stage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .mh15-tryon__phone {
+    grid-column: 2 / 6;
+    grid-row: 1;
+    width: 100%;
+    max-width: 224px;
+  }
+
+  .mh15-tryon__copy {
+    grid-column: 7 / 12;
+    grid-row: 1;
+  }
+}
+
+/* ══ 9. CERTIFICATE INTELLIGENCE ══════════════════════════════════════════ */
+
+.mh15-certificate__grid {
+  display: grid;
+  gap: 18px;
+}
+
+.mh15-certificate__head {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  align-content: start;
+}
+
+.mh15-dossier {
+  position: relative;
+  padding: 16px;
+  border-radius: var(--mh15-r-card);
+  background: var(--mh15-surface);
+  box-shadow: var(--mh15-shadow-card);
+}
+
+/* The metal rule across the head of the sheet. */
+.mh15-dossier::before {
+  content: "";
+  position: absolute;
+  inset: 0 16px auto;
+  height: 1.5px;
+  border-radius: var(--mh15-r-pill);
+  background: linear-gradient(90deg, var(--mh15-gold-bright) 0%, var(--mh15-gold-deep) 100%);
+}
+
+.mh15-dossier__head {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--mh15-line-soft);
+}
+
+html body .mh15-home .mh15-dossier__specimen {
+  margin: 0;
+  font-family: var(--mh15-display);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.mh15-dossier__number {
+  margin: 3px 0 0;
+  color: var(--mh15-text-muted);
+  font-family: var(--mh15-display);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.mh15-dossier__fields {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.mh15-dossier__row {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--mh15-line-soft);
+}
+
+.mh15-dossier__row--optional {
+  display: none;
+}
+
+.mh15-dossier__row--wide {
+  grid-column: 1 / -1;
+}
+
+.mh15-dossier__term {
+  color: var(--mh15-text-muted);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+}
+
+.mh15-dossier__value {
+  margin: 2px 0 0;
+  color: var(--mh15-ink);
+  font-size: 12.5px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .mh15-certificate__grid {
+    gap: 26px;
+  }
+
+  .mh15-dossier {
+    padding: 24px 26px;
+  }
+
+  .mh15-dossier::before {
+    inset-inline: 26px;
+  }
+
+  .mh15-dossier__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mh15-dossier__row {
+    display: grid;
+    grid-template-columns: minmax(120px, 32%) minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 9px;
+  }
+
+  .mh15-dossier__row--optional {
+    display: grid;
+  }
+
+  .mh15-dossier__term {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .mh15-dossier__value {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-certificate__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .mh15-certificate__head {
+    grid-column: 1 / 6;
+    padding-top: 8px;
+  }
+
+  .mh15-dossier {
+    grid-column: 6 / 13;
+    padding: 30px 34px;
+  }
+
+  .mh15-dossier::before {
+    inset-inline: 34px;
+  }
+}
+
+/* ══ 10. THE CLOSING INVITATION ══════════════════════════════════════════ */
+
+.mh15-closing {
+  padding-block: 44px;
+}
+
+.mh15-closing__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+}
+
+html body .mh15-home .mh15-closing__line {
+  font-size: clamp(28px, 3.8vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  color: var(--mh15-gold-pale);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  html body .mh15-home .mh15-closing__line {
+    background-image: linear-gradient(94deg, #f6e9bd 0%, #e8c96a 52%, #d7b55c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.mh15-closing__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--mh15-r-pill);
+  background-color: var(--mi-gold-deep);
+  background-image: var(--mi-gold-cta);
+  color: #ffffff;
+  font-family: var(--mh15-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow:
+    var(--mi-shadow-gold-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    transform 160ms var(--mi-ease-silk),
+    box-shadow 160ms var(--mi-ease-silk);
+}
+
+.mh15-closing__button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    var(--mi-shadow-gold),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.mh15-closing__button:active {
+  transform: translateY(0);
+}
+
+.mh15-closing__arrow {
+  display: inline-block;
+  transition: transform 300ms var(--mh15-ease);
+}
+
+.mh15-closing__button:is(:hover, :focus-visible) .mh15-closing__arrow {
+  transform: translateX(4px);
+}
+
+@media (min-width: 768px) {
+  .mh15-closing {
+    padding-block: 64px;
+  }
+
+  .mh15-closing__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .mh15-closing__button {
+    flex: none;
+    justify-content: flex-start;
+    padding: 0 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-closing {
+    padding-block: 76px;
+  }
+}
+
+/* ══ 11. THE FOOTER ═══════════════════════════════════════════════════════
+   Rendered by the shared StorefrontFooter on every storefront route. Its
+   markup is unchanged; only the material is, so the storefront closes the same
+   way it opened. */
+
+.mh15-footer {
+  width: min(100% - (var(--mh15-seam) * 2), 1400px);
+  margin: var(--mh15-seam) auto;
+  padding: 24px var(--mh15-plate-pad) 20px;
+  border: 1px solid var(--mh15-line-gold);
+  border-radius: var(--mh15-r-section);
+  background: var(--mh15-paper-plate);
+  box-shadow: var(--mh15-shadow-plate);
+  color: var(--mh15-ink);
+  font-family: var(--mh15-sans);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.mh15-footer__inner {
+  display: grid;
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mh15-footer__brand {
+  grid-column: 1 / -1;
+}
+
+.mh15-footer__wordmark {
+  display: inline-block;
+  color: var(--mh15-ink);
+  font-family: var(--mh15-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.mh15-footer__tagline {
+  max-width: 40ch;
+  margin: 8px 0 0;
+  color: var(--mh15-muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.mh15-footer__address {
+  display: none;
+  margin-top: 12px;
+  color: var(--mh15-muted);
+  font-size: 13px;
+  line-height: 20px;
+  font-style: normal;
+}
+
+.mh15-footer__address a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mh15-footer__accordions {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+}
+
+.mh15-fcol {
+  border-radius: var(--mh15-r-input);
+  background: var(--mh15-paper-soft);
+  transition: background-color 200ms var(--mh15-ease);
+}
+
+.mh15-fcol[open] {
+  background: #fffdf8;
+  box-shadow: inset 0 0 0 1px var(--mh15-line-gold);
+}
+
+.mh15-fcol__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mh15-fcol__summary::-webkit-details-marker {
+  display: none;
+}
+
+.mh15-fcol__summary:hover .mh15-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mh15-fcol__mark {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+
+.mh15-fcol__mark::before,
+.mh15-fcol__mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 12px;
+  height: 1px;
+  background: var(--mh15-gold-deep);
+  transition: transform 150ms var(--mh15-ease);
+}
+
+.mh15-fcol__mark::after {
+  transform: rotate(90deg);
+}
+
+.mh15-fcol[open] .mh15-fcol__mark::after {
+  transform: rotate(0deg);
+}
+
+.mh15-fcol nav {
+  padding: 0 14px 8px;
+}
+
+.mh15-footer__columns {
+  display: none;
+}
+
+.mh15-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh15-footer__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mh15-ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.mh15-footer__list a:is(:hover, :focus-visible) {
+  color: var(--mh15-gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mh15-footer__note {
+  grid-column: 1 / -1;
+  max-width: 92ch;
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--mh15-line);
+  color: var(--mh15-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.mh15-footer__note strong {
+  color: var(--mh15-ink);
+  font-weight: 600;
+}
+
+.mh15-footer__base {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mh15-line);
+}
+
+.mh15-footer__base p {
+  margin: 0;
+  color: var(--mh15-muted);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mh15-footer__base-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.mh15-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  gap: 4px 16px;
+  list-style: none;
+}
+
+.mh15-footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  color: var(--mh15-muted);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.mh15-footer__legal a:is(:hover, :focus-visible) {
+  color: var(--mh15-gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .mh15-footer {
+    padding-block: 56px 40px;
+    --mh15-plate-pad: 20px;
+  }
+
+  .mh15-footer__inner {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mh15-footer {
+    padding-block: 72px 40px;
+    --mh15-plate-pad: 40px;
+  }
+
+  .mh15-footer__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .mh15-footer__address {
+    display: block;
+  }
+
+  .mh15-footer__brand {
+    grid-column: 1 / 5;
+  }
+
+  .mh15-footer__wordmark {
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  .mh15-footer__accordions {
+    display: none;
+  }
+
+  .mh15-footer__columns {
+    display: grid;
+    grid-column: 6 / 13;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .mh15-fcol-wide__title {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--mh15-line);
+    color: var(--mh15-muted);
+  }
+}
+
+/* ── motion off ─────────────────────────────────────────────────────────────
+   Nothing above carries information in its movement, so the reduced-motion
+   page is the same page: the band stops, the lifts flatten, the marquee echo
+   is never rendered. */
+
+@media (prefers-reduced-motion: reduce) {
+  .mh15-home *,
+  .mh15-home *::before,
+  .mh15-home *::after,
+  .mh15-footer *,
+  .mh15-footer *::before,
+  .mh15-footer *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .mh15-card:is(:hover, :focus-visible),
+  .mh15-action:is(:hover, :focus-visible),
+  .mh15-ledger__row:is(:hover, :focus-visible),
+  .mh15-closing__button:hover,
+  .mh15-card:is(:hover, :focus-visible) .mh15-card__media img,
+  .mh15-closing__button:is(:hover, :focus-visible) .mh15-closing__arrow,
+  .mh15-ledger__row:is(:hover, :focus-visible) .mh15-ledger__arrow {
+    transform: none;
+  }
+}
