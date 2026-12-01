@@ -1,0 +1,3078 @@
+{
+  "summary": {
+    "base": "http://localhost:3216",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "routes": 14,
+    "statuses": [
+      200
+    ],
+    "axeNodes": 0,
+    "overflowMax": 0,
+    "clippedContainers": 0,
+    "consoleErrorCount": 0,
+    "cardsWithoutRatio": 0,
+    "brokenImages": 0
+  },
+  "consoleErrors": [],
+  "results": [
+    {
+      "route": "home",
+      "url": "/",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 21,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        },
+        {
+          "ratio": 0.8,
+          "width": 241.6
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "The stone comes first."
+      ]
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 21,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        },
+        {
+          "ratio": 0.8,
+          "width": 292
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "The stone comes first."
+      ]
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 21,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 222.4
+        },
+        {
+          "ratio": 0.8,
+          "width": 214
+        },
+        {
+          "ratio": 0.8,
+          "width": 214
+        },
+        {
+          "ratio": 0.8,
+          "width": 214
+        },
+        {
+          "ratio": 0.8,
+          "width": 334
+        },
+        {
+          "ratio": 0.8,
+          "width": 334
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "The stone comes first."
+      ]
+    },
+    {
+      "route": "home",
+      "url": "/",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 21,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 228
+        },
+        {
+          "ratio": 0.8,
+          "width": 288
+        },
+        {
+          "ratio": 0.8,
+          "width": 288
+        },
+        {
+          "ratio": 0.8,
+          "width": 288
+        },
+        {
+          "ratio": 0.8,
+          "width": 233.3
+        },
+        {
+          "ratio": 0.8,
+          "width": 233.3
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "The stone comes first."
+      ]
+    },
+    {
+      "route": "gemstones",
+      "url": "/gemstones",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "gemstones",
+      "url": "/gemstones",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "gemstones",
+      "url": "/gemstones",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "gemstones",
+      "url": "/gemstones",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "varieties",
+      "url": "/varieties",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "varieties",
+      "url": "/varieties",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "varieties",
+      "url": "/varieties",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "varieties",
+      "url": "/varieties",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 19,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Every natural gemstone family."
+      ]
+    },
+    {
+      "route": "jewellery",
+      "url": "/jewellery",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 10,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Finished at the bench."
+      ]
+    },
+    {
+      "route": "jewellery",
+      "url": "/jewellery",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 10,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Finished at the bench."
+      ]
+    },
+    {
+      "route": "jewellery",
+      "url": "/jewellery",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 10,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Finished at the bench."
+      ]
+    },
+    {
+      "route": "jewellery",
+      "url": "/jewellery",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 3,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 10,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Finished at the bench."
+      ]
+    },
+    {
+      "route": "variety-tanzanite",
+      "url": "/varieties/tanzanite",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 280
+        },
+        {
+          "ratio": 0.8,
+          "width": 280
+        },
+        {
+          "ratio": 0.8,
+          "width": 280
+        },
+        {
+          "ratio": 0.8,
+          "width": 280
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Tanzanite"
+      ]
+    },
+    {
+      "route": "variety-tanzanite",
+      "url": "/varieties/tanzanite",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 350
+        },
+        {
+          "ratio": 0.8,
+          "width": 350
+        },
+        {
+          "ratio": 0.8,
+          "width": 350
+        },
+        {
+          "ratio": 0.8,
+          "width": 350
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Tanzanite"
+      ]
+    },
+    {
+      "route": "variety-tanzanite",
+      "url": "/varieties/tanzanite",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Tanzanite"
+      ]
+    },
+    {
+      "route": "variety-tanzanite",
+      "url": "/varieties/tanzanite",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 386.7
+        },
+        {
+          "ratio": 0.8,
+          "width": 386.7
+        },
+        {
+          "ratio": 0.8,
+          "width": 386.7
+        },
+        {
+          "ratio": 0.8,
+          "width": 386.7
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Tanzanite"
+      ]
+    },
+    {
+      "route": "variety-pairs",
+      "url": "/tanzanite-pairs",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "variety-pairs",
+      "url": "/tanzanite-pairs",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "variety-pairs",
+      "url": "/tanzanite-pairs",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "variety-pairs",
+      "url": "/tanzanite-pairs",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "variety-rings",
+      "url": "/tanzanite-rings",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "variety-rings",
+      "url": "/tanzanite-rings",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "variety-rings",
+      "url": "/tanzanite-rings",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "variety-rings",
+      "url": "/tanzanite-rings",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 0,
+        "shell": 0,
+        "plate": 0,
+        "masthead": 0,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "We couldn't find that gemstone variety."
+      ]
+    },
+    {
+      "route": "colour-blue",
+      "url": "/colour/blue",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Royal & Cornflower Blue"
+      ]
+    },
+    {
+      "route": "colour-blue",
+      "url": "/colour/blue",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Royal & Cornflower Blue"
+      ]
+    },
+    {
+      "route": "colour-blue",
+      "url": "/colour/blue",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Royal & Cornflower Blue"
+      ]
+    },
+    {
+      "route": "colour-blue",
+      "url": "/colour/blue",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 4,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Royal & Cornflower Blue"
+      ]
+    },
+    {
+      "route": "search",
+      "url": "/search?q=sapphire",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 5,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Results for “sapphire”"
+      ]
+    },
+    {
+      "route": "search",
+      "url": "/search?q=sapphire",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 5,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Results for “sapphire”"
+      ]
+    },
+    {
+      "route": "search",
+      "url": "/search?q=sapphire",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 5,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Results for “sapphire”"
+      ]
+    },
+    {
+      "route": "search",
+      "url": "/search?q=sapphire",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 5,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Results for “sapphire”"
+      ]
+    },
+    {
+      "route": "favorites",
+      "url": "/favorites",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Favourites"
+      ]
+    },
+    {
+      "route": "favorites",
+      "url": "/favorites",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Favourites"
+      ]
+    },
+    {
+      "route": "favorites",
+      "url": "/favorites",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Favourites"
+      ]
+    },
+    {
+      "route": "favorites",
+      "url": "/favorites",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Favourites"
+      ]
+    },
+    {
+      "route": "compare",
+      "url": "/compare",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Compare"
+      ]
+    },
+    {
+      "route": "compare",
+      "url": "/compare",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Compare"
+      ]
+    },
+    {
+      "route": "compare",
+      "url": "/compare",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Compare"
+      ]
+    },
+    {
+      "route": "compare",
+      "url": "/compare",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 0,
+        "sectionHeader": 0,
+        "empty": 1
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Compare"
+      ]
+    },
+    {
+      "route": "product",
+      "url": "/products/ratnapura-cornflower-blue-sapphire-2-04ct",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "2.04 ct Cornflower Blue Sapphire"
+      ]
+    },
+    {
+      "route": "product",
+      "url": "/products/ratnapura-cornflower-blue-sapphire-2-04ct",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "2.04 ct Cornflower Blue Sapphire"
+      ]
+    },
+    {
+      "route": "product",
+      "url": "/products/ratnapura-cornflower-blue-sapphire-2-04ct",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "2.04 ct Cornflower Blue Sapphire"
+      ]
+    },
+    {
+      "route": "product",
+      "url": "/products/ratnapura-cornflower-blue-sapphire-2-04ct",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "2.04 ct Cornflower Blue Sapphire"
+      ]
+    },
+    {
+      "route": "setting",
+      "url": "/settings/SET-ARCH-SOL-01",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Architectural Cathedral Solitaire Ring"
+      ]
+    },
+    {
+      "route": "setting",
+      "url": "/settings/SET-ARCH-SOL-01",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Architectural Cathedral Solitaire Ring"
+      ]
+    },
+    {
+      "route": "setting",
+      "url": "/settings/SET-ARCH-SOL-01",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Architectural Cathedral Solitaire Ring"
+      ]
+    },
+    {
+      "route": "setting",
+      "url": "/settings/SET-ARCH-SOL-01",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 0,
+        "hero": 1,
+        "sectionHeader": 0,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 0,
+      "cardImages": [],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "Architectural Cathedral Solitaire Ring"
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        },
+        {
+          "ratio": 0.8,
+          "width": 240
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "One card, one hero.",
+        "1.31 ct Violetish Blue Tanzanite"
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "One card, one hero.",
+        "1.31 ct Violetish Blue Tanzanite"
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        },
+        {
+          "ratio": 0.8,
+          "width": 310
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "One card, one hero.",
+        "1.31 ct Violetish Blue Tanzanite"
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axe": [],
+      "axeNodes": 0,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "hero": 1,
+        "sectionHeader": 2,
+        "empty": 0
+      },
+      "headerInvented": false,
+      "cards": 3,
+      "cardImages": [
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        },
+        {
+          "ratio": 0.8,
+          "width": 344
+        }
+      ],
+      "cardsWithoutRatio": 0,
+      "brokenImages": [],
+      "h1": [
+        "One card, one hero.",
+        "1.31 ct Violetish Blue Tanzanite"
+      ]
+    },
+    {
+      "route": "card-focus",
+      "width": 390,
+      "reachedByKeyboard": true,
+      "focusPaint": {
+        "tag": "A",
+        "className": "mp-card__link",
+        "outline": "2px solid rgb(111, 83, 16)",
+        "offset": "3px"
+      }
+    },
+    {
+      "route": "card-focus",
+      "width": 1440,
+      "reachedByKeyboard": true,
+      "focusPaint": {
+        "tag": "A",
+        "className": "mp-card__link",
+        "outline": "2px solid rgb(111, 83, 16)",
+        "offset": "3px"
+      }
+    }
+  ]
+}
