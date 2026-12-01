@@ -1,0 +1,1485 @@
+/* =============================================================================
+ * maihan-pages.css — the shared page theme ("one hand on every screen")
+ * =============================================================================
+ * Loaded by the storefront layout AFTER maihan-system.css and home-v15.css, so
+ * every converted route can sit on one frame:
+ *
+ *   .mp-page        the paper stage
+ *   .mp-shell       1280 max width, 20 / 32 / 48 gutters
+ *   .mp-plate       28 px rounded content plate
+ *   .mp-flow        the block rhythm, 48 / 64 / 96
+ *   .mp-masthead    breadcrumb, eyebrow, H1, lede, optional action
+ *   .mp-section     in-page section header
+ *   .mp-card        the canonical 20 px record card
+ *   .mp-hero        the dedicated record hero
+ *   .mp-state       shared empty / error / skeleton surfaces
+ *
+ * Rules:
+ *   1. Every value is a token declared on .mp-page. A converted page adds no
+ *      colour, radius, shadow, duration or type size of its own.
+ *   2. One light source. Gold is material: a masked gradient hairline on the
+ *      plate, the card and the hero plate, and one gold-filled primary action.
+ *      No glow, no glass, no gradient text on body copy.
+ *   3. Radius is concentric: plate 28, card 20, image 16, mount 4.
+ *   4. Motion is one curve and two durations. Hover is a 2 px lift, never a
+ *      scale. Reduced motion keeps every state change, minus the travel.
+ * ========================================================================== */
+
+:root {
+  /* ── ground ───────────────────────────────────────────────────────────── */
+  --mp-paper: #fbf8f2;
+  --mp-paper-deep: #f6f1e6;
+  --mp-plate: #fffdf8;
+  --mp-plate-soft: #f7f2e7;
+  --mp-ink: #0d1b2a;
+  --mp-ink-soft: #334155;
+  --mp-muted: #526071;
+  --mp-faint: #6b7787;
+
+  /* ── gold ─────────────────────────────────────────────────────────────── */
+  --mp-gold: #c9a84c;
+  --mp-gold-bright: #e8c96a;
+  --mp-gold-deep: #8b6914;
+  --mp-gold-ink: #6f5310;
+  --mp-gold-pale: #f1dc9b;
+  --mp-gold-wash: rgba(201, 168, 76, 0.09);
+  --mp-line-gold: rgba(139, 105, 20, 0.22);
+  --mp-line-gold-soft: rgba(139, 105, 20, 0.14);
+
+  /* The hairline gradient, identical on every plate and card. */
+  --mp-hairline: linear-gradient(
+    142deg,
+    rgba(201, 168, 76, 0.66) 0%,
+    rgba(139, 105, 20, 0.14) 44%,
+    rgba(201, 168, 76, 0.58) 100%
+  );
+
+  /* ── lines ────────────────────────────────────────────────────────────── */
+  --mp-line: rgba(13, 27, 42, 0.13);
+  --mp-line-soft: rgba(13, 27, 42, 0.07);
+
+  /* ── radius ───────────────────────────────────────────────────────────── */
+  --mp-r-plate: 28px;
+  --mp-r-card: 20px;
+  --mp-r-image: 16px;
+  --mp-r-pill: 9999px;
+  --mp-r-chip: 10px;
+
+  /* ── elevation ────────────────────────────────────────────────────────── */
+  --mp-shadow-plate: 0 1px 2px rgba(13, 27, 42, 0.04),
+    0 22px 50px -40px rgba(139, 105, 20, 0.42);
+  --mp-shadow-card: 0 1px 2px rgba(13, 27, 42, 0.05),
+    0 14px 30px -24px rgba(139, 105, 20, 0.34);
+  --mp-shadow-card-hover: 0 2px 4px rgba(13, 27, 42, 0.06),
+    0 24px 44px -26px rgba(139, 105, 20, 0.44);
+
+  /* ── type ─────────────────────────────────────────────────────────────── */
+  --mp-display: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --mp-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --mp-fs-label: 11px;
+  --mp-fs-meta: 12.5px;
+  --mp-fs-fact: 14px;
+  --mp-fs-body: 16px;
+  --mp-fs-name: 15.5px;
+  --mp-fs-h3: 19px;
+  --mp-fs-h2: clamp(26px, 3.4vw, 38px);
+  --mp-fs-h1: clamp(32px, 4.6vw, 54px);
+  --mp-fs-hero: clamp(30px, 4vw, 48px);
+
+  --mp-track-label: 0.14em;
+  --mp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mp-dur-state: 160ms;
+  --mp-dur-move: 220ms;
+
+  /* ── rhythm ───────────────────────────────────────────────────────────── */
+  --mp-gutter: 20px;
+  --mp-plate-pad: 16px;
+  --mp-block: 48px;
+  --mp-gap: 16px;
+  --mp-focus: #6f5310;
+}
+
+/* The tokens are declared on :root because the canonical card also runs on the
+   homepage, inside the .mh15-home scope. The frame below is only for routes. */
+.mp-page {
+  /* mgh-applet.css paints one global `*:focus-visible` ring with !important
+     and reads this token. Supplying the dark gold ink here makes every
+     converted route's ring pass 3:1 on paper (7.07:1) without fighting the
+     global rule. */
+  --focus-ring-ink: var(--mp-focus);
+
+  position: relative;
+  min-height: 100%;
+  padding-block: 16px 32px;
+  background-color: var(--mp-paper);
+  background-image:
+    radial-gradient(72% 30% at 50% 0%, rgba(201, 168, 76, 0.1) 0%, rgba(201, 168, 76, 0) 72%),
+    linear-gradient(180deg, #fcf9f3 0%, #fbf8f2 48%, #f7f2e8 100%);
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-body);
+  line-height: 26px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-page *,
+.mp-page *::before,
+.mp-page *::after {
+  box-sizing: border-box;
+}
+
+.mp-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.mp-page :where(h1, h2, h3, h4) {
+  margin: 0;
+  color: inherit;
+  font-family: var(--mp-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.mp-page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── the frame ──────────────────────────────────────────────────────────── */
+
+/* The routes whose header is absolute reserve its height in a dark shelf: the
+   header keeps its own white chrome, the page keeps its paper stage. */
+.mp-page--overlay {
+  padding-top: 0;
+}
+
+.mp-header-stage {
+  height: 200px;
+  background:
+    radial-gradient(90% 78% at 50% -18%, rgba(232, 201, 106, 0.2) 0%, rgba(232, 201, 106, 0) 62%),
+    linear-gradient(180deg, #0c1826 0%, #08121e 72%, #0a1320 100%);
+}
+
+.mp-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--mp-gutter);
+}
+
+.mp-plate {
+  position: relative;
+  padding: 28px var(--mp-plate-pad);
+  border-radius: var(--mp-r-plate);
+  background: var(--mp-plate);
+  box-shadow: var(--mp-shadow-plate);
+  overflow: clip;
+}
+
+/* The one hairline every plate wears, masked to a 1 px border. */
+.mp-plate::after,
+.mp-hero::after,
+.mp-card::after,
+.mp-state::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--mp-hairline);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* The block rhythm: one vertical interval between every child block.
+   `script` children (a route's JSON-LD) are not laid out and must not open a
+   gap, so they are excluded from the sibling count. */
+.mp-flow {
+  display: flow-root;
+}
+
+.mp-flow > :not(script) + :not(script) {
+  margin-block-start: var(--mp-block);
+}
+
+.mp-flow > script {
+  display: none;
+}
+
+/* ── masthead ───────────────────────────────────────────────────────────────
+   Every page opens the same way: where you are, what this is, one line, and
+   at most one action. No page invents its own header. */
+
+.mp-masthead {
+  display: grid;
+  gap: 14px;
+}
+
+.mp-crumbs {
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 20px;
+  color: var(--mp-muted);
+}
+
+.mp-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mp-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--mp-muted);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.mp-crumbs a:hover {
+  color: var(--mp-ink);
+  text-decoration: underline;
+}
+
+.mp-crumbs [aria-current="page"] {
+  color: var(--mp-ink-soft);
+}
+
+.mp-crumbs__sep {
+  color: var(--mp-faint);
+}
+
+.mp-masthead__grid {
+  display: grid;
+  gap: 20px;
+  align-items: end;
+}
+
+.mp-eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-label);
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: var(--mp-track-label);
+  text-transform: uppercase;
+  color: var(--mp-gold-ink);
+}
+
+.mp-h1 {
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h1);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--mp-ink);
+}
+
+.mp-lede {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-body);
+  line-height: 26px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.mp-masthead__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mp-masthead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--mp-line-soft);
+  color: var(--mp-muted);
+  font-size: var(--mp-fs-fact);
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-masthead__meta strong {
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+
+/* The page opening can carry one companion control (the search field). It
+   belongs to the masthead block, not to the page rhythm. */
+.mp-pagehead {
+  display: grid;
+  gap: 18px;
+}
+
+.mp-pagehead .mp-search {
+  margin-top: 0;
+}
+
+/* ── section header ─────────────────────────────────────────────────────── */
+
+.mp-section {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.mp-h2 {
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h2);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+}
+
+.mp-section__line {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  color: var(--mp-muted);
+  font-size: var(--mp-fs-body);
+  line-height: 26px;
+  text-wrap: pretty;
+}
+
+.mp-section__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── actions ────────────────────────────────────────────────────────────────
+   One filled action per view (the gold gradient). Everything else is a quiet
+   outlined pill. */
+
+.mp-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-pill);
+  background: transparent;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--mp-dur-state) var(--mp-ease),
+    border-color var(--mp-dur-state) var(--mp-ease),
+    background-color var(--mp-dur-state) var(--mp-ease),
+    box-shadow var(--mp-dur-state) var(--mp-ease);
+}
+
+.mp-action:hover {
+  transform: translateY(-1px);
+  border-color: var(--mp-line-gold);
+  background: #ffffff;
+  box-shadow: 0 10px 22px -18px rgba(139, 105, 20, 0.5);
+}
+
+.mp-action:active {
+  transform: translateY(0);
+}
+
+.mp-action--primary {
+  border-color: transparent;
+  background-color: var(--mp-gold-deep);
+  background-image: var(--mi-gold-cta);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow:
+    var(--mi-shadow-gold-sm),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.mp-action--primary:hover {
+  background-color: var(--mp-gold-deep);
+  background-image: var(--mi-gold-cta);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow:
+    var(--mi-shadow-gold),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* ── the grid and the rail ──────────────────────────────────────────────── */
+
+.mp-grid {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mp-gap);
+  list-style: none;
+}
+
+/* A 78 vw snap rail on a phone; the same cards become a 2 then 3 column grid
+   from the tablet breakpoint, so one component serves both compositions. */
+.mp-rail {
+  display: flex;
+  margin: 0;
+  padding: 0 0 4px;
+  gap: var(--mp-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(var(--mp-plate-pad) * -1);
+  padding-inline: var(--mp-plate-pad);
+  list-style: none;
+}
+
+.mp-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.mp-rail > li {
+  flex: 0 0 78vw;
+  max-width: 300px;
+  scroll-snap-align: start;
+}
+
+/* The homepage band and the collection tray keep their own geometry; the card
+   simply fills the slot it is given. */
+.mp-rail--flush {
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+/* ── the record card ────────────────────────────────────────────────────────
+   20 px tray, 4 px mount, 16 px image: the curves stay concentric. One anchor
+   covers the whole card, so there is one tab stop and one click target. */
+
+.mp-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate-soft);
+  box-shadow: var(--mp-shadow-card);
+  transition:
+    transform var(--mp-dur-move) var(--mp-ease),
+    box-shadow var(--mp-dur-move) var(--mp-ease),
+    background-color var(--mp-dur-move) var(--mp-ease);
+}
+
+.mp-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: var(--mp-shadow-card-hover);
+}
+
+.mp-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mp-card__link:focus-visible {
+  outline: 2px solid var(--mp-gold-ink);
+  outline-offset: 3px;
+}
+
+.mp-card__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--mp-r-image);
+  background: #0a1320;
+}
+
+.mp-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The composed light plate: one key light, one facet edge, no invented stone
+   and no borrowed photograph. The caption under it says what it is. */
+.mp-card__plate {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 42% at 26% 22%, rgba(255, 253, 246, 0.22) 0%, rgba(255, 253, 246, 0) 62%),
+    radial-gradient(80% 70% at 76% 84%, rgba(201, 168, 76, 0.26) 0%, rgba(201, 168, 76, 0) 66%),
+    linear-gradient(168deg, #14202f 0%, #0a1320 62%, #08121e 100%);
+}
+
+.mp-card__plate::before {
+  content: "";
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: 42%;
+  height: 46%;
+  transform: translateX(-50%) rotate(45deg);
+  border: 1px solid rgba(232, 201, 106, 0.34);
+  background: linear-gradient(
+    150deg,
+    rgba(232, 201, 106, 0.16) 0%,
+    rgba(232, 201, 106, 0.02) 48%,
+    rgba(201, 168, 76, 0.12) 100%
+  );
+  clip-path: polygon(50% 0%, 100% 38%, 78% 100%, 22% 100%, 0% 38%);
+}
+
+.mp-card__plate::after {
+  content: "";
+  position: absolute;
+  inset: 12% 14% auto;
+  height: 1px;
+  border-radius: var(--mp-r-pill);
+  background: linear-gradient(
+    90deg,
+    rgba(232, 201, 106, 0) 0%,
+    rgba(232, 201, 106, 0.56) 50%,
+    rgba(232, 201, 106, 0) 100%
+  );
+}
+
+.mp-card__noimage {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 12px 10px;
+  color: rgba(241, 245, 249, 0.78);
+  font-family: var(--mp-sans);
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.mp-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid rgba(232, 201, 106, 0.42);
+  border-radius: var(--mp-r-pill);
+  background: rgba(8, 18, 30, 0.86);
+  color: var(--mp-gold-pale);
+  font-family: var(--mp-sans);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mp-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 12px 10px;
+}
+
+.mp-card__kind {
+  color: var(--mp-gold-ink);
+  font-family: var(--mp-sans);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Scoped with two classes on purpose: the homepage's own heading reset
+   (`html body .mh15-home :is(h1,h2,h3)`) outranks a single class, and the card
+   name must stay ink on its light tray whatever ground the section has. */
+.mp-card .mp-card__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-name);
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.mp-card__facts {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.mp-card__price {
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-card__evidence {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--mp-line-gold-soft);
+  border-radius: var(--mp-r-chip);
+  color: var(--mp-gold-ink);
+  font-family: var(--mp-sans);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mp-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-top: 2px;
+  color: var(--mp-gold-ink);
+  font-family: var(--mp-sans);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 700;
+}
+
+.mp-card__arrow {
+  transition: transform var(--mp-dur-move) var(--mp-ease);
+}
+
+.mp-card:hover .mp-card__arrow {
+  transform: translateX(3px);
+}
+
+/* The loading state reserves the same box: no lift, no hover. */
+.mp-card--skeleton {
+  background: var(--mp-plate-soft);
+}
+
+.mp-card--skeleton:hover {
+  transform: none;
+  box-shadow: var(--mp-shadow-card);
+  background: var(--mp-plate-soft);
+}
+
+.mp-card__media--skeleton {
+  display: grid;
+  place-items: stretch;
+}
+
+.mp-card__media--skeleton > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mp-skeleton-stack {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+/* ── the record hero ────────────────────────────────────────────────────────
+   The plate is 28 px and sits on the paper stage. The photograph is the
+   record's own; when there is none, the composed plate and an honest caption
+   take its place. Gold appears once: the primary action. */
+
+.mp-hero-scope {
+  display: grid;
+  gap: 14px;
+}
+
+.mp-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-radius: var(--mp-r-plate);
+  background: var(--mp-plate);
+  box-shadow: var(--mp-shadow-plate);
+  overflow: clip;
+}
+
+.mp-hero__media {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  min-height: 260px;
+  background: #0a1320;
+}
+
+/* The plain-image slot fills its 4:5 box. The gallery slot keeps its own
+   composition and is never stretched to the body column's height. */
+.mp-hero__media > img,
+.mp-hero__media > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.mp-hero__media[data-media="custom"] {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+/* The gallery slot fills the media column, whatever the gallery's own box. */
+.mp-hero__media[data-media="custom"] > * {
+  width: 100%;
+}
+
+.mp-hero__plate {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(56% 44% at 24% 20%, rgba(255, 253, 246, 0.2) 0%, rgba(255, 253, 246, 0) 64%),
+    radial-gradient(84% 72% at 78% 86%, rgba(201, 168, 76, 0.28) 0%, rgba(201, 168, 76, 0) 66%),
+    linear-gradient(168deg, #14202f 0%, #0a1320 60%, #08121e 100%);
+}
+
+.mp-hero__plate::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: min(46%, 320px);
+  aspect-ratio: 1;
+  transform: translateX(-50%) rotate(45deg);
+  border: 1px solid rgba(232, 201, 106, 0.32);
+  background: linear-gradient(
+    150deg,
+    rgba(232, 201, 106, 0.18) 0%,
+    rgba(232, 201, 106, 0.02) 48%,
+    rgba(201, 168, 76, 0.14) 100%
+  );
+  clip-path: polygon(50% 0%, 100% 38%, 78% 100%, 22% 100%, 0% 38%);
+}
+
+.mp-hero__caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 14px 16px;
+  color: rgba(241, 245, 249, 0.76);
+  font-family: var(--mp-sans);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.mp-hero__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px var(--mp-plate-pad) 26px;
+}
+
+.mp-hero__facts {
+  display: grid;
+  margin: 0;
+  padding: 14px 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  border-top: 1px solid var(--mp-line-soft);
+}
+
+.mp-hero__fact {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mp-hero__fact dt {
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: 10.5px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mp-hero__fact dd {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-wrap: anywhere;
+}
+
+.mp-hero__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: 0;
+}
+
+.mp-hero__price-value {
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-hero__price-note {
+  color: var(--mp-muted);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.mp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.mp-hero__evidence {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-chip);
+  color: var(--mp-ink-soft);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Gold appears once in the hero: the primary action. The eyebrow and the
+   evidence chip stay ink so the action is the only metal on the plate. */
+.mp-hero .mp-eyebrow {
+  color: var(--mp-muted);
+}
+
+/* The interactive buy panel keeps its own component; the hero only gives it a
+   slot so price and action are never printed twice. Its controls can carry
+   nowrap labels, so the slot lets them wrap instead of widening the hero. */
+.mp-hero__panel {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.mp-hero__panel :is(a, button) {
+  white-space: normal;
+}
+
+/* The supplier panel prints paired labels (a value and its badge) in one
+   inline-flex row; on a narrow plate that row must wrap rather than widen the
+   hero. */
+.mp-hero__panel span.inline-flex {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.mp-hero__panel .grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .mp-page {
+    --mp-gutter: 32px;
+    --mp-plate-pad: 24px;
+    --mp-block: 64px;
+    --mp-gap: 20px;
+    padding-block: 24px 48px;
+  }
+
+  .mp-plate {
+    padding-block: 40px;
+  }
+
+  .mp-header-stage {
+    height: 184px;
+  }
+
+  .mp-masthead__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+  }
+
+  .mp-section {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+    margin-bottom: 26px;
+  }
+
+  .mp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mp-rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .mp-rail > li {
+    flex: none;
+    max-width: none;
+  }
+
+  .mp-rail--pure {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--mp-plate-pad) * -1);
+    padding-inline: var(--mp-plate-pad);
+  }
+
+  .mp-rail--pure > li {
+    flex: 0 0 min(42vw, 300px);
+    max-width: 300px;
+  }
+
+  .mp-hero__body {
+    padding: 28px var(--mp-plate-pad) 30px;
+  }
+
+  .mp-card__body {
+    padding: 14px 14px 12px;
+  }
+
+  .mp-card .mp-card__name {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mp-page {
+    --mp-gutter: 48px;
+    --mp-plate-pad: 40px;
+    --mp-block: 96px;
+    --mp-gap: 24px;
+  }
+
+  .mp-plate {
+    padding-block: 56px;
+  }
+
+  .mp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mp-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mp-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .mp-hero__media[data-media="image"] {
+    position: sticky;
+    top: 96px;
+  }
+
+  /* The record gallery fills the hero: its stage crops the record photograph
+     to the panel's height instead of leaving a dead column under a short
+     stage. */
+  .mp-hero__media[data-media="custom"] {
+    position: relative;
+    height: 100%;
+  }
+
+  .mp-hero__media[data-media="custom"] > * {
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .mp-hero__media[data-media="custom"] [data-media-category] {
+    aspect-ratio: auto;
+    min-height: 520px;
+  }
+
+  .mp-hero__body {
+    justify-content: flex-start;
+    padding: 44px 40px;
+  }
+
+  .mp-hero__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── taxonomy links (a colour, a room: a destination, not a record) ─────── */
+
+.mp-taxon-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  list-style: none;
+}
+
+.mp-taxon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 60px;
+  padding: 12px 16px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate-soft);
+  color: var(--mp-ink);
+  text-decoration: none;
+  transition:
+    transform var(--mp-dur-state) var(--mp-ease),
+    border-color var(--mp-dur-state) var(--mp-ease),
+    background-color var(--mp-dur-state) var(--mp-ease);
+}
+
+.mp-taxon:hover {
+  transform: translateY(-1px);
+  border-color: var(--mp-line-gold);
+  background: #ffffff;
+}
+
+.mp-taxon__name {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--mp-display);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mp-taxon__meta {
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: 12.5px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .mp-taxon-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mp-taxon-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── record data accents (a colour's own hex, never a design colour) ─────── */
+
+.mp-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  border: 1px solid var(--mp-line);
+  border-radius: 50%;
+}
+
+/* ── the one search field ───────────────────────────────────────────────── */
+
+.mp-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 18px;
+  padding: 5px 5px 5px 16px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-pill);
+  background: #ffffff;
+  transition:
+    border-color var(--mp-dur-state) var(--mp-ease),
+    box-shadow var(--mp-dur-state) var(--mp-ease);
+}
+
+.mp-search:focus-within {
+  border-color: var(--mp-gold);
+  box-shadow: 0 0 0 3px var(--mi-gold-ring);
+}
+
+.mp-search__icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--mp-gold-ink);
+}
+
+.mp-search__input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding-block: 9px;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mp-search__input::placeholder {
+  color: var(--mp-faint);
+}
+
+.mp-search__input:focus,
+.mp-search__input:focus-visible {
+  outline: none;
+}
+
+.mp-search__submit {
+  flex: none;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--mp-r-pill);
+  background-color: var(--mp-gold-deep);
+  background-image: var(--mi-gold-cta);
+  color: #ffffff;
+  font-family: var(--mp-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mp-search__submit:hover {
+  box-shadow: var(--mi-shadow-gold-sm);
+}
+
+/* ── panels and tables (comparison, dossiers) ───────────────────────────── */
+
+.mp-panel {
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate-soft);
+  padding: 18px;
+}
+
+.mp-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mp-sans);
+  font-size: 13px;
+  line-height: 19px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-table caption {
+  padding-bottom: 10px;
+  text-align: left;
+  color: var(--mp-muted);
+  font-size: 12.5px;
+}
+
+.mp-table th,
+.mp-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--mp-line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.mp-table th {
+  color: var(--mp-muted);
+  font-size: 10.5px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mp-table td {
+  color: var(--mp-ink);
+}
+
+.mp-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.mp-table .num {
+  text-align: right;
+}
+
+/* The per-record tools (save, compare, remove) sit under the card, never in
+   it: the card stays one anchor with one destination. */
+.mp-card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.mp-card-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-pill);
+  background: transparent;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--mp-dur-state) var(--mp-ease),
+    border-color var(--mp-dur-state) var(--mp-ease),
+    background-color var(--mp-dur-state) var(--mp-ease);
+}
+
+.mp-card-tool:hover {
+  color: var(--mp-ink);
+  border-color: var(--mp-line-gold);
+  background: #ffffff;
+}
+
+.mp-card-tool[aria-pressed="true"] {
+  color: var(--mp-gold-ink);
+  border-color: var(--mp-line-gold);
+  background: var(--mp-gold-wash);
+}
+
+/* ── the collection explorer ────────────────────────────────────────────────
+   The explorer is shared by the variety, colour and full-vault routes. Its
+   controls take the page theme's surfaces and radius so a filter bar never
+   reads as a different site from the cards it filters. */
+
+.mh-explorer {
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+}
+
+.mh-explorer__filters {
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate-soft);
+  box-shadow: var(--mp-shadow-card);
+}
+
+.mh-explorer label {
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.mh-explorer select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-input);
+  background: #ffffff;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.mh-explorer select:hover {
+  border-color: var(--mp-line-gold);
+}
+
+.mh-explorer select:focus-visible {
+  border-color: var(--mp-gold);
+  outline: 2px solid var(--mp-focus);
+  outline-offset: 2px;
+}
+
+/* ── shared states ──────────────────────────────────────────────────────────
+   One empty, one error, one skeleton. A page never writes its own. */
+
+.mp-state {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 28px var(--mp-plate-pad);
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate-soft);
+}
+
+.mp-state .mp-state__title {
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--mp-ink);
+}
+
+.mp-state .mp-state__body {
+  max-width: 62ch;
+  color: var(--mp-muted);
+  font-size: var(--mp-fs-fact);
+  line-height: 22px;
+}
+
+.mp-state__action,
+.mp-state__recovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.mp-state--error {
+  background: #fdf6ee;
+}
+
+.mp-state__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mp-gap);
+}
+
+@media (min-width: 768px) {
+  .mp-state {
+    padding: 36px;
+  }
+
+  .mp-state__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mp-state__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── focus ──────────────────────────────────────────────────────────────── */
+
+/* `html body` is deliberate: the storefront's older craft layer paints its own
+   gold ring with a two-element selector, and the page theme's ring must win so
+   the indicator is the dark gold ink (7.07:1 on paper), not the decorative
+   gold (2.1:1).
+
+   The `@layer base` wrapper is required, not stylistic: mgh-applet.css paints
+   `*:focus-visible` with `!important` inside `base`, and for important
+   declarations an earlier layer outranks the unlayered sheet. Joining the same
+   layer with a more specific selector and a later source order is the only
+   override that does not edit the shared applet sheet. */
+@layer base {
+  html body .mp-page :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--mp-focus) !important;
+    outline-offset: 3px !important;
+  }
+}
+
+/* ── reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-page *,
+  .mp-page *::before,
+  .mp-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mp-card:hover,
+  .mp-card:hover .mp-card__arrow,
+  .mp-action:hover {
+    transform: none;
+  }
+}
