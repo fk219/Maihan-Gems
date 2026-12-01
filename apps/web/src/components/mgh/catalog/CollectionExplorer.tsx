@@ -13,71 +13,42 @@ import { gemstoneRecord } from '@/components/system/record-view';
 import { Skeleton } from '@/components/design-system/Skeleton';
 
 
-export function CollectionExplorerSkeleton({
-  count = 9,
-  viewMode = 'grid',
-}: {
-  count?: number;
-  viewMode?: 'grid' | 'list';
-}) {
-  if (viewMode === 'list') {
-    return (
-      <div
-        data-testid="collection-explorer-skeleton"
-        className="divide-y divide-[#E4DFD5] rounded-sm border border-[#EAE5DC] bg-white"
-      >
+/**
+ * v17: the busy state now reserves the canonical card — the same 20 px tray,
+ * the same 4:5 media and the same three text lines — so a filter change cannot
+ * flash a card shape the results never take.
+ *
+ * The frame is written here rather than imported from `system/Skeleton`
+ * because this is a client component: importing the shared skeleton would add
+ * about 2.4 KB gzip to every explorer route (browse, shop, varieties, colour).
+ * The bones are the shared Skullet primitive, which is what carries the
+ * shimmer, the fill and the reduced-motion stop.
+ */
+export function CollectionExplorerSkeleton({ count = 9 }: { count?: number }) {
+  return (
+    <div data-testid="collection-explorer-skeleton" aria-busy="true" aria-live="polite">
+      <span className="visually-hidden">Loading records</span>
+      <ul className="mp-grid" role="list">
         {Array.from({ length: count }).map((_, idx) => (
-          <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
-            <div className="flex items-center gap-4">
-              <Skeleton width="96px" height="80px" variant="card" />
-              <div className="space-y-2">
-                <Skeleton width="128px" height="10px" variant="text" />
-                <Skeleton width="192px" height="16px" variant="text" />
-                <Skeleton width="160px" height="10px" variant="text" />
+          <li key={idx}>
+            <div className="mp-card mp-card--skeleton">
+              <div className="mp-card__link" aria-hidden="true">
+                <div className="mp-card__media mp-card__media--skeleton">
+                  <Skeleton width="100%" height="100%" variant="card" />
+                </div>
+                <div className="mp-card__body">
+                  <Skeleton width="38%" height="10px" variant="text" />
+                  <Skeleton width="78%" height="16px" variant="text" />
+                  <Skeleton width="62%" height="12px" variant="text" />
+                  <div className="mp-card__foot">
+                    <Skeleton width="42%" height="14px" variant="text" />
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-3">
-              <Skeleton width="80px" height="20px" variant="text" />
-              <Skeleton width="80px" height="32px" variant="block" />
-              <Skeleton width="96px" height="32px" variant="block" />
-            </div>
-          </div>
+          </li>
         ))}
-      </div>
-    );
-  }
-
-  return (
-    <div
-      data-testid="collection-explorer-skeleton"
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
-    >
-      {Array.from({ length: count }).map((_, idx) => (
-        <div
-          key={idx}
-          className="relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[#E5D4B3] bg-[#FAF8F4] p-6 sm:p-7 aspect-[10/14] sm:aspect-[3/4]"
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div className="space-y-2">
-              <Skeleton width="72px" height="11px" variant="text" />
-              <Skeleton width="28px" height="2px" variant="text" />
-            </div>
-            <div className="flex items-center gap-2">
-              <Skeleton width="40px" height="40px" variant="block" />
-              <Skeleton width="40px" height="40px" variant="block" />
-            </div>
-          </div>
-          <div className="space-y-2.5">
-            <Skeleton width="28px" height="2px" variant="text" />
-            <Skeleton width="86%" height="26px" variant="text" />
-            <Skeleton width="64%" height="11px" variant="text" />
-            <div className="flex items-center justify-between gap-3 pt-2">
-              <Skeleton width="96px" height="24px" variant="text" />
-              <Skeleton width="48px" height="48px" variant="block" />
-            </div>
-          </div>
-        </div>
-      ))}
+      </ul>
     </div>
   );
 }
@@ -480,7 +451,7 @@ export function CollectionExplorer({
 
       {/* Main Content: Loading Skeleton or Results */}
       {isBusy ? (
-        <CollectionExplorerSkeleton count={6} viewMode={viewMode} />
+        <CollectionExplorerSkeleton count={6} />
       ) : filtered.length === 0 ? (
         <EmptyState
           title="No vault specimens match this budget and filter combination."

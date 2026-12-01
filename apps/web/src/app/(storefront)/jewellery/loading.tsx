@@ -1,9 +1,10 @@
 /**
- * Route-level loading state: the shared listing skeleton, shaped like the
- * final collection page. One aria-busy announcement, no spinners.
+ * Route-level loading state: the shared page frame — the same shell, the same
+ * masthead box and the same 4:5 card grid the resolved page paints, so the
+ * content swaps without moving. One aria-busy announcement, no spinners.
  */
-import { ListSkeleton } from '../../../components/catalog/ListSkeleton.js';
+import { PageSkeleton } from '../../../components/system/Skeleton.js';
 
 export default function Loading() {
-  return <ListSkeleton />;
+  return <PageSkeleton />;
 }

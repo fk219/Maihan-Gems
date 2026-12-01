@@ -16,7 +16,8 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { captureClientError } from '@maihan/observability/client';
 
-import { ErrorState } from '../design-system/ErrorState.js';
+import { ErrorState } from '../system/ErrorState.js';
+import { PageShell } from '../system/PageShell.js';
 
 export interface CatalogErrorViewProps {
   readonly error: Error & { digest?: string };
@@ -42,17 +43,22 @@ export function CatalogErrorView({ error, reset, backHref, backLabel }: CatalogE
   }, [error, backHref]);
 
   return (
-    <ErrorState title="Something went wrong loading this page." recovery={
-      <>
-        <button type="button" onClick={reset} className="button">
-          Try again
-        </button>
-        <Link href={backHref} className="button button--secondary">
-          {backLabel}
-        </Link>
-      </>
-    }>
-      <p>The problem was logged and it may be temporary.</p>
-    </ErrorState>
+    <PageShell>
+      <ErrorState
+        title="Something went wrong loading this page."
+        recovery={
+          <>
+            <button type="button" onClick={reset} className="mp-action mp-action--primary">
+              Try again
+            </button>
+            <Link href={backHref} className="mp-action">
+              {backLabel}
+            </Link>
+          </>
+        }
+      >
+        <p>The problem was logged and it may be temporary.</p>
+      </ErrorState>
+    </PageShell>
   );
 }

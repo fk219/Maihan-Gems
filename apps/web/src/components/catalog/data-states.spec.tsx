@@ -39,15 +39,16 @@ const LISTING_ROUTES = [
 ];
 
 /**
- * v16: the converted routes reserve the shared page frame (masthead + card
- * grid) instead of the develop-era listing frame. `settings` has not been
- * converted yet, so it keeps ListSkeleton until Phase 2.
+ * v17: every converted route reserves the shared page frame (masthead + card
+ * grid) instead of the develop-era listing frame. `settings` joined the set
+ * when its index moved onto PageShell + PageMasthead + RecordCard.
  */
 const PAGE_FRAME_ROUTES = new Set([
   '[varietySlug]',
   '[varietySlug]-pairs',
   '[varietySlug]-rings',
   'colour/[colourSlug]',
+  'settings',
   'search',
 ]);
 

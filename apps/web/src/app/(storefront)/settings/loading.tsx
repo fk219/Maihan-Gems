@@ -1,8 +1,10 @@
 /**
- * Route-level loading state (Task 5): the shared listing skeleton.
+ * Route-level loading state: the shared page frame — the same shell, the same
+ * masthead box and the same 4:5 card grid the resolved page paints, so the
+ * content swaps without moving.
  */
-import { ListSkeleton } from '../../../components/catalog/ListSkeleton.js';
+import { PageSkeleton } from '../../../components/system/Skeleton.js';
 
 export default function Loading() {
-  return <ListSkeleton />;
+  return <PageSkeleton />;
 }
