@@ -1,3 +1,62 @@
+# STOREFRONT v18 - THE COMMERCE FUNNEL ON THE PAGE THEME (2026-12-02)
+
+- **Scope.** `/cart`, `/checkout/order-summary`, `/checkout/payment-order`,
+  `/checkout/secure-payment`, `/checkout/confirmation/[orderId]`, the shared
+  page theme's commerce block, and `apps/web/scripts/v18-*`. `api/`,
+  `packages/`, the admin and vendor consoles, the storefront navbar and the
+  shared `RecordCard`/`RecordHero` are untouched. No new dependency, no new
+  client boundary.
+- **Shells.** Every route sits in `PageShell` (`checkout/layout.tsx` owns the
+  plate for the group) with `PageMasthead`, `SectionHeader`, and the shared
+  `EmptyState` / `ErrorState` / skeleton. The cart line is the record card in
+  row form (`CommerceLine`: 20 px tray, 64 px photograph, gold kind label,
+  tabular amount, 44 px remove), and the summary is one 20 px panel with the
+  masked gold hairline, sticky at ≥1024.
+- **Stepper.** `components/commerce/CheckoutSteps.tsx` is the only stepper:
+  three labels (Order summary / Secure payment / Order confirmation), one
+  position (measured identical at 320/390/768/1440 on every stage), and three
+  spoken states (`aria-current="step"`, `data-state`, check vs numeral, hidden
+  state word). It is driven by `CheckoutFlow`'s real stage, never by the URL:
+  the three `/checkout/*` routes are entry aliases of one stateful flow.
+- **Receipt.** Order reference, the ledger's own lines, totals, next steps and
+  events. No confetti, no delivery estimate, no promotion. On a phone the
+  totals follow the pieces, then the page-level next steps.
+- **Money.** Tabular numerals everywhere; the currency is named once per column
+  (`.mp-line-head`, `SummaryPanel` head, receipt list head) and never printed in
+  a cell (audit: 0 cells). `components/commerce/money.ts` owns the two
+  formatters (ledger value, converted USD).
+- **Honesty removals.** "Armoured courier — Included", the 14-day return claim,
+  "Settlement total" (the subtotal relabelled), the stock gemstone fallback
+  image on every cart line, and `Due` printed as the subtotal while tax and
+  shipping were unknown (now "Quoted at placement"). An unconfigured quote
+  renders Tax/Shipping "Calculated at placement". A failed tray read is an
+  `ErrorState`, not an empty bag (`useMergedBag` gained `failed`/`reload`).
+- **Cascade correction.** `body .golden-cloud-gallery h1/h2` outranked the
+  theme's single-class headings, so h2 rendered at 48 px on every converted
+  route since v16. `.mp-h1`, `.mp-h2`, `.mp-summary__title`, `.mp-line__name`
+  and `.mp-step__title` now carry their two-class scope; the declared scale is
+  what renders.
+- **Portal theme removed from the funnel.** `ClientSurface` and the checkout
+  dark toggle are gone (the `.portal-*` surfaces they themed no longer exist).
+- **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` empty; tests
+  618 passed / 21 skipped; slop clean; axe 0 nodes across 10 states ×
+  320/390/768/1440 (40 loads); overflow 0 px; clipped 0; one `<h1>` per state;
+  currency in a cell 0; targets under 24 px 0; 28 internal destinations, 0
+  failing; broken images 0. Initial JS: cart 179.5 → 183.1, each checkout stage
+  183.7 → 185.0, confirmation 176.9 → 177.5 (five-route total 907.5 → 915.6
+  KB gzip; the added weight is the shared presentational modules the brief
+  requires inside the existing islands, plus a cart chunk regroup 16 → 18).
+- **Evidence.** `docs/design-shots/v18/README.md`, `audit.json`, 16 route/stage
+  captures at 390/1440, and `v18-page-audit.mjs`, `v18-link-check.mjs`,
+  `v18-initial-js.mjs`.
+- **Known deviations.** Stages 2/3 and the receipt are captured with fixtures
+  (no catalogue database or PSP in this environment; values are marked test
+  data); the checkout field set is unchanged (postal code, region and phone
+  still arrive only with a saved address); `/api/fresh/auth/addresses` answers
+  401 for a signed-out visitor (pre-existing, not introduced here).
+
+---
+
 # STOREFRONT v17 - ONE CARD EVERYWHERE, FIVE MORE ROUTES ON THE SHELLS (2026-12-01)
 
 - **Scope.** `/settings`, `/pairs`, `/shop`, `/browse`, `/design-your-own`, the

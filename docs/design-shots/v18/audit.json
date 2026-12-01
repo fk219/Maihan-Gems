@@ -1,0 +1,3839 @@
+{
+  "summary": {
+    "base": "http://localhost:3218",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "states": 10,
+    "pageLoads": 40,
+    "statuses": [
+      200
+    ],
+    "axeNodes": 0,
+    "axeViolations": [],
+    "axeIncomplete": 1113,
+    "overflowMax": 0,
+    "clippedContainers": 0,
+    "clippedDetail": [],
+    "consoleErrorCount": 22,
+    "brokenImages": 0,
+    "h1Counts": [
+      1
+    ],
+    "duplicateH1": [],
+    "currencyPrintedInCell": 0,
+    "currencyCellDetail": [],
+    "shells": {
+      "cart-empty": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "cart": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "checkout-empty": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "checkout-payment-order": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "checkout-secure-payment": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "checkout-selection": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "checkout-step-2": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 0,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "checkout-step-3": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "confirmation": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 4,
+        "line": 0,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 2,
+        "steps": 3
+      },
+      "confirmation-error": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      }
+    },
+    "stepper": {
+      "checkout-empty": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "checkout-payment-order": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "checkout-secure-payment": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "checkout-selection": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "checkout-step-2": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Secure payment, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "checkout-step-3": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Secure payment, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order confirmation, current step"
+        }
+      ]
+    },
+    "stepperBoxes": {
+      "checkout-selection": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "checkout-step-2": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "checkout-step-3": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      }
+    },
+    "unconfiguredStates": {
+      "cart-empty": [],
+      "cart": [],
+      "checkout-empty": [],
+      "checkout-payment-order": [],
+      "checkout-secure-payment": [],
+      "checkout-selection": [
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ],
+      "checkout-step-2": [],
+      "checkout-step-3": [],
+      "confirmation": [],
+      "confirmation-error": []
+    },
+    "smallTargets": [
+      {
+        "state": "cart-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "cart-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "cart-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "cart-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "cart",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "cart",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "cart",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "cart",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-payment-order",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-secure-payment",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-selection",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-2",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "checkout-step-3",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 320,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 390,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 768,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation",
+        "width": 1440,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 320,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 320,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 390,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 390,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 768,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 768,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 1440,
+        "tag": "a",
+        "text": "Vault tray",
+        "w": 54.2,
+        "h": 32
+      },
+      {
+        "state": "confirmation-error",
+        "width": 1440,
+        "tag": "a",
+        "text": "Checkout",
+        "w": 56.5,
+        "h": 32
+      }
+    ],
+    "smallTargetsBelow24": 0,
+    "receiptRendered": true,
+    "confirmationErrorRendered": true
+  },
+  "consoleErrors": [
+    {
+      "state": "checkout-selection",
+      "width": 320,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-selection",
+      "width": 390,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-selection",
+      "width": 768,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-selection",
+      "width": 1440,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-2",
+      "width": 320,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-2",
+      "width": 390,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-2",
+      "width": 768,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-2",
+      "width": 1440,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-3",
+      "width": 320,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-3",
+      "width": 390,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-3",
+      "width": 768,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "checkout-step-3",
+      "width": 1440,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "state": "confirmation-error",
+      "width": 320,
+      "errors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "state": "confirmation-error",
+      "width": 390,
+      "errors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "state": "confirmation-error",
+      "width": 768,
+      "errors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    },
+    {
+      "state": "confirmation-error",
+      "width": 1440,
+      "errors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ]
+    }
+  ],
+  "results": [
+    {
+      "state": "cart-empty",
+      "path": "/cart",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "cart-empty",
+      "path": "/cart",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "cart-empty",
+      "path": "/cart",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "cart-empty",
+      "path": "/cart",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 11,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "cart",
+      "path": "/cart",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 29,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "cart",
+      "path": "/cart",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "cart",
+      "path": "/cart",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "cart",
+      "path": "/cart",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 29,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Vault selection"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-empty",
+      "path": "/checkout/order-summary",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-empty",
+      "path": "/checkout/order-summary",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 346,
+        "left": 36,
+        "width": 318,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-empty",
+      "path": "/checkout/order-summary",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 299,
+        "left": 56,
+        "width": 656,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-empty",
+      "path": "/checkout/order-summary",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 17,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 367,
+        "left": 168,
+        "width": 1104,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-payment-order",
+      "path": "/checkout/payment-order",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-payment-order",
+      "path": "/checkout/payment-order",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 346,
+        "left": 36,
+        "width": 318,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-payment-order",
+      "path": "/checkout/payment-order",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 299,
+        "left": 56,
+        "width": 656,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-payment-order",
+      "path": "/checkout/payment-order",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 17,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 367,
+        "left": 168,
+        "width": 1104,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-secure-payment",
+      "path": "/checkout/secure-payment",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-secure-payment",
+      "path": "/checkout/secure-payment",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 346,
+        "left": 36,
+        "width": 318,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-secure-payment",
+      "path": "/checkout/secure-payment",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 299,
+        "left": 56,
+        "width": 656,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-secure-payment",
+      "path": "/checkout/secure-payment",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 17,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 1,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 367,
+        "left": 168,
+        "width": 1104,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-selection",
+      "path": "/checkout/order-summary",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 57,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": [
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ]
+    },
+    {
+      "state": "checkout-selection",
+      "path": "/checkout/order-summary",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 56,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 346,
+        "left": 36,
+        "width": 318,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": [
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ]
+    },
+    {
+      "state": "checkout-selection",
+      "path": "/checkout/order-summary",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 56,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 299,
+        "left": 56,
+        "width": 656,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": [
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ]
+    },
+    {
+      "state": "checkout-selection",
+      "path": "/checkout/order-summary",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 58,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order summary, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Secure payment, not started"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 367,
+        "left": 168,
+        "width": 1104,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": [
+        "Calculated at placement",
+        "Calculated at placement",
+        "Quoted at placement"
+      ]
+    },
+    {
+      "state": "checkout-step-2",
+      "path": "/checkout/order-summary",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 33,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 0,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Secure payment, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-step-2",
+      "path": "/checkout/order-summary",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 34,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 0,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Secure payment, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 346,
+        "left": 36,
+        "width": 318,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-step-2",
+      "path": "/checkout/order-summary",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 33,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 0,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Secure payment, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 299,
+        "left": 56,
+        "width": 656,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-step-2",
+      "path": "/checkout/order-summary",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 35,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 0,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Secure payment, current step"
+        },
+        {
+          "state": "upcoming",
+          "current": null,
+          "label": "Order confirmation, not started"
+        }
+      ],
+      "stepperBox": {
+        "top": 367,
+        "left": 168,
+        "width": 1104,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-step-3",
+      "path": "/checkout/order-summary",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 34,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Secure payment, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order confirmation, current step"
+        }
+      ],
+      "stepperBox": {
+        "top": 372,
+        "left": 36,
+        "width": 248,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-step-3",
+      "path": "/checkout/order-summary",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 35,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Secure payment, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order confirmation, current step"
+        }
+      ],
+      "stepperBox": {
+        "top": 346,
+        "left": 36,
+        "width": 318,
+        "height": 66
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-step-3",
+      "path": "/checkout/order-summary",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 34,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Secure payment, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order confirmation, current step"
+        }
+      ],
+      "stepperBox": {
+        "top": 299,
+        "left": 56,
+        "width": 656,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "checkout-step-3",
+      "path": "/checkout/order-summary",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 37,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "PieceQtyAmount (USD)",
+        "Amounts in USD.",
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "line": 2,
+        "summary": 1,
+        "progress": 1,
+        "state": 0,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Order summary, completed"
+        },
+        {
+          "state": "completed",
+          "current": null,
+          "label": "Secure payment, completed"
+        },
+        {
+          "state": "current",
+          "current": "step",
+          "label": "Order confirmation, current step"
+        }
+      ],
+      "stepperBox": {
+        "top": 367,
+        "left": 168,
+        "width": 1104,
+        "height": 50
+      },
+      "h1": [
+        "Vault selection checkout"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation",
+      "path": "/checkout/confirmation/MH-TEST-0001",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 54,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 4,
+        "line": 0,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 2,
+        "steps": 3
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Order MH-TEST-0001"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation",
+      "path": "/checkout/confirmation/MH-TEST-0001",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 53,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 4,
+        "line": 0,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 2,
+        "steps": 3
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Order MH-TEST-0001"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation",
+      "path": "/checkout/confirmation/MH-TEST-0001",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 52,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 4,
+        "line": 0,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 2,
+        "steps": 3
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Order MH-TEST-0001"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation",
+      "path": "/checkout/confirmation/MH-TEST-0001",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 54,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [
+        "3,200.00",
+        "1,450.00",
+        "4,650.00",
+        "0.00",
+        "0.00",
+        "4,650.00"
+      ],
+      "currencyInCell": [],
+      "currencyLabels": [
+        "Amounts in USD"
+      ],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 4,
+        "line": 0,
+        "summary": 1,
+        "progress": 0,
+        "state": 0,
+        "receipt": 2,
+        "steps": 3
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "Order MH-TEST-0001"
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation-error",
+      "path": "/checkout/confirmation/MH-ERROR-1",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 14,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "This confirmation could not be loaded."
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation-error",
+      "path": "/checkout/confirmation/MH-ERROR-1",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 13,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "This confirmation could not be loaded."
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation-error",
+      "path": "/checkout/confirmation/MH-ERROR-1",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 13,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "This confirmation could not be loaded."
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    },
+    {
+      "state": "confirmation-error",
+      "path": "/checkout/confirmation/MH-ERROR-1",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [
+        "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
+        "Error: Minified React error #419; visit https://react.dev/errors/419 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 14,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Vault tray",
+          "w": 54.2,
+          "h": 32
+        },
+        {
+          "tag": "a",
+          "text": "Checkout",
+          "w": 56.5,
+          "h": 32
+        }
+      ],
+      "moneyCells": [],
+      "currencyInCell": [],
+      "currencyLabels": [],
+      "shells": {
+        "page": 1,
+        "shell": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "line": 0,
+        "summary": 0,
+        "progress": 0,
+        "state": 1,
+        "receipt": 0,
+        "steps": 0
+      },
+      "stepper": [],
+      "stepperBox": null,
+      "h1": [
+        "This confirmation could not be loaded."
+      ],
+      "brokenImages": [],
+      "unconfigured": []
+    }
+  ]
+}
