@@ -13,11 +13,12 @@ import { notFound } from 'next/navigation';
 
 import { catalogServer } from '../../../lib/catalog-server.js';
 import { listingBasePath, listingQuery, productItems, type ListingParams } from '../../../lib/catalog-view.js';
-import { ProductCard } from '../../../components/catalog/ProductCard.js';
-import { Breadcrumbs } from '../../../components/design-system/Breadcrumbs.js';
-import { EditorialMasthead } from '../../../components/design-system/EditorialMasthead.js';
-import { EmptyState } from '../../../components/design-system/EmptyState.js';
 import { Pagination } from '../../../components/design-system/Pagination.js';
+import { EmptyState } from '@/components/system/EmptyState';
+import { PageMasthead } from '@/components/system/PageMasthead';
+import { PageShell } from '@/components/system/PageShell';
+import { RecordCard } from '@/components/system/RecordCard';
+import { productSummaryRecord } from '@/components/system/record-view';
 
 // Route segment config. Catalog views render per request from the cached
 // CatalogQueryService (doc 12.3: Server-rendered, cacheable, no per-user
@@ -55,19 +56,16 @@ export default async function VarietyRingsIndexPage({ params, searchParams }: Pa
   const items = productItems(result);
 
   return (
-    <main className="page variety-rings-page mh-page">
-      <Breadcrumbs
+    <PageShell>
+      <PageMasthead
         crumbs={[
           { label: 'Home', href: '/' },
           { label: variety.display_name, href: `/${varietySlug}` },
           { label: 'Rings' },
         ]}
-      />
-
-      <EditorialMasthead
         eyebrow="Ready-made rings"
-        title={`${variety.display_name} Rings`}
-        lead={`Completed rings recorded with a ${variety.display_name.toLowerCase()} stone. Metal, weight and price are shown only where the record carries them.`}
+        title={`${variety.display_name} rings`}
+        description={`Completed rings recorded with a ${variety.display_name.toLowerCase()} stone. Metal, weight and price are shown only where the record carries them.`}
         meta={
           items.length === 0 ? (
             <>No rings currently listed</>
@@ -83,15 +81,19 @@ export default async function VarietyRingsIndexPage({ params, searchParams }: Pa
       {items.length === 0 ? (
         <EmptyState
           title={`No ready-made ${variety.display_name} rings are currently listed.`}
-          action={<Link href={`/${varietySlug}`}>Browse all {variety.display_name}</Link>}
+          action={
+            <Link href={`/${varietySlug}`} className="mp-action">
+              Browse all {variety.display_name}
+            </Link>
+          }
         >
           Ready-made rings appear here when a completed piece has been recorded.
         </EmptyState>
       ) : (
-        <ul className="product-grid">
+        <ul className="mp-grid" role="list">
           {items.map((product) => (
             <li key={product.slug}>
-              <ProductCard product={product.summary} />
+              <RecordCard {...productSummaryRecord(product.summary)} />
             </li>
           ))}
         </ul>
@@ -103,6 +105,6 @@ export default async function VarietyRingsIndexPage({ params, searchParams }: Pa
         nextCursor={result.meta.next_cursor}
         hasNext={result.meta.has_more}
       />
-    </main>
+    </PageShell>
   );
 }

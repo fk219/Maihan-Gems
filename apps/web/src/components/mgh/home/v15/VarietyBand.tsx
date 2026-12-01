@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { RecordCard } from '@/components/system/RecordCard';
 
 import { SectionAction } from './SectionAction';
 
@@ -11,10 +11,10 @@ import { SectionAction } from './SectionAction';
  * links plus one non-interactive duplicate (`aria-hidden`, no focus stops)
  * that makes the loop seamless. Hover or focus pauses it, and reduced motion
  * gets a static, scrollable rail instead of the loop. On a phone it is a snap
- * rail of 48vw cards, so the next stone peeks and the band reads as a rail.
+ * rail whose cards are 78 vw, so the next stone peeks.
  *
- * Each card is a 20 px tray with the photograph in a 16 px window, the name in
- * the display face and one fact line: the hardness the taxonomy records.
+ * The card is the canonical RecordCard: same 20 px tray, 16 px image inside a
+ * 4 px mount, one name line, one fact line. The band adds no card of its own.
  */
 export interface Variety {
   slug: string;
@@ -24,30 +24,25 @@ export interface Variety {
   image: string;
 }
 
-function VarietyCard({ variety }: { variety: Variety }): React.JSX.Element {
+function VarietyCard({ variety, staticCard }: { variety: Variety; staticCard?: boolean }): React.JSX.Element {
   return (
-    <Link href={variety.href} className="mh15-card mh15-variety">
-      <span className="mh15-card__media">
-        {/*
-          Eager on purpose. A lazy image inside a horizontally translated
-          marquee is only fetched when the intersection observer sees it, so
-          the band would show empty trays for the first pass and for every card
-          that starts outside the viewport. Eight small plate photographs, all
-          of them on screen within one loop, are cheaper than a broken band.
-        */}
-        <img
-          src={variety.image}
-          alt=""
-          width={1152}
-          height={864}
-          decoding="async"
-        />
-      </span>
-      <span className="mh15-variety__body">
-        <span className="mh15-variety__name">{variety.name}</span>
-        <span className="mh15-variety__fact">{variety.fact}</span>
-      </span>
-    </Link>
+    <RecordCard
+      kind="gemstone"
+      href={variety.href}
+      name={variety.name}
+      facts={[variety.fact]}
+      image={{ src: variety.image, width: 1152, height: 864 }}
+      /*
+        Eager on purpose. A lazy image inside a horizontally translated marquee
+        is only fetched when the intersection observer sees it, so the band
+        would show empty trays for the first pass and for every card that starts
+        outside the viewport. Eight small plate photographs, all of them on
+        screen within one loop, are cheaper than a broken band.
+      */
+      loading="eager"
+      staticCard={staticCard}
+      className="mh15-band-card"
+    />
   );
 }
 
@@ -89,21 +84,7 @@ export function VarietyBand({ varieties }: { varieties: readonly Variety[] }): R
           <ul className="mh15-varieties__list mh15-varieties__list--echo" aria-hidden="true">
             {varieties.map((variety) => (
               <li key={`${variety.slug}-echo`}>
-                <span className="mh15-card mh15-variety">
-                  <span className="mh15-card__media">
-                    <img
-                      src={variety.image}
-                      alt=""
-                      width={1152}
-                      height={864}
-                      decoding="async"
-                    />
-                  </span>
-                  <span className="mh15-variety__body">
-                    <span className="mh15-variety__name">{variety.name}</span>
-                    <span className="mh15-variety__fact">{variety.fact}</span>
-                  </span>
-                </span>
+                <VarietyCard variety={variety} staticCard />
               </li>
             ))}
           </ul>

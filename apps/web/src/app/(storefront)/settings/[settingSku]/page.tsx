@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { getFreshSettingBySkuOrSlug as getSettingBySkuOrSlug } from '@/lib/mgh/adapters/catalog';
 import {
   SettingDetailGallery,
   SettingDetailClient,
   SettingDetailBelowFoldSections,
 } from '@/components/mgh/catalog/SettingDetailClient';
+import { PageShell } from '@/components/system/PageShell';
+import { RecordHero } from '@/components/system/RecordHero';
 import { SITE_URL } from '@/lib/mgh/site-url';
 
 export async function generateMetadata({
@@ -31,6 +33,19 @@ export async function generateMetadata({
   };
 }
 
+const CATEGORY_LABEL: Record<'ring' | 'earrings' | 'pendant', string> = {
+  ring: 'Ring',
+  earrings: 'Earrings',
+  pendant: 'Pendant',
+};
+
+/** The record may or may not carry its unit; never print it twice. */
+function millimetres(raw: string | null): string {
+  const value = raw?.trim() ?? '';
+  if (value.length === 0) return 'Not recorded';
+  return /[a-z]/i.test(value) ? value : `${value} mm`;
+}
+
 export default async function SettingDetailPage({
   params,
 }: {
@@ -42,61 +57,50 @@ export default async function SettingDetailPage({
     notFound();
   }
 
+  const facts = [
+    { label: 'Category', value: CATEGORY_LABEL[setting.category] },
+    { label: 'Style', value: setting.style.trim().length > 0 ? setting.style : 'Not recorded' },
+    {
+      label: 'Metals',
+      value: setting.metals.length > 0 ? `${setting.metals.length} catalogued` : 'Not recorded',
+    },
+    {
+      label: 'Band width',
+      value: millimetres(setting.bandWidthMm),
+    },
+    {
+      label: 'Gallery height',
+      value: millimetres(setting.galleryHeightMm),
+    },
+    {
+      label: 'Reference',
+      value: setting.sku,
+    },
+  ];
+
   return (
-    <div className="golden-cloud-gallery min-h-screen font-[family-name:var(--font-eb-garamond)] text-[#1A1612]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 text-xs font-[family-name:var(--font-mono)] uppercase tracking-wider text-[#76726A]"
-        >
-          <ol className="flex items-center gap-2">
-            <li>
-              <Link href="/" className="hover:text-[#1A1612]">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/settings" className="hover:text-[#1A1612]">
-                Settings
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-medium text-[#1A1612]">
-              {setting.name}
-            </li>
-          </ol>
-        </nav>
+    <PageShell>
+      <RecordHero
+        kind="setting"
+        name={setting.name}
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Fine jewellery', href: '/jewellery' },
+          { label: 'Settings', href: '/settings' },
+          { label: setting.name },
+        ]}
+        eyebrow={`Setting · ${CATEGORY_LABEL[setting.category]}`}
+        description={setting.lede}
+        facts={facts}
+        evidence={
+          setting.acceptsPairsOnly ? 'Accepts matched pairs only' : 'Takes a single stone'
+        }
+        media={<SettingDetailGallery setting={setting} />}
+        panel={<SettingDetailClient setting={setting} />}
+        priority
+      />
 
-        {/* Above-the-Fold 2-Column Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left: Vertical Thumbnail Rail + Main Stage Image */}
-          <div className="lg:col-span-7">
-            <SettingDetailGallery setting={setting} />
-          </div>
-
-          {/* Right: Kicker, Title, Description, Price, Metal/Size Selectors & Actions */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2.5 text-xs uppercase tracking-[0.28em] text-[#9A7432] font-semibold">
-                <span className="h-px w-6 bg-[#C5A059]" />
-                <span>SETTING</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#1A1612] leading-[1.12]">
-                {setting.name}
-              </h1>
-              <p className="text-base text-[#5C4E3C] leading-relaxed">
-                {setting.lede}
-              </p>
-            </div>
-
-            <SettingDetailClient setting={setting} />
-          </div>
-        </div>
-
-        {/* Below-the-Fold Interactive Tabs, Specifications, Craftsmanship Banner & Gemstone Pairings */}
-        <SettingDetailBelowFoldSections setting={setting} />
-      </div>
-    </div>
+      <SettingDetailBelowFoldSections setting={setting} />
+    </PageShell>
   );
 }

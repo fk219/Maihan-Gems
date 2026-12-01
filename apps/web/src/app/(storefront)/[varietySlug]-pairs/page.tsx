@@ -11,11 +11,12 @@ import { notFound } from 'next/navigation';
 
 import { catalogServer } from '../../../lib/catalog-server.js';
 import { listingBasePath, listingQuery, productItems, type ListingParams } from '../../../lib/catalog-view.js';
-import { ProductCard } from '../../../components/catalog/ProductCard.js';
-import { Breadcrumbs } from '../../../components/design-system/Breadcrumbs.js';
-import { EditorialMasthead } from '../../../components/design-system/EditorialMasthead.js';
-import { EmptyState } from '../../../components/design-system/EmptyState.js';
 import { Pagination } from '../../../components/design-system/Pagination.js';
+import { EmptyState } from '@/components/system/EmptyState';
+import { PageMasthead } from '@/components/system/PageMasthead';
+import { PageShell } from '@/components/system/PageShell';
+import { RecordCard } from '@/components/system/RecordCard';
+import { productSummaryRecord } from '@/components/system/record-view';
 
 // Route segment config. Catalog views render per request from the cached
 // CatalogQueryService (doc 12.3: Server-rendered, cacheable, no per-user
@@ -53,19 +54,16 @@ export default async function VarietyPairsIndexPage({ params, searchParams }: Pa
   const items = productItems(result);
 
   return (
-    <main className="page variety-pairs-page mh-page">
-      <Breadcrumbs
+    <PageShell>
+      <PageMasthead
         crumbs={[
           { label: 'Home', href: '/' },
           { label: variety.display_name, href: `/${varietySlug}` },
           { label: 'Pairs' },
         ]}
-      />
-
-      <EditorialMasthead
         eyebrow="Matched pairs"
-        title={`${variety.display_name} Pairs`}
-        lead={`Pairs of ${variety.display_name} recorded as a single matched set. Each record states the weight it carries; no balance claim is made beyond the data.`}
+        title={`${variety.display_name} pairs`}
+        description={`Pairs of ${variety.display_name} recorded as a single matched set. Each record states the weight it carries; no balance claim is made beyond the data.`}
         meta={
           items.length === 0 ? (
             <>No pairs currently listed</>
@@ -81,15 +79,19 @@ export default async function VarietyPairsIndexPage({ params, searchParams }: Pa
       {items.length === 0 ? (
         <EmptyState
           title={`No ${variety.display_name} pairs are currently listed.`}
-          action={<Link href={`/${varietySlug}`}>Browse all {variety.display_name}</Link>}
+          action={
+            <Link href={`/${varietySlug}`} className="mp-action">
+              Browse all {variety.display_name}
+            </Link>
+          }
         >
           Pairs appear here when a matched set has been recorded.
         </EmptyState>
       ) : (
-        <ul className="product-grid">
+        <ul className="mp-grid" role="list">
           {items.map((product) => (
             <li key={product.slug}>
-              <ProductCard product={product.summary} />
+              <RecordCard {...productSummaryRecord(product.summary)} />
             </li>
           ))}
         </ul>
@@ -101,6 +103,6 @@ export default async function VarietyPairsIndexPage({ params, searchParams }: Pa
         nextCursor={result.meta.next_cursor}
         hasNext={result.meta.has_more}
       />
-    </main>
+    </PageShell>
   );
 }

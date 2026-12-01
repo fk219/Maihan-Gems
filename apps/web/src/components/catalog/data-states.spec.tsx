@@ -19,6 +19,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { ListSkeleton } from './ListSkeleton.js';
 import { ProductDetailSkeleton } from './ProductDetailSkeleton.js';
+import { PageSkeleton } from '../system/Skeleton.js';
 import { CatalogNotFoundView } from './CatalogNotFoundView.js';
 import { EmptyState } from '../design-system/EmptyState.js';
 import { CatalogErrorView } from './CatalogErrorView.js';
@@ -37,12 +38,25 @@ const LISTING_ROUTES = [
   'search',
 ];
 
+/**
+ * v16: the converted routes reserve the shared page frame (masthead + card
+ * grid) instead of the develop-era listing frame. `settings` has not been
+ * converted yet, so it keeps ListSkeleton until Phase 2.
+ */
+const PAGE_FRAME_ROUTES = new Set([
+  '[varietySlug]',
+  '[varietySlug]-pairs',
+  '[varietySlug]-rings',
+  'colour/[colourSlug]',
+  'search',
+]);
+
 const DETAIL_ROUTES = ['products/[productSlug]', '[varietySlug]-rings/[productSlug]'];
 
 describe('LOADING — every data-dependent route has a loading.tsx skeleton', () => {
-  it.each(LISTING_ROUTES)('%s/loading.tsx renders the listing skeleton', (route) => {
+  it.each(LISTING_ROUTES)('%s/loading.tsx renders the shared skeleton', (route) => {
     const file = read(`${SF}/${route}/loading.tsx`);
-    expect(file).toContain('ListSkeleton');
+    expect(file).toContain(PAGE_FRAME_ROUTES.has(route) ? 'PageSkeleton' : 'ListSkeleton');
   });
 
   it.each(DETAIL_ROUTES)('%s/loading.tsx renders the detail skeleton', (route) => {
@@ -51,7 +65,11 @@ describe('LOADING — every data-dependent route has a loading.tsx skeleton', ()
   });
 
   it('skeletons announce busy and contain no spinners', () => {
-    for (const html of [renderToStaticMarkup(<ListSkeleton />), renderToStaticMarkup(<ProductDetailSkeleton />)]) {
+    for (const html of [
+      renderToStaticMarkup(<ListSkeleton />),
+      renderToStaticMarkup(<PageSkeleton />),
+      renderToStaticMarkup(<ProductDetailSkeleton />),
+    ]) {
       expect(html).toContain('aria-busy="true"');
       expect(html.toLowerCase()).not.toContain('spinner');
     }

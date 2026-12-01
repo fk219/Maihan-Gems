@@ -1,21 +1,19 @@
-import Link from 'next/link';
+import { RecordCard } from '@/components/system/RecordCard';
 
 import { formatCarat, formatUsd } from '../format';
 import { SectionAction } from './SectionAction';
 
 /**
- * Jewellery: two finished pieces and the mountings they can be built on.
+ * Jewellery: two finished pieces, in the same record card the rest of the site
+ * uses.
  *
- * On a phone the order is headline, photograph, ledger, action: the section
- * says what it is, shows the bench, then gives the records and the way in.
- * From 1024 the ledger and the action move into the left column and the
- * photograph becomes a portrait plate on the right, so the section reads as a
- * bench sheet rather than as a card row.
+ * On a phone the order is headline, the two cards, the mountings line, the
+ * action: the section says what it is, shows the records, then gives the way
+ * in. From 1024 the copy column and the cards sit side by side, so the section
+ * reads as a bench sheet rather than a card row.
  *
- * The lead plate is the first piece's own catalogue photograph, mounted in the
- * same 20 px frame and 16 px window every other image on the page uses. The
- * two pieces print with the carat and price the record carries; the ledger
- * rows are cards because they are links.
+ * Each card prints the carat and the price the record carries. No record
+ * photograph is borrowed for a piece that has none.
  */
 export interface Piece {
   id: string;
@@ -27,8 +25,6 @@ export interface Piece {
 }
 
 export function JewellerySection({ pieces }: { pieces: readonly Piece[] }): React.JSX.Element {
-  const lead = pieces[0];
-
   return (
     <section
       className="mh15-plate mh15-jewellery"
@@ -46,49 +42,30 @@ export function JewellerySection({ pieces }: { pieces: readonly Piece[] }): Reac
           </p>
         </header>
 
-        {lead === undefined ? null : (
-          <figure className="mh15-jewellery__plate">
-            <span className="mh15-mount mh15-hairline mh15-jewellery__frame">
-              <img
-                src={lead.image}
-                alt=""
-                width={900}
-                height={1200}
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-            <figcaption className="mh15-note mh15-jewellery__caption">Record photograph</figcaption>
-          </figure>
-        )}
-
         <div className="mh15-jewellery__body">
-          {pieces.length > 0 ? (
-            <ul className="mh15-ledger" role="list">
-              {pieces.map((piece) => (
-                <li key={piece.id}>
-                  <Link href={piece.href} className="mh15-ledger__row mh15-hairline">
-                    <span className="mh15-ledger__name">{piece.name}</span>
-                    <span className="mh15-ledger__fact">
-                      {formatCarat(piece.carat)}
-                      <span aria-hidden="true"> · </span>
-                      {formatUsd(piece.price)}
-                    </span>
-                    <span aria-hidden="true" className="mh15-ledger__arrow">
-                      &rarr;
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-
           <p className="mh15-jewellery__mountings">
             Mountings are catalogued for rings, earrings and pendants.
           </p>
 
           <SectionAction href="/jewellery">Enter the jewellery rooms</SectionAction>
         </div>
+
+        {pieces.length === 0 ? null : (
+          <ul className="mh15-jewellery__cards" role="list">
+            {pieces.map((piece) => (
+              <li key={piece.id}>
+                <RecordCard
+                  kind="product"
+                  href={piece.href}
+                  name={piece.name}
+                  facts={[formatCarat(piece.carat)]}
+                  price={formatUsd(piece.price)}
+                  image={{ src: piece.image, width: 900, height: 1200 }}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

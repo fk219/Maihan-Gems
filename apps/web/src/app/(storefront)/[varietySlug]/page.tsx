@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
 import { CollectionExplorer } from '@/components/mgh/catalog/CollectionExplorer';
+import { PageMasthead } from '@/components/system/PageMasthead';
+import { PageShell } from '@/components/system/PageShell';
 import {
   getCatalogColourCollection,
   getCatalogGemstoneBySlugOrId,
@@ -57,60 +59,64 @@ export default async function RootVarietyCatchAllPage({
   const variety = await getCatalogVarietyCollection(varietySlug);
   if (variety) {
     return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <nav aria-label="Breadcrumb" className="text-xs font-[family-name:var(--font-mono)] uppercase tracking-wider text-[#76726A]">
-          <ol className="flex items-center gap-2">
-            <li><Link href="/" className="hover:text-[#121211]">Home</Link></li>
-            <li aria-hidden="true">/</li>
-            <li><Link href="/varieties" className="hover:text-[#121211]">Varieties</Link></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-medium text-[#121211]">{variety.meta.name}</li>
-          </ol>
-        </nav>
-
-        <div className="border-b border-[#E4DFD5] pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.2em] text-[#9A7B2C]">
-              {variety.meta.mineralSpecies.toUpperCase()} · {variety.stones.length} LOTS
-            </p>
-            <h1 className="mt-1 font-[family-name:var(--font-display)] text-4xl font-semibold text-[#121211]">
-              {variety.meta.name}
-            </h1>
-          </div>
-          <div className="flex items-center gap-6 text-xs font-[family-name:var(--font-mono)] text-[#4E4C47]">
-            <span>RI {variety.meta.refractiveIndexRange}</span>
-            <span>Mohs {variety.meta.mohsHardness}</span>
-          </div>
-        </div>
+      <PageShell>
+        <PageMasthead
+          crumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Varieties', href: '/varieties' },
+            { label: variety.meta.name },
+          ]}
+          eyebrow={variety.meta.mineralSpecies}
+          title={variety.meta.name}
+          description={variety.meta.lede}
+          meta={
+            <>
+              <span>
+                <strong>{variety.stones.length}</strong>{' '}
+                {variety.stones.length === 1 ? 'record' : 'records'}
+              </span>
+              <span>RI {variety.meta.refractiveIndexRange}</span>
+              <span>Mohs {variety.meta.mohsHardness}</span>
+            </>
+          }
+        />
 
         <CollectionExplorer initialItems={variety.stones} lockedVarietySlug={variety.meta.slug} />
-      </div>
+      </PageShell>
     );
   }
 
   const colour = await getCatalogColourCollection(varietySlug);
   if (colour) {
     return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <nav aria-label="Breadcrumb" className="text-xs font-[family-name:var(--font-mono)] uppercase tracking-wider text-[#76726A]">
-          <ol className="flex items-center gap-2">
-            <li><Link href="/" className="hover:text-[#121211]">Home</Link></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-medium text-[#121211]">{colour.meta.name}</li>
-          </ol>
-        </nav>
-
-        <div className="border-b border-[#E4DFD5] pb-6">
-          <p className="text-[11px] font-[family-name:var(--font-mono)] uppercase tracking-[0.2em] text-[#9A7B2C]">
-            SPECTRAL HUE COLLECTION
-          </p>
-          <h1 className="mt-1 font-[family-name:var(--font-display)] text-4xl font-semibold text-[#121211]">
-            {colour.meta.name}
-          </h1>
-        </div>
+      <PageShell>
+        <PageMasthead
+          crumbs={[{ label: 'Home', href: '/' }, { label: colour.meta.name }]}
+          eyebrow="Spectral hue"
+          title={colour.meta.name}
+          description={colour.meta.lede}
+          meta={
+            <>
+              {colour.meta.hex === null ? null : (
+                <span>
+                  <span
+                    className="mp-swatch"
+                    style={{ backgroundColor: colour.meta.hex }}
+                    aria-hidden="true"
+                  />
+                  Recorded hue
+                </span>
+              )}
+              <span>
+                <strong>{colour.stones.length}</strong>{' '}
+                {colour.stones.length === 1 ? 'record' : 'records'}
+              </span>
+            </>
+          }
+        />
 
         <CollectionExplorer initialItems={colour.stones} lockedColourSlug={colour.meta.slug} />
-      </div>
+      </PageShell>
     );
   }
 

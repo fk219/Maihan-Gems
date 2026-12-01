@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+
 import { ComparePageClient } from '@/components/mgh/catalog/ComparePageClient';
-import { SITE_URL } from '@/lib/mgh/site-url';
-import '../../../styles/portal-premium.css';
 import { ClientSurface } from '@/components/mgh/providers/ClientSurface';
+import { PageMasthead } from '@/components/system/PageMasthead';
+import { PageShell } from '@/components/system/PageShell';
+import { SITE_URL } from '@/lib/mgh/site-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,19 +18,15 @@ export const metadata: Metadata = {
 export default function ComparePage() {
   return (
     <ClientSurface>
-      <div className="client-frame">
-        <div className="portal-top__where">
-          <span>Client atelier</span>
-          <span aria-hidden="true">/</span>
-          <b>Compare</b>
-        </div>
-        <div className="checkout-head" style={{ marginTop: 8 }}>
-          <p className="portal-kicker">Gemological analysis</p>
-          <h1 className="portal-page-title">Compare</h1>
-          <p className="portal-page-sub">Carat, origin, cut and price, read as a dossier.</p>
-        </div>
+      <PageShell>
+        <PageMasthead
+          crumbs={[{ label: 'Home', href: '/' }, { label: 'Compare' }]}
+          eyebrow="Gemological analysis"
+          title="Compare"
+          description="Carat, origin, cut and price, read as one dossier."
+        />
         <ComparePageClient />
-      </div>
+      </PageShell>
     </ClientSurface>
   );
 }

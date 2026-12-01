@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+
 import { FavoritesPageClient } from '@/components/mgh/catalog/FavoritesPageClient';
-import { SITE_URL } from '@/lib/mgh/site-url';
-import '../../../styles/portal-premium.css';
 import { ClientSurface } from '@/components/mgh/providers/ClientSurface';
+import { PageMasthead } from '@/components/system/PageMasthead';
+import { PageShell } from '@/components/system/PageShell';
+import { SITE_URL } from '@/lib/mgh/site-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,19 +18,15 @@ export const metadata: Metadata = {
 export default function FavoritesPage() {
   return (
     <ClientSurface>
-      <div className="client-frame">
-        <div className="portal-top__where">
-          <span>Client atelier</span>
-          <span aria-hidden="true">/</span>
-          <b>Favourites</b>
-        </div>
-        <div className="checkout-head" style={{ marginTop: 8 }}>
-          <p className="portal-kicker">Client portfolio</p>
-          <h1 className="portal-page-title">Favourites</h1>
-          <p className="portal-page-sub">A private shortlist of pieces you are watching.</p>
-        </div>
+      <PageShell>
+        <PageMasthead
+          crumbs={[{ label: 'Home', href: '/' }, { label: 'Favourites' }]}
+          eyebrow="Client portfolio"
+          title="Favourites"
+          description="A private shortlist of the pieces you are watching. It is kept on this device."
+        />
         <FavoritesPageClient />
-      </div>
+      </PageShell>
     </ClientSurface>
   );
 }

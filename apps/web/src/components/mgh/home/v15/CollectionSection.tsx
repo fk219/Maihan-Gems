@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { RecordCard } from '@/components/system/RecordCard';
 
 import { formatCarat, formatUsd } from '../format';
 import { SectionAction } from './SectionAction';
@@ -10,12 +10,13 @@ import { SectionAction } from './SectionAction';
  * link to that record, each caption carrying only what the record returns:
  * the variety, the carat and the price. No record, no plate.
  *
- * At 390 the plates are square and the tray is one row of three, so the
- * section, the heading and the action stay inside one phone screen; the
- * record's full name is held back because the variety, carat and price
- * already say what it is. From 768 the plates return to the portrait crop the
- * stone photography was made for, the full record name appears, and the middle
- * plate drops so the tray is asymmetric rather than a repeated card grid.
+ * At 390 the tray is a 78 vw snap rail, so the next stone peeks; from 768 it
+ * becomes the grid the tray was always composed for. The middle plate drops on
+ * the wide grid so the tray is asymmetric rather than a repeated card block.
+ *
+ * The card is the canonical RecordCard. Its image is the illustrative
+ * photograph of the variety, said so in the section's own note; the carat and
+ * the price are the record's.
  */
 export interface Stone {
   id: string;
@@ -52,27 +53,19 @@ export function CollectionSection({ stones }: { stones: readonly Stone[] }): Rea
         <ul className="mh15-tray" role="list">
           {stones.map((stone) => (
             <li key={stone.id} className="mh15-tray__item">
-              <Link href={stone.href} className="mh15-card mh15-stone">
-                <span className="mh15-card__media">
-                  <img
-                    src={stone.image}
-                    alt=""
-                    width={stone.width}
-                    height={stone.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-                <span className="mh15-stone__body">
-                  <span className="mh15-stone__name">{stone.variety}</span>
-                  <span className="mh15-stone__fact">
-                    {formatCarat(stone.carat)}
-                    <span aria-hidden="true"> · </span>
-                    {formatUsd(stone.price)}
-                  </span>
-                  <span className="mh15-stone__record">{stone.name}</span>
-                </span>
-              </Link>
+              <RecordCard
+                kind="gemstone"
+                href={stone.href}
+                name={stone.name}
+                facts={[stone.variety, formatCarat(stone.carat)]}
+                price={formatUsd(stone.price)}
+                image={{
+                  src: stone.image,
+                  width: stone.width,
+                  height: stone.height,
+                  alt: `Illustrative photograph of ${stone.variety}`,
+                }}
+              />
             </li>
           ))}
         </ul>

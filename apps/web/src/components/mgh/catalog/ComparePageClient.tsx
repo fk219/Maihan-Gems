@@ -2,11 +2,15 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Scale, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
+
 import { useStorefront } from '@/components/mgh/providers/StorefrontProvider';
 import { fetchFavoriteStones } from '@/lib/mgh/favorites-client';
 import { fetchCompareSettings, type CompareSetting } from '@/lib/mgh/compare-client';
 import type { GemstoneItem } from '@/lib/mgh/fixtures/types';
+import { EmptyState } from '@/components/system/EmptyState';
+import { SectionHeader } from '@/components/system/SectionHeader';
+import { CardSkeletonGrid } from '@/components/system/Skeleton';
 
 const money = (value: number, currency: string): string =>
   value > 0 ? `$${value.toLocaleString('en-US')} ${currency || 'USD'}` : 'Price on request';
@@ -22,7 +26,10 @@ export function ComparePageClient() {
   const [gems, setGems] = useState<GemstoneItem[] | null>(null);
   const [settings, setSettings] = useState<CompareSetting[] | null>(null);
 
-  const gemRefs = useMemo(() => compareList.filter((id) => !id.startsWith('S-') && !id.startsWith('J-')), [compareList]);
+  const gemRefs = useMemo(
+    () => compareList.filter((id) => !id.startsWith('S-') && !id.startsWith('J-')),
+    [compareList],
+  );
   const settingRefs = useMemo(() => compareList.filter((id) => id.startsWith('S-')), [compareList]);
 
   useEffect(() => {
@@ -38,119 +45,165 @@ export function ComparePageClient() {
         setGems([]);
         setSettings([]);
       });
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [gemRefs, settingRefs]);
 
   const loading = gems === null || settings === null;
   const total = (gems?.length ?? 0) + (settings?.length ?? 0);
 
   if (loading) {
-    return (
-      <div className="portal-card portal-card--pad" style={{ minHeight: 220 }} aria-busy="true">
-        <div className="portal-empty">
-          <div className="portal-empty__mark"><Scale /></div>
-          <p className="portal-empty__title">Reading the dossier</p>
-          <p className="portal-empty__sub">Gathering the comparison table.</p>
-        </div>
-      </div>
-    );
+    return <CardSkeletonGrid count={3} />;
   }
 
   if (total === 0) {
     return (
-      <div className="portal-card portal-empty">
-        <div className="portal-empty__mark"><Scale /></div>
-        <p className="portal-empty__title">Nothing on the comparison table</p>
-        <p className="portal-empty__sub">Add up to four stones or settings with the scales icon to read them side by side.</p>
-        <div className="portal-inline" style={{ justifyContent: 'center', marginTop: 16 }}>
-          <Link href="/browse" className="portal-btn portal-btn--gold">Browse gemstones</Link>
-          <Link href="/settings" className="portal-btn portal-btn--ghost">Browse settings</Link>
-        </div>
-      </div>
+      <EmptyState
+        title="Nothing on the comparison table."
+        action={
+          <>
+            <Link href="/gemstones" className="mp-action mp-action--primary">
+              Browse gemstones
+            </Link>
+            <Link href="/settings" className="mp-action">
+              Browse settings
+            </Link>
+          </>
+        }
+      >
+        Add up to four stones or settings with the scales icon beside a record and they will be
+        read side by side here.
+      </EmptyState>
     );
   }
 
   return (
-    <div className="portal-section">
-      <div className="portal-inline" style={{ justifyContent: 'space-between' }}>
-        <p className="portal-card__sub">{total} piece(s) on the table</p>
-        <button type="button" onClick={clearCompare} className="portal-btn portal-btn--ghost portal-btn--sm">
-          <Trash2 /> Clear comparison
-        </button>
-      </div>
+    <>
+      <p className="mp-masthead__meta">
+        <span>
+          <strong>{total}</strong> {total === 1 ? 'record' : 'records'} on the table
+        </span>
+      </p>
 
-      {gems && gems.length > 0 ? (
-        <section className="portal-card portal-table-wrap">
-          <header className="portal-card__head" style={{ padding: '18px 18px 0' }}>
-            <div>
-              <h2 className="portal-card__title">Loose gemstones</h2>
-              <p className="portal-card__sub">Carat, origin and price, read side by side</p>
-            </div>
-          </header>
-          <table className="portal-table">
-            <thead>
-              <tr><th>Piece</th><th>Variety</th><th>Carat</th><th>Shape</th><th>Origin</th><th className="num">Price</th><th className="num"> </th></tr>
-            </thead>
-            <tbody>
-              {gems.map((stone) => (
-                <tr key={stone.id}>
-                  <td>
-                    <Link href={`/products/${stone.slug}`} className="strong">{stone.name}</Link>
-                    <span className="dim">{stone.sku}</span>
-                  </td>
-                  <td>{stone.variety}</td>
-                  <td>{stone.carat > 0 ? `${stone.carat.toFixed(2)} ct` : '—'}</td>
-                  <td>{stone.shape ?? 'Not evidenced'}</td>
-                  <td>{stone.origin || '—'}</td>
-                  <td className="num strong">{money(stone.price, stone.currency)}</td>
-                  <td className="num">
-                    <button type="button" onClick={() => toggleCompare(stone.id)} aria-label={`Remove ${stone.name} from comparison`} className="portal-btn portal-btn--danger portal-btn--icon portal-btn--sm">
-                      <Trash2 />
-                    </button>
-                  </td>
+      {gems !== null && gems.length > 0 ? (
+        <section aria-labelledby="mp-compare-gems">
+          <SectionHeader
+            id="mp-compare-gems"
+            title="Loose gemstones"
+            line="Carat, origin and price, read side by side."
+            action={
+              <button type="button" onClick={clearCompare} className="mp-action">
+                <Trash2 aria-hidden="true" size={14} /> Clear comparison
+              </button>
+            }
+          />
+
+          <div className="mp-panel mp-table-scroll">
+            <table className="mp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Piece</th>
+                  <th scope="col">Variety</th>
+                  <th scope="col">Carat</th>
+                  <th scope="col">Shape</th>
+                  <th scope="col">Origin</th>
+                  <th scope="col" className="num">
+                    Price
+                  </th>
+                  <th scope="col" className="num">
+                    <span className="visually-hidden">Remove</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {gems.map((stone) => (
+                  <tr key={stone.id}>
+                    <td>
+                      <Link href={`/products/${stone.slug}`}>{stone.name}</Link>
+                      <br />
+                      <span className="mp-taxon__meta">{stone.sku}</span>
+                    </td>
+                    <td>{stone.variety}</td>
+                    <td>{stone.carat > 0 ? `${stone.carat.toFixed(2)} ct` : '—'}</td>
+                    <td>{stone.shape ?? 'Not evidenced'}</td>
+                    <td>{stone.origin || '—'}</td>
+                    <td className="num">{money(stone.price, stone.currency)}</td>
+                    <td className="num">
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(stone.id)}
+                        aria-label={`Remove ${stone.name} from comparison`}
+                        className="mp-card-tool"
+                      >
+                        <Trash2 aria-hidden="true" size={14} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       ) : null}
 
-      {settings && settings.length > 0 ? (
-        <section className="portal-card portal-table-wrap">
-          <header className="portal-card__head" style={{ padding: '18px 18px 0' }}>
-            <div>
-              <h2 className="portal-card__title">Settings</h2>
-              <p className="portal-card__sub">Metal, style and compatible cuts</p>
-            </div>
-          </header>
-          <table className="portal-table">
-            <thead>
-              <tr><th>Setting</th><th>Jewellery</th><th>Metal</th><th>Style</th><th>Carat range</th><th>Compatible cuts</th><th className="num">Price</th><th className="num"> </th></tr>
-            </thead>
-            <tbody>
-              {settings.map((setting) => (
-                <tr key={setting.ref}>
-                  <td>
-                    <Link href={`/settings/${setting.ref}`} className="strong">{setting.name}</Link>
-                    <span className="dim">{setting.ref}</span>
-                  </td>
-                  <td>{setting.jewelleryType}</td>
-                  <td>{setting.metal}</td>
-                  <td>{setting.style ?? '—'}</td>
-                  <td>{caratRange(setting)}</td>
-                  <td>{setting.compatibleShapes.length ? setting.compatibleShapes.join(', ') : '—'}</td>
-                  <td className="num strong">{money(setting.price, setting.currency)}</td>
-                  <td className="num">
-                    <button type="button" onClick={() => toggleCompare(setting.ref)} aria-label={`Remove ${setting.name} from comparison`} className="portal-btn portal-btn--danger portal-btn--icon portal-btn--sm">
-                      <Trash2 />
-                    </button>
-                  </td>
+      {settings !== null && settings.length > 0 ? (
+        <section aria-labelledby="mp-compare-settings">
+          <SectionHeader
+            id="mp-compare-settings"
+            title="Settings"
+            line="Metal, style and the cuts each design accepts."
+          />
+
+          <div className="mp-panel mp-table-scroll">
+            <table className="mp-table">
+              <thead>
+                <tr>
+                  <th scope="col">Setting</th>
+                  <th scope="col">Jewellery</th>
+                  <th scope="col">Metal</th>
+                  <th scope="col">Style</th>
+                  <th scope="col">Carat range</th>
+                  <th scope="col">Compatible cuts</th>
+                  <th scope="col" className="num">
+                    Price
+                  </th>
+                  <th scope="col" className="num">
+                    <span className="visually-hidden">Remove</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {settings.map((setting) => (
+                  <tr key={setting.ref}>
+                    <td>
+                      <Link href={`/settings/${setting.ref}`}>{setting.name}</Link>
+                      <br />
+                      <span className="mp-taxon__meta">{setting.ref}</span>
+                    </td>
+                    <td>{setting.jewelleryType}</td>
+                    <td>{setting.metal}</td>
+                    <td>{setting.style ?? '—'}</td>
+                    <td>{caratRange(setting)}</td>
+                    <td>{setting.compatibleShapes.length ? setting.compatibleShapes.join(', ') : '—'}</td>
+                    <td className="num">{money(setting.price, setting.currency)}</td>
+                    <td className="num">
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(setting.ref)}
+                        aria-label={`Remove ${setting.name} from comparison`}
+                        className="mp-card-tool"
+                      >
+                        <Trash2 aria-hidden="true" size={14} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       ) : null}
-    </div>
+    </>
   );
 }

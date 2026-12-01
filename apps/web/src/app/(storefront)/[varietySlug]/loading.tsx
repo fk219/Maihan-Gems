@@ -1,11 +1,10 @@
-/**
- * apps/web/src/app/(storefront)/[varietySlug]/loading.tsx
- *
- * Route-level loading state (Task 5): the listing skeleton, shaped like the
- * final variety page. One aria-busy announcement, no spinners.
+﻿/**
+ * Route-level loading state (v16): the shared page skeleton — the same shell,
+ * masthead box and card grid the resolved route paints. One aria-busy
+ * announcement, no spinners, bones owned by Skullet.
  */
-import { ListSkeleton } from '../../../components/catalog/ListSkeleton.js';
+import { PageSkeleton } from '../../../components/system/Skeleton.js';
 
 export default function Loading() {
-  return <ListSkeleton />;
+  return <PageSkeleton />;
 }

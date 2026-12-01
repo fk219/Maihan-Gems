@@ -7,7 +7,9 @@ import { LayoutGrid, List, Eye, X, SlidersHorizontal, Heart, Scale } from 'lucid
 import { GemstoneItem } from '@/lib/mgh/fixtures';
 import { VARIETIES_META, COLOURS_META } from '@/lib/mgh/fixtures/catalog';
 import { useStorefront } from '@/components/mgh/providers/StorefrontProvider';
-import { ProductCard } from './ProductCard';
+import { EmptyState } from '@/components/system/EmptyState';
+import { RecordCard } from '@/components/system/RecordCard';
+import { gemstoneRecord } from '@/components/system/record-view';
 import { Skeleton } from '@/components/design-system/Skeleton';
 
 
@@ -237,9 +239,9 @@ export function CollectionExplorer({
   const isBusy = isLoading || isPending || isFilteringShimmer;
 
   return (
-    <div className="space-y-8">
+    <div className="mh-explorer space-y-8">
       {/* Luxury Filter & Price Range Slider Bar */}
-      <div className="rounded-sm border border-[#EAE5DC] bg-white p-5 sm:p-6 shadow-xs space-y-5">
+      <div className="mh-explorer__filters rounded-sm border border-[#EAE5DC] bg-white p-5 sm:p-6 shadow-xs space-y-5">
         {/* Top Filter Dropdowns Row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {!lockedVarietySlug && (
@@ -480,28 +482,25 @@ export function CollectionExplorer({
       {isBusy ? (
         <CollectionExplorerSkeleton count={6} viewMode={viewMode} />
       ) : filtered.length === 0 ? (
-        <div className="mh-empty rounded-sm border border-[#EAE5DC] bg-white">
-          <h3 className="font-[family-name:var(--font-display)] text-2xl text-[#121211]">
-            No vault specimens match this budget and filter combination.
-          </h3>
-          <p className="text-xs font-[family-name:var(--font-mono)] text-[#76726A]">
-            Try broadening your maximum budget slider or selecting &lsquo;All Varieties&rsquo;.
-          </p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex items-center px-5 py-2.5 text-xs font-[family-name:var(--font-mono)] uppercase tracking-wider font-semibold bg-[#0A0A0B] text-[#E6C97A] rounded-sm hover:bg-[#1C1C1F]"
-            >
-              Clear Budget &amp; Filters
+        <EmptyState
+          title="No vault specimens match this budget and filter combination."
+          action={
+            <button type="button" onClick={resetFilters} className="mp-action mp-action--primary">
+              Clear budget and filters
             </button>
-          </div>
-        </div>
+          }
+        >
+          Try broadening the maximum budget or selecting &lsquo;All varieties&rsquo;.
+        </EmptyState>
       ) : viewMode === 'grid' ? (
-        <div data-reveal-list className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <ul className="mp-grid" role="list">
           {paginated.map((stone) => (
-            <div key={stone.id} className="relative group">
-              <ProductCard stone={stone} varietyScoped={Boolean(lockedVarietySlug)} />
+            <li key={stone.id} className="relative group">
+              <RecordCard
+                {...gemstoneRecord(stone, {
+                  href: lockedVarietySlug ? `/${lockedVarietySlug}/${stone.slug}` : undefined,
+                })}
+              />
               <button
                 type="button"
                 onClick={() => setQuickViewStone(stone)}
@@ -511,9 +510,9 @@ export function CollectionExplorer({
                 <Eye className="h-3 w-3" />
                 Quick View
               </button>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         <div className="divide-y divide-[#EAE5DC] rounded-sm border border-[#EAE5DC] bg-white">
           {paginated.map((stone) => {

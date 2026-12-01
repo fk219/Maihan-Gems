@@ -331,15 +331,14 @@ html body .mh15-home .mh15-note {
     linear-gradient(160deg, #0c1826 0%, var(--mh15-deep) 62%, #0a1320 100%);
 }
 
-/* ── the card ─────────────────────────────────────────────────────────────
-   20 px outside, 4 px mount, 16 px image: concentric by construction, with the
-   gold gradient hairline living in the mount. One fact line, one link.
-
-   `.mh15-panel` is the same surface with no lift, for content that is not
+/* ── the non-interactive panel ────────────────────────────────────────────
+   The same surface as the record card with no lift, for content that is not
    clickable (the three commission stages). A card that rises under the
-   pointer has promised a destination. */
+   pointer has promised a destination; a panel has not.
 
-.mh15-card,
+   The clickable card itself is components/system/RecordCard.tsx (`.mp-card`),
+   the one card used on every route including this page. */
+
 .mh15-panel {
   position: relative;
   display: block;
@@ -350,15 +349,6 @@ html body .mh15-home .mh15-note {
   text-decoration: none;
 }
 
-.mh15-card {
-  padding: 4px;
-  transition:
-    transform 220ms var(--mh15-ease),
-    box-shadow 220ms var(--mh15-ease),
-    background-color 220ms var(--mh15-ease);
-}
-
-.mh15-card::after,
 .mh15-panel::after,
 .mh15-hairline::after {
   content: "";
@@ -380,42 +370,9 @@ html body .mh15-home .mh15-note {
   pointer-events: none;
 }
 
-.mh15-card:is(:hover, :focus-visible) {
-  transform: translateY(-2px);
-  background: var(--mh15-surface-hover);
-  box-shadow: var(--mh15-shadow-card-hover);
-}
-
-.mh15-plate[data-ground="obsidian"] .mh15-card,
-.mh15-plate[data-ground="obsidian-top"] .mh15-card,
-.mh15-plate[data-ground="obsidian-rising"] .mh15-card,
 .mh15-plate[data-ground="obsidian"] .mh15-panel,
 .mh15-plate[data-ground="obsidian-top"] .mh15-panel {
   box-shadow: var(--mh15-shadow-dark-card);
-}
-
-.mh15-plate[data-ground="obsidian"] .mh15-card:is(:hover, :focus-visible),
-.mh15-plate[data-ground="obsidian-top"] .mh15-card:is(:hover, :focus-visible) {
-  box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 1);
-}
-
-.mh15-card__media {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--mh15-r-image);
-  background: #05080d;
-}
-
-.mh15-card__media img {
-  width: 100%;
-  object-fit: cover;
-  transition:
-    transform 400ms var(--mh15-ease),
-    opacity 300ms var(--mh15-ease);
-}
-
-.mh15-card:is(:hover, :focus-visible) .mh15-card__media img {
-  transform: scale(1.02);
 }
 
 /* ── the one action ───────────────────────────────────────────────────────
@@ -513,7 +470,7 @@ html body .mh15-home .mh15-note {
 }
 
 .mh15-varieties__list > li {
-  flex: 0 0 min(48vw, 214px);
+  flex: 0 0 min(78vw, 300px);
   scroll-snap-align: start;
 }
 
@@ -524,35 +481,10 @@ html body .mh15-home .mh15-note {
 /* The echo is a duplicate of the same links, aria-hidden and untabbable: it
    must not answer the pointer either, or the seam would lift a card nobody
    can press. */
-.mh15-varieties__list--echo .mh15-card {
-  pointer-events: none;
-}
-
-.mh15-variety__body {
-  display: block;
-  padding: 12px 10px 12px;
-}
-
-.mh15-variety .mh15-card__media img {
-  aspect-ratio: 1 / 1;
-}
-
-.mh15-variety__name {
-  display: block;
-  font-family: var(--mh15-display);
-  font-size: 15.5px;
-  line-height: 21px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.mh15-variety__fact {
-  display: block;
-  margin-top: 3px;
-  color: var(--mh15-text-muted);
-  font-size: 12px;
-  line-height: 17px;
-  font-variant-numeric: tabular-nums;
+.mh15-varieties__list--echo .mp-card:hover {
+  transform: none;
+  background: var(--mp-plate-soft);
+  box-shadow: var(--mp-shadow-card);
 }
 
 .mh15-varieties__foot {
@@ -567,10 +499,6 @@ html body .mh15-home .mh15-note {
   .mh15-varieties__intro {
     gap: 12px;
     margin-bottom: 26px;
-  }
-
-  .mh15-variety .mh15-card__media img {
-    aspect-ratio: 4 / 5;
   }
 
   .mh15-varieties__list {
@@ -714,39 +642,8 @@ html body .mh15-home .mh15-note {
 }
 
 .mh15-tray__item {
-  flex: 0 0 min(56vw, 236px);
+  flex: 0 0 min(78vw, 300px);
   scroll-snap-align: start;
-}
-
-.mh15-stone .mh15-card__media img {
-  aspect-ratio: 1 / 1;
-}
-
-.mh15-stone__body {
-  display: block;
-  padding: 12px 8px 10px;
-}
-
-.mh15-stone__name {
-  display: block;
-  font-family: var(--mh15-display);
-  font-size: 14px;
-  line-height: 19px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.mh15-stone__fact {
-  display: block;
-  margin-top: 2px;
-  color: var(--mh15-text-muted);
-  font-size: 12px;
-  line-height: 17px;
-  font-variant-numeric: tabular-nums;
-}
-
-.mh15-stone__record {
-  display: none;
 }
 
 .mh15-collection__foot {
@@ -762,7 +659,7 @@ html body .mh15-home .mh15-note {
     display: grid;
     margin-inline: 0;
     padding-inline: 0;
-    max-width: 660px;
+    max-width: 720px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
     align-items: start;
@@ -776,29 +673,6 @@ html body .mh15-home .mh15-note {
 
   .mh15-tray__item:nth-child(2) {
     margin-top: 30px;
-  }
-
-  .mh15-stone__body {
-    padding: 14px 10px 12px;
-  }
-
-  .mh15-stone__name {
-    font-size: 17px;
-    line-height: 23px;
-  }
-
-  .mh15-stone__fact {
-    font-size: 13px;
-    line-height: 19px;
-  }
-
-  .mh15-stone__record {
-    display: block;
-    margin-top: 5px;
-    max-width: 26ch;
-    color: var(--mh15-text-muted);
-    font-size: 12px;
-    line-height: 17px;
   }
 
   .mh15-collection__foot {
@@ -826,10 +700,6 @@ html body .mh15-home .mh15-note {
     gap: 26px;
   }
 
-  .mh15-stone .mh15-card__media img {
-    aspect-ratio: 4 / 5;
-  }
-
   .mh15-tray__item:nth-child(2) {
     margin-top: 40px;
   }
@@ -839,8 +709,7 @@ html body .mh15-home .mh15-note {
 
 .mh15-jewellery__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 116px;
-  column-gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 22px;
 }
 
@@ -861,86 +730,28 @@ html body .mh15-home .mh15-note {
   justify-items: start;
 }
 
-.mh15-jewellery__plate {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
+.mh15-jewellery__cards {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
   margin: 0;
-}
-
-.mh15-jewellery__frame {
-  display: block;
-}
-
-.mh15-jewellery__frame img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: 50% 55%;
-  border-radius: var(--mh15-r-image);
-}
-
-.mh15-jewellery__caption {
-  margin-top: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 10px;
-  line-height: 15px;
-}
-
-.mh15-ledger {
-  display: grid;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  gap: 8px;
+  padding: 0 0 4px;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
   list-style: none;
 }
 
-.mh15-ledger__row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 16px;
-  align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  padding: 10px 16px;
-  border-radius: var(--mh15-r-card);
-  background: var(--mh15-surface);
-  color: inherit;
-  text-decoration: none;
-  transition:
-    transform 200ms var(--mh15-ease),
-    background-color 200ms var(--mh15-ease);
+.mh15-jewellery__cards::-webkit-scrollbar {
+  display: none;
 }
 
-.mh15-ledger__row:is(:hover, :focus-visible) {
-  transform: translateY(-1px);
-  background: var(--mh15-surface-hover);
-}
-
-.mh15-ledger__name {
-  font-family: var(--mh15-display);
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.mh15-ledger__fact {
-  color: var(--mh15-text-muted);
-  font-size: 13px;
-  line-height: 19px;
-  font-variant-numeric: tabular-nums;
-}
-
-.mh15-ledger__arrow {
-  color: var(--mh15-gold-bright);
-  transition: transform 300ms var(--mh15-ease);
-}
-
-.mh15-ledger__row:is(:hover, :focus-visible) .mh15-ledger__arrow {
-  transform: translateX(3px);
+.mh15-jewellery__cards > li {
+  flex: 0 0 min(78vw, 300px);
+  scroll-snap-align: start;
 }
 
 .mh15-jewellery__mountings {
@@ -952,19 +763,14 @@ html body .mh15-home .mh15-note {
 
 @media (min-width: 360px) {
   .mh15-jewellery__grid {
-    grid-template-columns: minmax(0, 1fr) 136px;
-    column-gap: 16px;
-  }
-
-  .mh15-jewellery__frame img {
-    aspect-ratio: 3 / 4;
+    row-gap: 22px;
   }
 }
 
 @media (min-width: 768px) {
   .mh15-jewellery__grid {
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto auto;
     column-gap: 24px;
     row-gap: 24px;
   }
@@ -980,19 +786,18 @@ html body .mh15-home .mh15-note {
     gap: 20px;
   }
 
-  .mh15-jewellery__plate {
-    grid-column: 5 / 9;
-    grid-row: 1 / 3;
-    align-self: center;
+  .mh15-jewellery__cards {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    overflow: visible;
+    scroll-snap-type: none;
   }
 
-  .mh15-jewellery__frame img {
-    aspect-ratio: 4 / 5;
-  }
-
-  .mh15-jewellery__caption {
-    font-size: 10px;
-    line-height: 15px;
+  .mh15-jewellery__cards > li {
+    flex: none;
   }
 }
 
@@ -1017,13 +822,10 @@ html body .mh15-home .mh15-note {
     padding-top: 4px;
   }
 
-  .mh15-jewellery__plate {
+  .mh15-jewellery__cards {
     grid-column: 8 / 13;
     grid-row: 1 / 3;
-    align-self: center;
-    justify-self: end;
-    width: 100%;
-    max-width: 400px;
+    align-self: start;
   }
 }
 
@@ -1977,13 +1779,9 @@ html body .mh15-home .mh15-closing__line {
     transition: none !important;
   }
 
-  .mh15-card:is(:hover, :focus-visible),
   .mh15-action:is(:hover, :focus-visible),
-  .mh15-ledger__row:is(:hover, :focus-visible),
   .mh15-closing__button:hover,
-  .mh15-card:is(:hover, :focus-visible) .mh15-card__media img,
-  .mh15-closing__button:is(:hover, :focus-visible) .mh15-closing__arrow,
-  .mh15-ledger__row:is(:hover, :focus-visible) .mh15-ledger__arrow {
+  .mh15-closing__button:is(:hover, :focus-visible) .mh15-closing__arrow {
     transform: none;
   }
 }
