@@ -1,0 +1,9 @@
+{
+  "width": 1440,
+  "cards": 3,
+  "shots": [
+    "card-default-1440.png",
+    "card-badge-1440.png",
+    "card-no-image-1440.png"
+  ]
+}

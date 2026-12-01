@@ -227,6 +227,10 @@ reason.
 
 ## 7. What remains for Phase 2
 
+**Closed in v17** — see `docs/design-shots/v17/README.md`. The five routes below
+were converted onto the shells and the legacy card was deleted; the table is
+kept as the record of what v16 left open.
+
 Routes still on the old card or without the shells:
 
 | Route | What remains |

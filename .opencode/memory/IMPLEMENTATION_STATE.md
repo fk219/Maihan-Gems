@@ -1,3 +1,52 @@
+# STOREFRONT v17 - ONE CARD EVERYWHERE, FIVE MORE ROUTES ON THE SHELLS (2026-12-01)
+
+- **Scope.** `/settings`, `/pairs`, `/shop`, `/browse`, `/design-your-own`, the
+  shared page theme, the shared states, and the five audit scripts under
+  `apps/web/scripts/v17-*`. `api/`, `packages/`, the admin and vendor consoles,
+  the storefront navbar, the homepage hero and `RecordHero` are untouched. No
+  new dependency, no new client boundary.
+- **Shells.** All five routes now use `PageShell` (+ `overlayHeader` on
+  `/settings` and `/design-your-own`, whose header is `position: absolute`),
+  `PageMasthead`, `SectionHeader` and `RecordCard`. `/shop` adds a three-panel
+  tab control (`.mp-tabs`); `/design-your-own` adds `.mp-steps` for the four
+  steps and three no-price family panels.
+- **Legacy card retired.** `components/mgh/ProductCard.tsx`, its re-export shim
+  `components/mgh/catalog/ProductCard.tsx`, `MatchedPairsClient.tsx` and
+  `HeroBackgroundVideo.tsx` are deleted. `grep -r "mgh/ProductCard"` is 0; the
+  rendered `.mh-card` count is 0 across 32 measured states. The separate
+  `components/catalog/ProductCard.tsx` (doc 08 primitive) stays: only its unit
+  spec imports it.
+- **Honest content.** `/settings`' four priced category cards and
+  `/design-your-own`'s three priced creation cards were replaced by counts and
+  families with no price; `/pairs` and `/shop` pair cards now link to each
+  pair's own `/products/{slug}` instead of one hard-coded setting. Every
+  "Illustrative" label and the demo badge are unchanged.
+- **States.** The four listing `loading.tsx` files (plus `/jewellery`) render
+  `PageSkeleton`; `ListSkeleton` delegates to it; the explorer's busy state
+  renders the canonical card frame on Skullet bones; `CatalogErrorView` renders
+  `PageShell` + the page theme's `ErrorState`. `data-states.spec` now expects
+  `PageSkeleton` on `/settings`.
+- **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` empty; tests
+  618 passed / 21 skipped; slop clean; axe 0 nodes across 5 routes +
+  `/card-preview` (32 states, 320/390/768/1440); overflow 0 px; clipped 0;
+  missing in-page anchors 0; broken images 0; console errors 0; 54 internal
+  destinations checked, 0 failing; one `<h1>` on each of the five.
+- **Initial JS (manifest method).** settings 185.7 → 177.5, pairs 185.8 →
+  177.5, shop 192.1 → 186.0, design-your-own 185.3 → 178.2, browse 182.9 →
+  185.3 (chunk regroup: the card and explorer split out of a shared chunk; the
+  untouched category route moved by the same +2.4). Five-route total 931.8 →
+  904.5 KB gzip. The category-page budget still fails (185.3 > 170; it was
+  182.9 before).
+- **Evidence.** `docs/design-shots/v17/README.md`, `audit.json`, ten route
+  screenshots at 390/1440, the card state sheet, and `v17-page-audit.mjs`,
+  `v17-link-check.mjs`, `v17-initial-js.mjs`.
+- **Known deviations.** The DYO studio body is still the legacy dark
+  configurator (deferred by the brief); the explorer's filter chrome is still
+  its own dense surface (shared component from Phase 1); `/card-preview` has
+  two `<h1>`s (pre-existing, noindex, not one of the five).
+
+---
+
 # STOREFRONT v15 - CUT AND POLISHED: ROUNDED PLATES, GOLD AS MATERIAL (2026-11-30)
 
 - **Scope.** Homepage only (`app/(storefront)/page.tsx`,

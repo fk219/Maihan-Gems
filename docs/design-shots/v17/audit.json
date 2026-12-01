@@ -1,0 +1,1869 @@
+{
+  "summary": {
+    "base": "http://localhost:3217",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "routes": 6,
+    "pageLoads": 24,
+    "measuredStates": 32,
+    "statuses": [
+      200
+    ],
+    "axeNodes": 0,
+    "axeViolations": [],
+    "overflowMax": 0,
+    "clippedContainers": 0,
+    "clippedDetail": [],
+    "missingAnchors": [],
+    "consoleErrorCount": 0,
+    "cardsWithoutRatio": 0,
+    "brokenImages": 0,
+    "legacyCards": 0,
+    "headersInvented": 0,
+    "mastheadsMissing": 0,
+    "h1Counts": [
+      1,
+      2
+    ],
+    "cards": 164
+  },
+  "consoleErrors": [],
+  "results": [
+    {
+      "route": "settings",
+      "url": "/settings",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Ring, necklace and earring settings."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "url": "/settings",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Ring, necklace and earring settings."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "url": "/settings",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Ring, necklace and earring settings."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "settings",
+      "url": "/settings",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Ring, necklace and earring settings."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "pairs",
+      "url": "/pairs",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Matched gemstone pairs."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "pairs",
+      "url": "/pairs",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Matched gemstone pairs."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "pairs",
+      "url": "/pairs",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Matched gemstone pairs."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "pairs",
+      "url": "/pairs",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Matched gemstone pairs."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "shop",
+      "url": "/shop",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "mp-shop-tab-stones",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-pairs",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-settings",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        }
+      ]
+    },
+    {
+      "route": "shop",
+      "url": "/shop",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "mp-shop-tab-stones",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-pairs",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-settings",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        }
+      ]
+    },
+    {
+      "route": "shop",
+      "url": "/shop",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "mp-shop-tab-stones",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-pairs",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-settings",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        }
+      ]
+    },
+    {
+      "route": "shop",
+      "url": "/shop",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "mp-shop-tab-stones",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-pairs",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 4,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        },
+        {
+          "state": "mp-shop-tab-settings",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 6,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Shop by kind."
+          ],
+          "tablist": 1
+        }
+      ]
+    },
+    {
+      "route": "browse",
+      "url": "/browse",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Loose gemstones."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "browse",
+      "url": "/browse",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Loose gemstones."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "browse",
+      "url": "/browse",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Loose gemstones."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "browse",
+      "url": "/browse",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 1,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 9,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Loose gemstones."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "design-your-own",
+      "url": "/design-your-own",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 3,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 0,
+          "cardImages": [],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Design your own jewellery."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "design-your-own",
+      "url": "/design-your-own",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 3,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 0,
+          "cardImages": [],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Design your own jewellery."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "design-your-own",
+      "url": "/design-your-own",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 3,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 0,
+          "cardImages": [],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Design your own jewellery."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "design-your-own",
+      "url": "/design-your-own",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 0,
+            "sectionHeader": 3,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 0,
+          "cardImages": [],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "Design your own jewellery."
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 320,
+          "viewportWidth": 320,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 1,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 3,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            },
+            {
+              "ratio": 0.8,
+              "width": 240
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "One card, one hero.",
+            "1.31 ct Violetish Blue Tanzanite"
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 390,
+          "viewportWidth": 390,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 1,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 3,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "One card, one hero.",
+            "1.31 ct Violetish Blue Tanzanite"
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 768,
+          "viewportWidth": 768,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 1,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 3,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            },
+            {
+              "ratio": 0.8,
+              "width": 310
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "One card, one hero.",
+            "1.31 ct Violetish Blue Tanzanite"
+          ],
+          "tablist": 0
+        }
+      ]
+    },
+    {
+      "route": "card-preview",
+      "url": "/card-preview",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "states": [
+        {
+          "state": "default",
+          "axe": [],
+          "axeNodes": 0,
+          "documentWidth": 1440,
+          "viewportWidth": 1440,
+          "overflow": 0,
+          "clipped": [],
+          "missingAnchors": [],
+          "shells": {
+            "page": 1,
+            "shell": 1,
+            "plate": 1,
+            "masthead": 1,
+            "hero": 1,
+            "sectionHeader": 2,
+            "empty": 0
+          },
+          "legacyCards": 0,
+          "headerInvented": false,
+          "cards": 3,
+          "cardImages": [
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            },
+            {
+              "ratio": 0.8,
+              "width": 344
+            }
+          ],
+          "cardsWithoutRatio": 0,
+          "brokenImages": [],
+          "h1": [
+            "One card, one hero.",
+            "1.31 ct Violetish Blue Tanzanite"
+          ],
+          "tablist": 0
+        }
+      ]
+    }
+  ]
+}
