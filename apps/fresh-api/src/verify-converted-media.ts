@@ -22,7 +22,7 @@ interface ManifestRow {
   original_bytes: number;
   converted_bytes: number;
   saved_bytes: number;
-  status: 'READY' | 'FAILED';
+  status: 'READY' | 'FAILED' | 'SKIPPED';
   error?: string;
   converted_at: string;
 }
@@ -49,6 +49,7 @@ async function main(): Promise<void> {
   const rows = [...latest.values()];
   const ready = rows.filter((row) => row.status === 'READY');
   const failed = rows.filter((row) => row.status === 'FAILED');
+  const skipped = rows.filter((row) => row.status === 'SKIPPED');
   const missing: ManifestRow[] = [];
   const zero: ManifestRow[] = [];
   let actualConverted = 0;
@@ -89,6 +90,7 @@ async function main(): Promise<void> {
     manifest_unique: rows.length,
     ready: ready.length,
     failed: failed.length,
+    skipped: skipped.length,
     missing_outputs: missing.length,
     zero_byte_outputs: zero.length,
     malformed_manifest_lines: malformed,
@@ -104,6 +106,10 @@ async function main(): Promise<void> {
   if (failed.length) {
     console.log('\nFAILED:');
     for (const row of failed) console.log(JSON.stringify({ asset_id: row.asset_id, kind: row.kind, url: row.source_url, error: row.error }));
+  }
+  if (skipped.length) {
+    console.log('\nSKIPPED:');
+    for (const row of skipped) console.log(JSON.stringify({ asset_id: row.asset_id, kind: row.kind, url: row.source_url, error: row.error }));
   }
   if (missing.length) {
     console.log('\nMISSING OUTPUTS:');

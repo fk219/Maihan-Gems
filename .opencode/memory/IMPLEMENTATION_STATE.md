@@ -1796,3 +1796,18 @@ arrays were attached to `fresh.assets` for the live catalogue:
 Next: frontend can consume `primary_image` / `media` from the fresh API now.
 Complete R2 billing, then replace source URLs with R2 originals + ImageKit
 delivery and attach private certificates.
+
+**2026-12-01 WEBP/H.264 CONVERSION COMPLETE.** The full catalogue media batch
+finished and verified:
+- 39,748 assets converted and verified: 33,146 WebP images + 6,602 H.264 videos.
+- Original 25,197,224,993 bytes (25.20 GB) -> converted 17,136,370,577 bytes
+  (17.14 GB); saved 8,060,854,416 bytes (8.06 GB, 32%).
+- Staged under `var/media/converted/{images,videos}` with a resumable manifest
+  at `var/imports/media-webp-h264/manifest.jsonl`.
+- Two alternate Starlanka `_11` video clips returned HTTP 502 and were removed
+  from `fresh.assets`; both items retain their main video. They are recorded as
+  `SKIPPED` in the manifest, not silently lost.
+- `media:verify` passes with 100% coverage, 0 failed, 0 missing, 0 zero-byte
+  outputs. The web and conversion images/videos are staged; database URLs still
+  point at the vendor CDNs until R2/ImageKit upload.
+- R2 remains blocked on the dashboard billing activation.
