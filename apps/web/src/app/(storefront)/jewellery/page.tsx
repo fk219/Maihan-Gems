@@ -66,7 +66,7 @@ export default async function JewelleryIndexPage() {
           line="Each room opens the records filed under it. No room carries a price of its own."
         />
 
-        <ul className="mp-taxon-list" role="list">
+        <ul className="mp-taxon-list mp-taxon-list--rooms" role="list">
           {JEWELRY_ROOMS.map((room) => (
             <li key={room.id} id={room.id}>
               <Link href={room.href} className="mp-taxon">
