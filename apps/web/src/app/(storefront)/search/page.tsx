@@ -82,8 +82,8 @@ export default async function SearchPage({
             </>
           }
         >
-          The ledger answers from live catalogue records. If a search returns nothing, the vault
-          does not hold the piece.
+          A search returns the records the catalogue matches. It is not a browse of the whole vault,
+          so a miss does not mean the vault is empty.
         </EmptyState>
       ) : stones.length === 0 ? (
         <EmptyState

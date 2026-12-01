@@ -41,7 +41,7 @@ export default async function JewelleryIndexPage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Fine jewellery' }]}
         eyebrow="The atelier"
         title="Finished at the bench."
-        description="Rings, necklaces, earrings and matched pairs, each printed with the metal, the stone weight and the record behind it."
+        description="Rings, necklaces, earrings and matched pairs, printed with the fields each record carries."
         action={
           <Link href="/design-your-own" className="mp-action">
             Open the configurator
