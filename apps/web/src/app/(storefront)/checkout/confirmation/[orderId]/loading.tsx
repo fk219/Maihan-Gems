@@ -1,12 +1,10 @@
+import { FunnelSkeleton } from '../../../../../components/system/Skeleton.js';
+
+/**
+ * The receipt's loading frame. It renders inside the checkout group's
+ * `PageShell`, so it reserves the masthead box, the lines and the totals panel
+ * without opening a second page frame.
+ */
 export default function Loading() {
-  return (
-    <div className="portal-section" aria-busy="true">
-      <div className="portal-card portal-card--pad" style={{ minHeight: 260 }}>
-        <div className="portal-empty">
-          <p className="portal-empty__title">Confirming your order</p>
-          <p className="portal-empty__sub">The atelier is reading the ledger…</p>
-        </div>
-      </div>
-    </div>
-  );
+  return <FunnelSkeleton label="Reading the order ledger" count={3} stepper={false} masthead />;
 }

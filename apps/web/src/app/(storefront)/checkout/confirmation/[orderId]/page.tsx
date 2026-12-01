@@ -1,20 +1,33 @@
 /**
- * `/checkout/confirmation/<orderNumber>` — the authoritative order confirmation,
+ * `/checkout/confirmation/<orderNumber>` — the authoritative order receipt,
  * rendered strictly from the fresh-api order read model
  * (`GET /api/v1/orders/{order_number}`). Nothing is fabricated here: a freshly
  * placed order stays PENDING_PAYMENT until the payment step settles it.
+ *
+ * Phase 3 turned the page into a calm receipt on the shared theme: the order
+ * reference, the lines the ledger returns, the totals it returns, and what
+ * happens next. No celebration, no confetti, no invented delivery estimate.
+ *
+ * The read, the auth header, the 404 → not-found rule and the money values are
+ * unchanged.
  */
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Clock, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { cookies } from 'next/headers';
 
+import { SummaryPanel } from '@/components/commerce/CommerceLine';
+import { amountCell } from '@/components/commerce/money';
+import { PageMasthead } from '@/components/system/PageMasthead';
+import { SectionHeader } from '@/components/system/SectionHeader';
 import { SITE_URL } from '@/lib/mgh/site-url';
 
 const FRESH_API_URL = process.env['FRESH_API_URL'] ?? 'http://127.0.0.1:3010';
 
 const statusLabel = (status: string) => status.replaceAll('_', ' ').toLowerCase();
+
+const longDate = (value: string): string =>
+  new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 interface PageProps {
   params: Promise<{ orderId: string }>;
@@ -87,109 +100,177 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pa
   if (!order) notFound();
 
   const isPending = order.status === 'PENDING_PAYMENT';
-  const money = (amount: string): string =>
-    Number(amount).toLocaleString('en-US', {
-      style: 'currency',
-      currency: order.currency,
-      maximumFractionDigits: 2,
-    });
+  const itemCount = order.items.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <div className="portal-section" style={{ maxWidth: 980, margin: '0 auto' }}>
-      <div className="portal-top__where">
-        <span>Order ledger</span>
-        <span aria-hidden="true">/</span>
-        <b>{order.order_number}</b>
-      </div>
+    <>
+      <PageMasthead
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Vault tray', href: '/cart' },
+          { label: 'Checkout', href: '/checkout/order-summary' },
+          { label: order.order_number },
+        ]}
+        eyebrow="Order ledger"
+        title={`Order ${order.order_number}`}
+        description={`Placed ${longDate(order.placed_at)}${
+          order.email ? ` · correspondence to ${order.email}` : ''
+        }`}
+        action={<span className="mp-chip">{statusLabel(order.status)}</span>}
+        meta={
+          <>
+            <span>
+              <strong>{itemCount}</strong> {itemCount === 1 ? 'piece' : 'pieces'} reserved
+            </span>
+            {order.paid_at === null ? null : <span>Payment recorded {longDate(order.paid_at)}</span>}
+          </>
+        }
+      />
 
-      <div className="portal-card portal-card--pad">
-        <div className="portal-detail__head">
-          <div>
-            <p className="portal-kicker">Order ledger · {order.order_number}</p>
-            <h1 className="portal-page-title">{isPending ? 'Order recorded — pending payment' : 'Order confirmed'}</h1>
-            <p className="portal-page-sub">
-              Placed {new Date(order.placed_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
-              {order.email ? ` · correspondence to ${order.email}` : ''}
-            </p>
-          </div>
-          <span
-            data-testid="order-payment-status"
-            className={isPending ? 'portal-badge portal-badge--pending' : 'portal-badge portal-badge--active'}
-          >
-            {isPending ? <Clock style={{ width: 12, height: 12 }} /> : <CheckCircle2 style={{ width: 12, height: 12 }} />}
-            {statusLabel(order.status)}
-          </span>
-        </div>
+      <div className="mp-columns">
+        <div className="mp-stack">
+          <section aria-labelledby="mp-receipt-items">
+            <SectionHeader
+              id="mp-receipt-items"
+              title="Reserved pieces"
+              line="Read from the order's own line records. No line is summarised away."
+            />
 
-        <div className="checkout-security" style={{ marginTop: 16 }}>
-          <ShieldAlert />
-          <span>
-            <b>{isPending ? 'Payment is pending — this is the live ledger state.' : `Payment is ${statusLabel(order.status)}.`}</b>{' '}
-            {isPending
-              ? 'The order is recorded and your items are reserved. Settlement is confirmed by the payment provider; this page always shows what the ledger records.'
-              : 'This order has been settled in the ledger. Keep this reference for correspondence with the atelier.'}
-          </span>
-        </div>
-
-        <div style={{ marginTop: 18 }}>
-          <p className="portal-label">Reserved vault specimens</p>
-          <div className="checkout-stack">
-            {order.items.map((item, index) => (
-              <div key={`${item.code_snapshot}-${index}`} className="checkout-item">
-                <div>
-                  <p className="checkout-item__name">{item.description}</p>
-                  <p className="checkout-item__sub">{item.code_snapshot} · qty {item.quantity}</p>
-                </div>
-                <p className="checkout-item__amount">{money(item.line_total)}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="client-split" style={{ marginTop: 18 }}>
-          <div>
-            <p className="portal-label">Delivery destination</p>
-            {order.shipping_address ? (
-              <div className="client-list__item" style={{ display: 'block' }}>
-                <span className="client-list__title">{order.shipping_address['recipient'] ?? '—'}</span>
-                <span className="client-list__sub">{order.shipping_address['line1']}</span>
-                {order.shipping_address['line2'] ? <span className="client-list__sub">{order.shipping_address['line2']}</span> : null}
-                <span className="client-list__sub">{order.shipping_address['postal_code']} {order.shipping_address['city']}, {order.shipping_address['country']}</span>
-              </div>
+            {order.items.length === 0 ? (
+              <p className="mp-note">The ledger returned no lines for this order.</p>
             ) : (
-              <p className="portal-note">Not recorded.</p>
+              <ul className="mp-receipt" role="list">
+                <li className="mp-receipt__head" aria-hidden="true">
+                  <span>Piece</span>
+                  <span>Amount ({order.currency})</span>
+                </li>
+                {order.items.map((item, index) => (
+                  <li key={`${item.code_snapshot}-${index}`} className="mp-receipt__line">
+                    <div className="mp-receipt__item">
+                      <p className="mp-receipt__name">{item.description}</p>
+                      <p className="mp-receipt__meta">
+                        {item.code_snapshot} · Qty {item.quantity} · {amountCell(item.unit_price)} each
+                      </p>
+                    </div>
+                    <p className="mp-line__amount">{amountCell(item.line_total)}</p>
+                  </li>
+                ))}
+              </ul>
             )}
-            {order.customer_note ? <p className="portal-note" style={{ marginTop: 10 }}>“{order.customer_note}”</p> : null}
-          </div>
+          </section>
 
-          <div className="checkout-totals">
-            <div className="checkout-total-row"><span>Subtotal</span><span>{money(order.subtotal)}</span></div>
-            {Number(order.discount) > 0 ? <div className="checkout-total-row"><span>Discount</span><span>−{money(order.discount)}</span></div> : null}
-            <div className="checkout-total-row"><span>Insured courier</span><span>{money(order.shipping)}</span></div>
-            <div className="checkout-total-row"><span>Tax</span><span>{money(order.tax)}</span></div>
-            <div className="checkout-total-row checkout-total-row--grand"><span>Order total</span><span>{money(order.grand_total)}</span></div>
-          </div>
+          <section aria-labelledby="mp-receipt-delivery">
+            <SectionHeader id="mp-receipt-delivery" title="Delivery destination" />
+
+            {order.shipping_address === null ? (
+              <p className="mp-note">Not recorded on this order.</p>
+            ) : (
+              <address className="mp-receipt__item">
+                <span className="mp-receipt__name">{order.shipping_address['recipient'] ?? '—'}</span>
+                <span className="mp-receipt__meta">{order.shipping_address['line1'] ?? '—'}</span>
+                {order.shipping_address['line2'] ? (
+                  <span className="mp-receipt__meta">{order.shipping_address['line2']}</span>
+                ) : null}
+                <span className="mp-receipt__meta">
+                  {order.shipping_address['postal_code']} {order.shipping_address['city']},{' '}
+                  {order.shipping_address['country']}
+                </span>
+              </address>
+            )}
+
+            {order.customer_note ? (
+              <p className="mp-note" style={{ marginTop: 12 }}>
+                Note on the order: {order.customer_note}
+              </p>
+            ) : null}
+          </section>
         </div>
 
-        {order.events.length > 0 ? (
-          <div style={{ marginTop: 18 }}>
-            <p className="portal-label">Ledger events</p>
-            <div className="client-list">
-              {order.events.map((event, index) => (
-                <div key={`${event.event}-${index}`} className="client-list__item" style={{ padding: '9px 12px' }}>
-                  <span className="client-list__title">{event.event}</span>
-                  <span className="client-list__sub">{new Date(event.created_at).toLocaleString('en-GB')}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : null}
-
-        <div className="portal-inline" style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--p-line)' }}>
-          <Link href="/browse" className="portal-btn portal-btn--gold">Continue exploring</Link>
-          <Link href="/contact" className="portal-btn portal-btn--ghost">Contact the atelier</Link>
-        </div>
+        <SummaryPanel
+          id="mp-receipt-totals"
+          title="Order totals"
+          currency={order.currency}
+          sticky
+          rows={[
+            { label: 'Subtotal', value: amountCell(order.subtotal) },
+            ...(Number(order.discount) > 0
+              ? [{ label: 'Discount', value: `−${amountCell(order.discount)}` }]
+              : []),
+            { label: 'Shipping', value: amountCell(order.shipping) },
+            { label: 'Tax', value: amountCell(order.tax) },
+            { label: 'Order total', value: amountCell(order.grand_total), total: true },
+          ]}
+          note={
+            isPending
+              ? 'Payment is pending. The order is recorded and the pieces are reserved; this page shows what the ledger records and nothing more.'
+              : 'This order is settled in the ledger. Keep the reference for correspondence with the atelier.'
+          }
+        >
+          <Link href="/browse" className="mp-action mp-action--primary">
+            Continue exploring
+          </Link>
+          <Link href="/contact" className="mp-action">
+            Contact the atelier
+          </Link>
+        </SummaryPanel>
       </div>
-    </div>
+
+      {/* Next steps and the ledger trail are page-level sections, not part of
+          the receipt's left column: on a phone the totals panel then follows
+          the pieces it totals, instead of arriving after everything else. */}
+      <div className="mp-stack">
+        <section aria-labelledby="mp-receipt-next">
+          <SectionHeader
+            id="mp-receipt-next"
+            title="Next steps"
+            line="Three things this page can tell you honestly, and nothing it cannot."
+          />
+
+          <ol className="mp-steps mp-steps--three">
+            <li className="mp-step">
+              <p className="mp-step__label">Reference</p>
+              <h3 className="mp-step__title">Keep the order number</h3>
+              <p className="mp-step__body">
+                Quote {order.order_number} in any message about this order. The ledger is the
+                record; this page only reads it.
+              </p>
+            </li>
+            <li className="mp-step">
+              <p className="mp-step__label">Settlement</p>
+              <h3 className="mp-step__title">{isPending ? 'Payment is pending' : 'Payment is recorded'}</h3>
+              <p className="mp-step__body">
+                {isPending
+                  ? 'The order is recorded and the pieces are reserved. The payment provider confirms settlement; this page cannot mark it early.'
+                  : 'The ledger records this order as settled. Nothing further is owed on it here.'}
+              </p>
+            </li>
+            <li className="mp-step">
+              <p className="mp-step__label">Correspondence</p>
+              <h3 className="mp-step__title">Questions go to the atelier</h3>
+              <p className="mp-step__body">
+                <Link href="/contact">Contact the atelier</Link> with the reference above and a
+                specialist answers from the order record.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        {order.events.length === 0 ? null : (
+          <section aria-labelledby="mp-receipt-events">
+            <SectionHeader id="mp-receipt-events" title="Ledger events" />
+            <ul className="mp-receipt" role="list">
+              {order.events.map((event, index) => (
+                <li key={`${event.event}-${index}`} className="mp-receipt__line">
+                  <span className="mp-receipt__name">{event.event}</span>
+                  <span className="mp-receipt__meta">
+                    {new Date(event.created_at).toLocaleString('en-GB')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </>
   );
 }

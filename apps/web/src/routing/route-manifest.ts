@@ -273,6 +273,11 @@ export const ROUTE_MANIFEST: readonly RouteManifestEntry[] = [
     authority: 'PROJECT_SOURCE_OF_TRUTH.md 12.2 + 13.1: cart (identity 200)',
     storefront: true,
     group: 'storefront',
+    extraFiles: [
+      // v18: the tray reserves its masthead, rows and summary while the island
+      // reads the merged bag (the same states every converted route carries).
+      'src/app/(storefront)/cart/loading.tsx',
+    ],
   },
   {
     fsPath: 'src/app/(storefront)/checkout/order-summary/page.tsx',

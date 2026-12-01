@@ -74,19 +74,33 @@ interface ServerCartEnvelope {
   };
 }
 
-async function readServerCart(): Promise<MghBagItem[]> {
-  if (typeof window === 'undefined') return [];
+interface ServerCartRead {
+  readonly lines: MghBagItem[];
+  /**
+   * True only when a stored token existed and the server could not answer. A
+   * missing token, an expired cart (404) or a cart the server has already
+   * converted is an absence, not a failure: the tray shows the pieces this
+   * device holds instead of an error.
+   */
+  readonly failed: boolean;
+}
+
+async function readServerCart(): Promise<ServerCartRead> {
+  if (typeof window === 'undefined') return { lines: [], failed: false };
   const token = window.localStorage.getItem(CART_TOKEN_KEY);
-  if (!token) return [];
+  if (!token) return { lines: [], failed: false };
   try {
     const res = await fetch(`/api/v1/carts/${encodeURIComponent(token)}`);
-    if (!res.ok) return [];
+    if (res.status === 404) return { lines: [], failed: false };
+    if (!res.ok) return { lines: [], failed: true };
     const body = (await res.json()) as ServerCartEnvelope;
-    if (body.data?.state !== 'ACTIVE' || !Array.isArray(body.data.items)) return [];
+    if (body.data?.state !== 'ACTIVE' || !Array.isArray(body.data.items)) {
+      return { lines: [], failed: false };
+    }
     const cartToken = body.data.cart_token ?? token;
-    return body.data.items.map((item) => mapServerLine(item, cartToken));
+    return { lines: body.data.items.map((item) => mapServerLine(item, cartToken)), failed: false };
   } catch {
-    return [];
+    return { lines: [], failed: true };
   }
 }
 
@@ -125,29 +139,43 @@ export function useMergedBag(): {
   subtotal: number;
   pieceCount: number;
   loading: boolean;
+  /** A stored server tray existed and could not be read. */
+  failed: boolean;
+  reload: () => Promise<void>;
   removeItem: (item: MghBagItem) => Promise<void>;
   clearTray: () => Promise<void>;
 } {
   const { cart, removeFromCart, clearCart } = useStorefront();
   const [serverItems, setServerItems] = useState<MghBagItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  const applyRead = useCallback((read: ServerCartRead) => {
+    setServerItems(read.lines);
+    setFailed(read.failed);
+    setLoading(false);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const lines = await readServerCart();
+      const read = await readServerCart();
       if (cancelled) return;
-      setServerItems(lines);
-      setLoading(false);
+      applyRead(read);
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [applyRead]);
+
+  const reload = useCallback(async () => {
+    setLoading(true);
+    applyRead(await readServerCart());
+  }, [applyRead]);
 
   const refreshServer = useCallback(async () => {
-    setServerItems(await readServerCart());
-  }, []);
+    applyRead(await readServerCart());
+  }, [applyRead]);
 
   const removeItem = useCallback(
     async (item: MghBagItem) => {
@@ -197,7 +225,7 @@ export function useMergedBag(): {
     [items],
   );
 
-  return { items, subtotal, pieceCount, loading, removeItem, clearTray };
+  return { items, subtotal, pieceCount, loading, failed, reload, removeItem, clearTray };
 }
 
 /* -----------------------------------------------------------------------
@@ -336,7 +364,7 @@ export interface StartCheckoutInput {
  */
 export async function startCheckout(input: StartCheckoutInput): Promise<CheckoutSession> {
   // 1. Server cart (reuse ACTIVE or create).
-  const existing = await readServerCart();
+  const existing = (await readServerCart()).lines;
   let cartToken = existing.length > 0 && existing[0]?.serverCartToken ? existing[0].serverCartToken : '';
   const serverProductIds = new Set(existing.map((item) => item.id));
   const serverSlugs = new Set(existing.map((item) => item.slug.toLowerCase()));

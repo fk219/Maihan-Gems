@@ -58,6 +58,16 @@
   --mp-line: rgba(13, 27, 42, 0.13);
   --mp-line-soft: rgba(13, 27, 42, 0.07);
 
+  /* ── commerce ─────────────────────────────────────────────────────────── */
+  /* The ground behind a record photograph, the raised plate a hover lifts to,
+     and the warm wash a failed read states itself on. */
+  --mp-media-ground: #0a1320;
+  --mp-plate-raised: #ffffff;
+  --mp-error-wash: #fdf6ee;
+  --mp-error-line: rgba(139, 63, 18, 0.24);
+  /* The cart line's photograph: the record card's media, in row form. */
+  --mp-line-media: 64px;
+
   /* ── radius ───────────────────────────────────────────────────────────── */
   --mp-r-plate: 28px;
   --mp-r-card: 20px;
@@ -187,6 +197,8 @@
 .mp-plate::after,
 .mp-hero::after,
 .mp-card::after,
+.mp-summary::after,
+.mp-line::after,
 .mp-state::after {
   content: "";
   position: absolute;
@@ -283,7 +295,12 @@
   color: var(--mp-gold-ink);
 }
 
-.mp-h1 {
+/* `body .golden-cloud-gallery h1` (one class, two elements) and
+   `html body .mh15-home :is(h1,h2,h3)` outrank a single class. The page theme
+   therefore scopes its own heading sizes with the page, so the declared scale
+   is the scale that renders. `.mp-card__name` and `.mp-state__title` already
+   carry two-class scopes for the same reason. */
+.mp-page .mp-h1 {
   font-family: var(--mp-display);
   font-size: var(--mp-fs-h1);
   line-height: 1.06;
@@ -347,7 +364,7 @@
   margin-bottom: 20px;
 }
 
-.mp-h2 {
+.mp-page .mp-h2 {
   font-family: var(--mp-display);
   font-size: var(--mp-fs-h2);
   line-height: 1.08;
@@ -407,6 +424,30 @@
 
 .mp-action:active {
   transform: translateY(0);
+}
+
+/* A disabled action keeps its shape and loses its lift: it must look
+   unavailable, not disappear. Disabled text is exempt from the contrast bar,
+   but the control still has to be findable. */
+.mp-action[disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.mp-action[disabled]:hover,
+.mp-action[disabled]:active {
+  transform: none;
+  border-color: var(--mp-line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.mp-action--primary[disabled]:hover,
+.mp-action--primary[disabled]:active {
+  border-color: transparent;
+  background-color: var(--mp-gold-deep);
+  background-image: var(--mi-gold-cta);
+  box-shadow: none;
 }
 
 .mp-action--primary {
@@ -1288,7 +1329,7 @@
   text-transform: uppercase;
 }
 
-.mp-step__title {
+.mp-step .mp-step__title {
   font-family: var(--mp-display);
   font-size: var(--mp-fs-h3);
   line-height: 1.25;
@@ -1555,6 +1596,639 @@
   outline-offset: 2px;
 }
 
+/* ── the commerce funnel ────────────────────────────────────────────────────
+   Cart, the three checkout stages and the order receipt share one surface: the
+   record card's 20 px tray in row form, one summary panel wearing the gold
+   hairline, and one progress stepper.
+
+   Money rule: an amount is a tabular number in a cell. The currency is named
+   once, in the column header or the panel heading, and never printed again in
+   a cell. Assistive tech still gets the currency from a visually hidden word,
+   so a number is never ambiguous out loud. */
+
+.mp-funnel {
+  display: grid;
+  gap: 20px;
+}
+
+.mp-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mp-gap);
+  align-items: start;
+}
+
+/* A column of sections inside one half of the funnel. The gap is wider than
+   the row gap: each section opens with its own heading, and a heading needs
+   air above it to read as a new block. */
+.mp-stack {
+  display: grid;
+  min-width: 0;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .mp-funnel {
+    gap: 28px;
+  }
+
+  .mp-stack {
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mp-columns {
+    grid-template-columns: minmax(0, 1.6fr) minmax(288px, 0.8fr);
+    gap: 28px;
+  }
+}
+
+/* ── the progress stepper ─────────────────────────────────────────────────
+   One control, one position, three states. The mark changes shape (a check
+   once a stage is behind you) and the state is spoken, so the stepper never
+   relies on colour alone. */
+
+.mp-progress {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+  list-style: none;
+}
+
+.mp-progress__item {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  grid-template-rows: 26px auto;
+  gap: 4px 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+.mp-progress__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-pill);
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-label);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-progress__rail {
+  height: 1px;
+  background: var(--mp-line);
+}
+
+.mp-progress__label {
+  grid-column: 1 / -1;
+  min-width: 0;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.mp-progress__item[data-state="completed"] .mp-progress__mark {
+  border-color: transparent;
+  background: var(--mp-ink);
+  color: var(--mp-plate);
+}
+
+.mp-progress__item[data-state="completed"] .mp-progress__rail {
+  background: var(--mp-line-gold);
+}
+
+.mp-progress__item[data-state="completed"] .mp-progress__label {
+  color: var(--mp-ink-soft);
+}
+
+.mp-progress__item[data-state="current"] .mp-progress__mark {
+  border-color: var(--mp-gold-deep);
+  background: var(--mp-gold-wash);
+  color: var(--mp-gold-ink);
+}
+
+.mp-progress__item[data-state="current"] .mp-progress__label {
+  color: var(--mp-ink);
+  font-weight: 700;
+}
+
+/* The last stage has nothing after it to connect to. */
+.mp-progress__item:last-child .mp-progress__rail {
+  background: transparent;
+}
+
+@media (min-width: 768px) {
+  .mp-progress {
+    gap: 8px 16px;
+  }
+
+  .mp-progress__label {
+    font-size: var(--mp-fs-fact);
+    line-height: 20px;
+  }
+}
+
+/* ── the line item (the record card, in row form) ──────────────────────────
+   Same tray, same mount, same kind label, same tabular price. The photograph
+   is the record's own: with none, the composed plate stands in and no image is
+   borrowed. */
+
+.mp-line-list {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+}
+
+/* The column header is for the eye: every row carries its own text, so the
+   strip is decoration and stays out of the accessibility tree. */
+.mp-line-head {
+  display: none;
+}
+
+.mp-line-currency {
+  margin: 0;
+  color: var(--mp-muted);
+  font-size: var(--mp-fs-meta);
+  line-height: 18px;
+}
+
+.mp-line-list > ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.mp-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--mp-line-media) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "media body remove"
+    "media qty amount";
+  gap: 8px 12px;
+  padding: 12px;
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate-soft);
+}
+
+.mp-line__media {
+  grid-area: media;
+  position: relative;
+  overflow: hidden;
+  width: var(--mp-line-media);
+  height: var(--mp-line-media);
+  border-radius: var(--mp-r-image);
+  background: var(--mp-media-ground);
+}
+
+.mp-line__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mp-line__body {
+  grid-area: body;
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 2px;
+}
+
+.mp-line__kind {
+  color: var(--mp-gold-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-label);
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mp-line .mp-line__name {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-name);
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+
+.mp-line__facts {
+  margin: 0;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-wrap: anywhere;
+}
+
+.mp-line__qty {
+  grid-area: qty;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-line__qty-label {
+  color: var(--mp-muted);
+  font-size: var(--mp-fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mp-line__amount {
+  grid-area: amount;
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-body);
+  line-height: 24px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-line__remove {
+  grid-area: remove;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-pill);
+  background: transparent;
+  color: var(--mp-muted);
+  cursor: pointer;
+  transition:
+    color var(--mp-dur-state) var(--mp-ease),
+    border-color var(--mp-dur-state) var(--mp-ease),
+    background-color var(--mp-dur-state) var(--mp-ease);
+}
+
+.mp-line__remove:hover {
+  color: var(--mp-ink);
+  border-color: var(--mp-line-gold);
+  background: var(--mp-plate-raised);
+}
+
+.mp-line__remove svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* A client island's reserved bone. The route-level skeleton uses Skullet; an
+   island that cannot afford the package draws the same box in the theme's own
+   line colour. */
+.mp-bone {
+  display: block;
+  height: 10px;
+  border-radius: var(--mp-r-chip);
+  background: var(--mp-line);
+}
+
+@media (min-width: 768px) {
+  .mp-line-head {
+    display: grid;
+    grid-template-columns: var(--mp-line-media) minmax(0, 1fr) 56px 128px 44px;
+    gap: var(--mp-gap);
+    align-items: end;
+    padding: 0 12px 8px;
+    border-bottom: 1px solid var(--mp-line-soft);
+    color: var(--mp-muted);
+    font-family: var(--mp-sans);
+    font-size: var(--mp-fs-label);
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mp-line-head > :first-child {
+    grid-column: 1 / span 2;
+  }
+
+  .mp-line-head .num {
+    text-align: right;
+  }
+
+  .mp-line-currency {
+    display: none;
+  }
+
+  .mp-line {
+    grid-template-columns: var(--mp-line-media) minmax(0, 1fr) 56px 128px 44px;
+    grid-template-areas: "media body qty amount remove";
+    align-items: center;
+    gap: var(--mp-gap);
+  }
+
+  .mp-line__qty {
+    justify-content: flex-start;
+  }
+
+  .mp-line__qty-label {
+    display: none;
+  }
+}
+
+/* ── the summary panel ────────────────────────────────────────────────────
+   One raised plate per view, 20 px, carrying the gold hairline. It is the only
+   surface in the funnel that lifts above the page. */
+
+.mp-summary {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate);
+  box-shadow: var(--mp-shadow-card);
+}
+
+.mp-summary .mp-summary__title {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.mp-summary__meta {
+  margin: 0;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 18px;
+}
+
+.mp-summary__rows {
+  display: grid;
+  margin: 0;
+  padding: 2px 0 0;
+  border-top: 1px solid var(--mp-line-soft);
+}
+
+.mp-summary__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--mp-line-soft);
+}
+
+.mp-summary__row:last-child {
+  border-bottom: 0;
+}
+
+.mp-summary__row dt {
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 20px;
+}
+
+.mp-summary__row dd {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 20px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-summary__row--total {
+  padding-top: 12px;
+}
+
+.mp-summary__row--total dt,
+.mp-summary__row--total dd {
+  color: var(--mp-ink);
+  font-size: var(--mp-fs-body);
+  line-height: 24px;
+  font-weight: 700;
+}
+
+.mp-summary__note {
+  margin: 0;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 19px;
+  text-wrap: pretty;
+}
+
+.mp-summary__actions {
+  display: grid;
+  gap: 10px;
+}
+
+.mp-summary .mp-action,
+.mp-summary .mp-action--primary {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .mp-summary--sticky {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+/* ── the inline notice ────────────────────────────────────────────────────
+   A failed step states itself on the page, never in a dialogue and never as an
+   empty bag. `role="alert"` carries it to assistive tech the moment it appears. */
+
+.mp-notice {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--mp-error-line);
+  border-radius: var(--mp-r-chip);
+  background: var(--mp-error-wash);
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 21px;
+  text-wrap: pretty;
+}
+
+.mp-notice b {
+  font-weight: 700;
+}
+
+/* ── the funnel form ──────────────────────────────────────────────────────
+   Address fields on the shared Input/Label primitives. Two columns when there
+   is room, one otherwise; a full-width field spans without inventing a second
+   column on a phone. */
+
+.mp-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.mp-form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.mp-form-grid .mp-note {
+  margin-top: 2px;
+}
+
+@media (min-width: 640px) {
+  .mp-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── the receipt ──────────────────────────────────────────────────────────
+   A calm ledger: what was reserved, what it came to, and what happens next. */
+
+.mp-receipt {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mp-receipt__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--mp-line-soft);
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-label);
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mp-receipt__line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mp-line-soft);
+}
+
+.mp-receipt__line:last-child {
+  border-bottom: 0;
+}
+
+.mp-receipt__item {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+/* `<address>` is italic by default; an address is data, not emphasis. */
+address.mp-receipt__item {
+  font-style: normal;
+}
+
+.mp-receipt__name {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 21px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mp-receipt__meta {
+  margin: 0;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.mp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-chip);
+  color: var(--mp-ink-soft);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-label);
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mp-note {
+  margin: 0;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 19px;
+  text-wrap: pretty;
+}
+
+.mp-note a,
+.mp-step__body a {
+  color: var(--mp-gold-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Next steps read as three short cards; the grid stays three wide so the row
+   never leaves an orphan column. */
+@media (min-width: 1024px) {
+  .mp-steps--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* ── shared states ──────────────────────────────────────────────────────────
    One empty, one error, one skeleton. A page never writes its own. */
 
@@ -1593,7 +2267,7 @@
 }
 
 .mp-state--error {
-  background: #fdf6ee;
+  background: var(--mp-error-wash);
 }
 
 .mp-state__grid {

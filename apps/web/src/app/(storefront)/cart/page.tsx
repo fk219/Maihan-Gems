@@ -1,18 +1,20 @@
 /**
  * apps/web/src/app/(storefront)/cart/page.tsx
  *
- * M4 — replaced by the reference applet cart page (verbatim markup); the
- * rendered CartPageClient is the M1 applet component wired to the repo's
- * REAL commerce seam through `lib/mgh/adapters/commerce` (merged tray =
- * the applet provider bag + the authoritative server cart).
+ * The vault tray on the shared page theme. The page supplies the shell and the
+ * masthead; `CartPageClient` is the island that reads the merged tray through
+ * `lib/mgh/adapters/commerce`, exactly as before.
+ *
+ * Presentation only: the authorisation cookie, the canonical origin and the
+ * noindex rule are unchanged.
  */
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 
 import { resolveSiteOrigin } from '../../../lib/site-origin.js';
 import { CartPageClient } from '@/components/mgh/catalog/CartPageClient';
-import '../../../styles/portal-premium.css';
-import { ClientSurface } from '@/components/mgh/providers/ClientSurface';
+import { PageMasthead } from '@/components/system/PageMasthead';
+import { PageShell } from '@/components/system/PageShell';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,20 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function CartPage() {
   return (
-    <ClientSurface>
-      <div className="client-frame">
-        <div className="portal-top__where">
-          <span>Client atelier</span>
-          <span aria-hidden="true">/</span>
-          <b>Vault tray</b>
-        </div>
-        <div className="checkout-head" style={{ marginTop: 8 }}>
-          <p className="portal-kicker">The private tray</p>
-          <h1 className="portal-page-title">Vault Selection</h1>
-          <p className="portal-page-sub">Review the specimens and settings held for your commission.</p>
-        </div>
-        <CartPageClient />
-      </div>
-    </ClientSurface>
+    <PageShell>
+      <PageMasthead
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Vault tray' }]}
+        eyebrow="The private tray"
+        title="Vault selection"
+        description="Review the specimens and settings held for your commission. Each line carries the price its record does; shipping, duties and documentation are quoted at checkout."
+      />
+      <CartPageClient />
+    </PageShell>
   );
 }
