@@ -11,6 +11,7 @@
     "migrate": "tsx src/migrate.ts",
     "import:vendors": "tsx src/import-vendors.ts",
     "media:attach": "tsx src/attach-vendor-media.ts",
+    "media:convert": "tsx src/convert-catalogue-media.ts",
     "test": "node ../../apps/web/node_modules/vitest/vitest.mjs run --testTimeout=30000 --hookTimeout=30000",
     "mail:drain": "tsx src/drain-outbox.ts",
     "maintenance": "tsx src/maintenance-cli.ts"
