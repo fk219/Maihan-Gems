@@ -38,6 +38,13 @@ export interface CommerceLineProps {
   readonly image?: CommerceLineImage | null;
   /** The remove control, rendered into the row's action cell. */
   readonly removeAction?: ReactNode;
+  /**
+   * A destination for the whole row. The line becomes one anchor with one tab
+   * stop, exactly as the record card is one anchor. An order ledger row uses
+   * this; a cart row does not (its only control is remove). Do not pass both
+   * `href` and `removeAction`: a button inside a link is not a control.
+   */
+  readonly href?: string;
 }
 
 export function CommerceLine({
@@ -49,12 +56,13 @@ export function CommerceLine({
   currency,
   image,
   removeAction,
+  href,
 }: CommerceLineProps): React.JSX.Element {
   const factLine = (facts ?? []).filter((fact) => fact.trim().length > 0).join(' · ');
   const hasImage = image !== undefined && image !== null && image.src.length > 0;
 
-  return (
-    <li className="mp-line">
+  const cells = (
+    <>
       <span className="mp-line__media">
         {hasImage ? (
           <img
@@ -92,9 +100,29 @@ export function CommerceLine({
         {amount}
       </p>
 
-      {removeAction}
-    </li>
+      {href === undefined ? removeAction : null}
+    </>
   );
+
+  if (href !== undefined) {
+    const classes = [
+      'mp-line',
+      'mp-line--linked',
+      quantity === undefined ? 'mp-line--ledger' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    return (
+      <li className={classes}>
+        <a className="mp-line__row" href={href}>
+          {cells}
+        </a>
+      </li>
+    );
+  }
+
+  return <li className="mp-line">{cells}</li>;
 }
 
 export interface CommerceLinesProps {

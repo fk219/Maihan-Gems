@@ -1749,6 +1749,9 @@
   display: grid;
   min-width: 0;
   gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* The column header is for the eye: every row carries its own text, so the
@@ -1772,18 +1775,68 @@
   list-style: none;
 }
 
+/* phase4:line:start */
 .mp-line {
   position: relative;
-  display: grid;
-  grid-template-columns: var(--mp-line-media) minmax(0, 1fr) auto;
-  grid-template-areas:
+  /* The cell grid lives in two variables so the linked variant can put the
+     same cells inside one anchor without duplicating the layout. */
+  --mp-line-cols: var(--mp-line-media) minmax(0, 1fr) auto;
+  --mp-line-areas:
     "media body remove"
     "media qty amount";
-  gap: 8px 12px;
+  --mp-line-gap: 8px 12px;
+  display: grid;
+  grid-template-columns: var(--mp-line-cols);
+  grid-template-areas: var(--mp-line-areas);
+  gap: var(--mp-line-gap);
   padding: 12px;
   border-radius: var(--mp-r-card);
   background: var(--mp-plate-soft);
 }
+
+/* An order-ledger row: the same cells, no quantity and no remove control, so
+   the amount sits beside the identity rather than dropping beneath it. */
+.mp-line--ledger {
+  --mp-line-cols: var(--mp-line-media) minmax(0, 1fr) auto;
+  --mp-line-areas: "media body amount";
+}
+
+/* A row with one destination. The whole tray is the anchor: one tab stop, one
+   target, exactly as the record card is one anchor. The list item stays a
+   plain block so the anchor fills it; a grid item would take only the first
+   column. */
+.mp-line--linked {
+  display: block;
+  padding: 0;
+  transition:
+    transform var(--mp-dur-move) var(--mp-ease),
+    box-shadow var(--mp-dur-move) var(--mp-ease),
+    background-color var(--mp-dur-move) var(--mp-ease);
+}
+
+.mp-line--linked:hover {
+  transform: translateY(-2px);
+  background: var(--mp-plate-raised);
+  box-shadow: var(--mp-shadow-card);
+}
+
+.mp-line__row {
+  display: grid;
+  grid-template-columns: var(--mp-line-cols);
+  grid-template-areas: var(--mp-line-areas);
+  gap: var(--mp-line-gap);
+  padding: 12px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mp-line__row:focus-visible {
+  outline: 2px solid var(--mp-gold-ink);
+  outline-offset: 3px;
+}
+/* phase4:line:end */
+
 
 .mp-line__media {
   grid-area: media;
@@ -1947,10 +2000,19 @@
   }
 
   .mp-line {
-    grid-template-columns: var(--mp-line-media) minmax(0, 1fr) 56px 128px 44px;
-    grid-template-areas: "media body qty amount remove";
+    --mp-line-cols: var(--mp-line-media) minmax(0, 1fr) 56px 128px 44px;
+    --mp-line-areas: "media body qty amount remove";
+    --mp-line-gap: var(--mp-gap);
     align-items: center;
-    gap: var(--mp-gap);
+  }
+
+  .mp-line--ledger {
+    --mp-line-cols: var(--mp-line-media) minmax(0, 1fr) 128px;
+    --mp-line-areas: "media body amount";
+  }
+
+  .mp-line__row {
+    align-items: center;
   }
 
   .mp-line__qty {
@@ -2228,6 +2290,259 @@ address.mp-receipt__item {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ── the account atelier ──────────────────────────────────────────────────
+   PageShell and PageMasthead open the page. Inside it, the section rail and
+   the panels use the same surfaces as the rest of the site: the rail is a
+   segmented list on a phone and a quiet vertical rail from 1024, and every
+   panel sits on the shared plate or state. */
+
+/* phase4:account:start */
+.mp-account {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mp-block);
+}
+
+.mp-account__body {
+  display: grid;
+  min-width: 0;
+  gap: var(--mp-block);
+}
+
+.mp-account-nav {
+  min-width: 0;
+}
+
+.mp-account-nav__label {
+  display: none;
+  margin: 0 0 10px;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-label);
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: var(--mp-track-label);
+  text-transform: uppercase;
+}
+
+.mp-account-nav ul {
+  display: flex;
+  margin: 0;
+  padding: 4px;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--mp-line);
+  border-radius: var(--mp-r-pill);
+  background: var(--mp-plate-soft);
+  list-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mp-account-nav ul::-webkit-scrollbar {
+  display: none;
+}
+
+.mp-account-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--mp-r-pill);
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    color var(--mp-dur-state) var(--mp-ease),
+    background-color var(--mp-dur-state) var(--mp-ease);
+}
+
+.mp-account-nav__link:hover {
+  color: var(--mp-ink);
+  background: var(--mp-plate-raised);
+}
+
+/* The current section is the ink ground (the same material as the selected
+   tab), and it is announced with aria-current as well as shown. */
+.mp-account-nav__link[aria-current="page"] {
+  background: var(--mp-ink);
+  color: var(--mp-plate);
+}
+
+.mp-account-nav__link:focus-visible {
+  outline: 2px solid var(--mp-gold-ink);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1024px) {
+  .mp-account {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .mp-account__body {
+    gap: 64px;
+  }
+
+  .mp-account-nav__label {
+    display: block;
+  }
+
+  .mp-account-nav ul {
+    display: grid;
+    padding: 0;
+    gap: 2px;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--mp-r-chip);
+    background: transparent;
+  }
+
+  .mp-account-nav__link {
+    justify-content: flex-start;
+    padding: 0 12px;
+    border-radius: var(--mp-r-chip);
+    font-size: var(--mp-fs-fact);
+    line-height: 20px;
+  }
+}
+
+/* A panel title below a SectionHeader: the same h3 the summary and state
+   surfaces use, so a form and a receipt head a block identically. */
+.mp-panel .mp-panel__title {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* A panel's closing action row or note, spaced from the fields above it. */
+.mp-panel .mp-panel__foot {
+  margin-top: 14px;
+}
+
+/* One form checkbox on a full touch target. */
+.mp-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 21px;
+}
+
+/* A definition list for account facts: label above value on a phone, a
+   two-column ledger from the tablet. */
+.mp-deflist {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+}
+
+.mp-deflist > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mp-line-soft);
+}
+
+.mp-deflist > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.mp-deflist dt {
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mp-deflist dd {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 480px) {
+  .mp-deflist > div {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 8px 16px;
+  }
+}
+
+/* Saved delivery addresses: one panel each, never a table squeezed onto a
+   phone. */
+.mp-address-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.mp-address {
+  display: grid;
+  gap: 14px;
+}
+
+.mp-address__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-name);
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.mp-address__name {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 21px;
+}
+
+.mp-address .mp-actions {
+  gap: 8px;
+}
+
+/* A saved-piece row carries a reference as well as a kind. The shared count
+   label is nowrap; this variant lets the reference wrap rather than widen the
+   row on a phone. */
+.mp-taxon--wide .mp-taxon__meta {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* phase4:account:end */
 
 /* ── shared states ──────────────────────────────────────────────────────────
    One empty, one error, one skeleton. A page never writes its own. */
