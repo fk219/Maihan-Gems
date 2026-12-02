@@ -4,13 +4,13 @@
  * `/account/register` — customer self-registration.
  *
  * Same static-segment-beside-catch-all rule as `/account/login`. No data
- * access, no cookie read: a shell around a client form.
+ * access, no cookie read: the one AuthShell around a client form.
  */
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { AccountRegisterForm } from '../../../../components/account/AccountRegisterForm.js';
-import { AuthShell } from '../../../../components/account/AuthShell.js';
+import { AuthShell } from '../../../../components/auth/AuthShell.js';
 
 export const metadata: Metadata = {
   title: 'Create an account',
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
 export default function AccountRegisterPage(): React.JSX.Element {
   return (
     <AuthShell
+      surface="Client access"
+      eyebrow="Client access"
       title="Create your account"
-      subtitle="An account keeps your enquiries, orders and saved stones in one place."
+      description="An account keeps your enquiries, orders and saved stones in one place."
       footer={
         <span>
           Already have an account?{' '}
-          <Link href="/account/login" style={{ color: '#8B6914', textDecoration: 'underline' }}>
-            Sign in
-          </Link>
+          <Link href="/account/login">Sign in</Link>
         </span>
       }
     >

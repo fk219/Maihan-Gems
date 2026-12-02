@@ -10,6 +10,8 @@
  */
 import { useState } from 'react';
 
+import { Button } from '../system/Button.js';
+import { Notice } from '../system/Notice.js';
 import { postAuthJson } from './auth-client.js';
 
 export function AccountSignOutButton(): React.JSX.Element {
@@ -34,22 +36,11 @@ export function AccountSignOutButton(): React.JSX.Element {
   }
 
   return (
-    <div style={{ display: 'grid', gap: '8px' }}>
-      <button
-        type="button"
-        onClick={() => void signOut()}
-        disabled={busy}
-        className="mh-cta mh-cta--quiet"
-      >
+    <div className="mh-auth__form">
+      <Button type="button" variant="secondary" onClick={() => void signOut()} disabled={busy}>
         {busy ? 'Signing out…' : 'Sign out'}
-      </button>
-      <p
-        aria-live="polite"
-        role="status"
-        style={{ margin: 0, minHeight: '16px', fontSize: '12px', color: '#B3261E' }}
-      >
-        {error ?? ''}
-      </p>
+      </Button>
+      {error === null ? null : <Notice>{error}</Notice>}
     </div>
   );
 }

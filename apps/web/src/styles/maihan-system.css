@@ -420,6 +420,35 @@ html body {
   color: var(--mi-muted);
 }
 
+/* ── Notice ─────────────────────────────────────────────────────────────────
+   The inline result of an action: a validation message under a field, a
+   failed request, a saved confirmation. It is deliberately not the page-level
+   `ErrorState` (which replaces a surface that could not load). The tone is
+   carried by the text, never by the fill alone. */
+
+.mi-notice {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--mi-line);
+  border-radius: var(--mi-r-xs);
+  background: var(--mi-negative-soft);
+  color: var(--mi-ink);
+  font-family: var(--mi-font-sans);
+  font-size: var(--mi-fs-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.mi-notice--positive {
+  background: var(--mi-positive-soft);
+}
+
+.mi-notice b {
+  font-weight: 700;
+}
+
 /* ── Card ─────────────────────────────────────────────────────────────────── */
 .mi-card,
 .portal-card {

@@ -5,12 +5,17 @@
  *
  * ADR-027 — the sign-in surface.
  *
- * Accessibility: labelled inputs, an aria-live error region, a disabled submit
+ * Accessibility: labelled inputs, an announced error region, a disabled submit
  * while the request is in flight, and no password value retained after submit.
- * Presentation is the shared console-auth frame, so the admin and vendor doors
- * keep one visual system.
+ * Presentation is the shared design-system form inside the one AuthShell, so
+ * the admin and vendor doors keep one visual system.
  */
 import { useState, type FormEvent } from 'react';
+
+import { Button } from '../system/Button.js';
+import { Input } from '../system/Input.js';
+import { Label } from '../system/Label.js';
+import { Notice } from '../system/Notice.js';
 
 export function AdminLoginForm(): React.JSX.Element {
   const [email, setEmail] = useState('');
@@ -58,10 +63,10 @@ export function AdminLoginForm(): React.JSX.Element {
 
   return (
     <form onSubmit={onSubmit} className="mh-auth__form">
-      <label className="mh-auth__field">
-        <span className="mh-auth__label">Email</span>
-        <input
-          className="mh-auth__input"
+      <div className="mh-auth__field">
+        <Label htmlFor="admin-login-email">Email</Label>
+        <Input
+          id="admin-login-email"
           type="email"
           name="email"
           autoComplete="username"
@@ -69,11 +74,11 @@ export function AdminLoginForm(): React.JSX.Element {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
         />
-      </label>
-      <label className="mh-auth__field">
-        <span className="mh-auth__label">Password</span>
-        <input
-          className="mh-auth__input"
+      </div>
+      <div className="mh-auth__field">
+        <Label htmlFor="admin-login-password">Password</Label>
+        <Input
+          id="admin-login-password"
           type="password"
           name="password"
           autoComplete="current-password"
@@ -81,13 +86,13 @@ export function AdminLoginForm(): React.JSX.Element {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-      </label>
-      <p aria-live="polite" role="status" className="mh-auth__status">
-        {error ?? ''}
-      </p>
-      <button type="submit" className="mh-auth__submit" disabled={busy}>
+      </div>
+
+      {error === null ? null : <Notice>{error}</Notice>}
+
+      <Button type="submit" variant="primary" disabled={busy}>
         {busy ? 'Signing in…' : 'Sign in'}
-      </button>
+      </Button>
     </form>
   );
 }

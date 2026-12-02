@@ -13,16 +13,16 @@
  *     response, and a null role is a normal customer, not an error.
  *   - The reset request shares the email field and shows the same
  *     non-enumerating answer whether or not the address exists.
+ *
+ * Presentation is the shared design-system form inside the one AuthShell.
  */
 import { useState, type FormEvent } from 'react';
 
+import { Button } from '../system/Button.js';
+import { Input } from '../system/Input.js';
+import { Label } from '../system/Label.js';
+import { Notice } from '../system/Notice.js';
 import { postAuthJson, readAuthErrorMessage } from './auth-client.js';
-import {
-  AUTH_BUTTON_STYLE,
-  AUTH_ERROR_STYLE,
-  AUTH_INPUT_STYLE,
-  AUTH_LABEL_STYLE,
-} from './AuthShell.js';
 
 interface LoginBody {
   user?: { role?: string | null };
@@ -84,57 +84,46 @@ export function AccountLoginForm(): React.JSX.Element {
   }
 
   return (
-    <form onSubmit={onSubmit} style={{ display: 'grid', gap: '14px' }}>
-      <label style={AUTH_LABEL_STYLE}>
-        <span>Email</span>
-        <input
+    <form onSubmit={onSubmit} className="mh-auth__form">
+      <div className="mh-auth__field">
+        <Label htmlFor="account-login-email">Email</Label>
+        <Input
+          id="account-login-email"
           type="email"
           name="email"
           autoComplete="email"
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          style={AUTH_INPUT_STYLE}
         />
-      </label>
-      <label style={AUTH_LABEL_STYLE}>
-        <span>Password</span>
-        <input
+      </div>
+      <div className="mh-auth__field">
+        <Label htmlFor="account-login-password">Password</Label>
+        <Input
+          id="account-login-password"
           type="password"
           name="password"
           autoComplete="current-password"
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          style={AUTH_INPUT_STYLE}
         />
-      </label>
-      <p aria-live="polite" role="status" style={AUTH_ERROR_STYLE}>
-        {error ?? ''}
-      </p>
-      <button type="submit" disabled={busy} style={AUTH_BUTTON_STYLE}>
-        {busy ? 'Signing in…' : 'Sign in'}
-      </button>
+      </div>
 
-      <details style={{ marginTop: '4px', fontSize: '13px', color: '#5A5448' }}>
-        <summary style={{ cursor: 'pointer', minHeight: '32px' }}>Forgot your password?</summary>
-        <p style={{ margin: '10px 0 8px', lineHeight: 1.6 }}>
-          We will use the email address above.
-        </p>
-        <button
-          type="button"
-          onClick={requestReset}
-          disabled={resetBusy}
-          className="mh-cta mh-cta--quiet"
-        >
+      {error === null ? null : <Notice>{error}</Notice>}
+
+      <Button type="submit" variant="primary" disabled={busy}>
+        {busy ? 'Signing in…' : 'Sign in'}
+      </Button>
+
+      <details className="mh-auth__details">
+        <summary>Forgot your password?</summary>
+        <p className="mh-auth__hint">We will use the email address above.</p>
+        <Button type="button" variant="secondary" onClick={requestReset} disabled={resetBusy}>
           {resetBusy ? 'Requesting…' : 'Email me a reset link'}
-        </button>
-        <p aria-live="polite" role="status" style={{ ...AUTH_ERROR_STYLE, color: '#3B362C' }}>
-          {resetNotice ?? ''}
-        </p>
-        <p aria-live="polite" role="status" style={AUTH_ERROR_STYLE}>
-          {resetError ?? ''}
-        </p>
+        </Button>
+        {resetNotice === null ? null : <Notice tone="positive">{resetNotice}</Notice>}
+        {resetError === null ? null : <Notice>{resetError}</Notice>}
       </details>
     </form>
   );

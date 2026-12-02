@@ -16,16 +16,16 @@
  * build receives `devVerificationToken` and offers a one-click verify; a
  * production build tells the customer the link has been issued and that they
  * may sign in meanwhile.
+ *
+ * Presentation is the shared design-system form inside the one AuthShell.
  */
 import { useState, type FormEvent } from 'react';
 
+import { Button } from '../system/Button.js';
+import { Input } from '../system/Input.js';
+import { Label } from '../system/Label.js';
+import { Notice } from '../system/Notice.js';
 import { postAuthJson, readAuthErrorMessage } from './auth-client.js';
-import {
-  AUTH_BUTTON_STYLE,
-  AUTH_ERROR_STYLE,
-  AUTH_INPUT_STYLE,
-  AUTH_LABEL_STYLE,
-} from './AuthShell.js';
 
 interface RegisterBody {
   user?: { email?: string };
@@ -101,47 +101,32 @@ export function AccountRegisterForm(): React.JSX.Element {
   if (registered !== null) {
     const devToken = registered.devToken;
     return (
-      <div style={{ display: 'grid', gap: '14px' }}>
-        <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.6, color: '#08121E' }}>
+      <div className="mh-auth__form">
+        <p className="mh-auth__hint">
           Your account is created for <strong>{registered.email}</strong>.
         </p>
-        <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: '#5A5448' }}>
+        <p className="mh-auth__hint">
           A verification link has been issued for that address. You can sign in now; the
           address is marked verified when the link is opened.
         </p>
         {devToken === null ? null : (
-          <div
-            style={{
-              display: 'grid',
-              gap: '10px',
-              border: '1px solid rgba(201,168,76,0.35)',
-              borderRadius: '8px',
-              padding: '12px',
-              background: '#FBF8EF',
-            }}
-          >
-            <p style={{ margin: 0, fontSize: '12px', lineHeight: 1.6, color: '#5A5448' }}>
+          <div className="mh-auth__devbox">
+            <p className="mh-auth__hint">
               Email delivery is not connected in this environment, so the development token is
               returned here instead of being sent.
             </p>
-            <button
+            <Button
               type="button"
+              variant="secondary"
               onClick={() => void verifyNow(devToken)}
               disabled={verifyBusy}
-              className="mh-cta"
             >
               {verifyBusy ? 'Verifying…' : 'Verify this email now'}
-            </button>
-            <p aria-live="polite" role="status" style={AUTH_ERROR_STYLE}>
-              {verifyError ?? ''}
-            </p>
+            </Button>
+            {verifyError === null ? null : <Notice>{verifyError}</Notice>}
           </div>
         )}
-        <a
-          href="/account/login"
-          className="mh-cta mh-cta--quiet"
-          style={{ display: 'inline-flex', justifyContent: 'center' }}
-        >
+        <a className="mi-btn mi-btn--secondary" href="/account/login">
           Continue to sign in
         </a>
       </div>
@@ -149,10 +134,11 @@ export function AccountRegisterForm(): React.JSX.Element {
   }
 
   return (
-    <form onSubmit={onSubmit} style={{ display: 'grid', gap: '14px' }}>
-      <label style={AUTH_LABEL_STYLE}>
-        <span>Full name</span>
-        <input
+    <form onSubmit={onSubmit} className="mh-auth__form">
+      <div className="mh-auth__field">
+        <Label htmlFor="account-register-name">Full name</Label>
+        <Input
+          id="account-register-name"
           type="text"
           name="displayName"
           autoComplete="name"
@@ -160,24 +146,24 @@ export function AccountRegisterForm(): React.JSX.Element {
           maxLength={120}
           value={displayName}
           onChange={(event) => setDisplayName(event.target.value)}
-          style={AUTH_INPUT_STYLE}
         />
-      </label>
-      <label style={AUTH_LABEL_STYLE}>
-        <span>Email</span>
-        <input
+      </div>
+      <div className="mh-auth__field">
+        <Label htmlFor="account-register-email">Email</Label>
+        <Input
+          id="account-register-email"
           type="email"
           name="email"
           autoComplete="email"
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          style={AUTH_INPUT_STYLE}
         />
-      </label>
-      <label style={AUTH_LABEL_STYLE}>
-        <span>Password</span>
-        <input
+      </div>
+      <div className="mh-auth__field">
+        <Label htmlFor="account-register-password">Password</Label>
+        <Input
+          id="account-register-password"
           type="password"
           name="password"
           autoComplete="new-password"
@@ -186,16 +172,16 @@ export function AccountRegisterForm(): React.JSX.Element {
           maxLength={200}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          aria-describedby="password-rule"
-          style={AUTH_INPUT_STYLE}
+          aria-describedby="account-register-password-rule"
         />
-      </label>
-      <p id="password-rule" style={{ margin: 0, fontSize: '12px', lineHeight: 1.6, color: '#6B6455' }}>
+      </div>
+      <p className="mh-auth__hint" id="account-register-password-rule">
         At least 12 characters. The most commonly used passwords are rejected.
       </p>
-      <label style={AUTH_LABEL_STYLE}>
-        <span>Confirm password</span>
-        <input
+      <div className="mh-auth__field">
+        <Label htmlFor="account-register-confirmation">Confirm password</Label>
+        <Input
+          id="account-register-confirmation"
           type="password"
           name="confirmPassword"
           autoComplete="new-password"
@@ -204,15 +190,14 @@ export function AccountRegisterForm(): React.JSX.Element {
           maxLength={200}
           value={confirmation}
           onChange={(event) => setConfirmation(event.target.value)}
-          style={AUTH_INPUT_STYLE}
         />
-      </label>
-      <p aria-live="polite" role="status" style={AUTH_ERROR_STYLE}>
-        {error ?? ''}
-      </p>
-      <button type="submit" disabled={busy} style={AUTH_BUTTON_STYLE}>
+      </div>
+
+      {error === null ? null : <Notice>{error}</Notice>}
+
+      <Button type="submit" variant="primary" disabled={busy}>
         {busy ? 'Creating account…' : 'Create account'}
-      </button>
+      </Button>
     </form>
   );
 }

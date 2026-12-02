@@ -12,6 +12,7 @@ export { Card, type CardProps } from './Card.js';
 export { Chip, type ChipProps, type ChipTone } from './Chip.js';
 export { Kpi, type KpiProps } from './Kpi.js';
 export { Toaster, notify, notifySuccess, notifyError } from './Toaster.js';
+export { Notice, type NoticeProps, type NoticeTone } from './Notice.js';
 
 /* The storefront page theme (v16). See styles/maihan-pages.css. */
 export { PageShell, type PageShellProps } from './PageShell.js';

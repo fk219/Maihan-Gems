@@ -8,10 +8,15 @@
  * approved vendor member. Signing in successfully is not the same as being a
  * vendor, so the redirect only happens after the membership check passes.
  *
- * Accessibility: labelled inputs, aria-live status, disabled submit while in
- * flight, and the password is cleared after every attempt.
+ * Accessibility: labelled inputs, an announced error region, a disabled submit
+ * while in flight, and the password is cleared after every attempt.
  */
 import { useState, type FormEvent } from 'react';
+
+import { Button } from '../system/Button.js';
+import { Input } from '../system/Input.js';
+import { Label } from '../system/Label.js';
+import { Notice } from '../system/Notice.js';
 
 interface VendorError {
   code?: string;
@@ -74,10 +79,10 @@ export function VendorLoginForm(): React.JSX.Element {
 
   return (
     <form onSubmit={onSubmit} className="mh-auth__form">
-      <label className="mh-auth__field">
-        <span className="mh-auth__label">Email</span>
-        <input
-          className="mh-auth__input"
+      <div className="mh-auth__field">
+        <Label htmlFor="vendor-login-email">Email</Label>
+        <Input
+          id="vendor-login-email"
           type="email"
           name="email"
           autoComplete="username"
@@ -85,11 +90,11 @@ export function VendorLoginForm(): React.JSX.Element {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
         />
-      </label>
-      <label className="mh-auth__field">
-        <span className="mh-auth__label">Password</span>
-        <input
-          className="mh-auth__input"
+      </div>
+      <div className="mh-auth__field">
+        <Label htmlFor="vendor-login-password">Password</Label>
+        <Input
+          id="vendor-login-password"
           type="password"
           name="password"
           autoComplete="current-password"
@@ -97,13 +102,13 @@ export function VendorLoginForm(): React.JSX.Element {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-      </label>
-      <p aria-live="polite" role="status" className="mh-auth__status">
-        {error ?? ''}
-      </p>
-      <button type="submit" className="mh-auth__submit" disabled={busy}>
+      </div>
+
+      {error === null ? null : <Notice>{error}</Notice>}
+
+      <Button type="submit" variant="primary" disabled={busy}>
         {busy ? 'Signing in…' : 'Sign in'}
-      </button>
+      </Button>
     </form>
   );
 }
