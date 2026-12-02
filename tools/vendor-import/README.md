@@ -37,6 +37,44 @@ pnpm --filter @maihan/fresh-api run media:attach -- --apply
 The URLs stay vendor-hosted for the interim; the R2/ImageKit ingest replaces
 them later without changing the catalogue rows.
 
+## Compress media
+
+The staged library is converted before upload so the whole media set fits the
+R2 free tier and stays under the 9.5 GB budget:
+
+```bash
+# Images: WebP q80
+pnpm --filter @maihan/fresh-api run media:convert
+
+# Videos: HEVC via Intel Quick Sync, 1920 px cap, ICQ 28
+pnpm --filter @maihan/fresh-api run media:hevc -- --concurrency 3
+
+# Software fallback (no Quick Sync, or a deliberate quality pass)
+pnpm --filter @maihan/fresh-api run media:h265
+
+# Verify coverage, codec, dimensions, duration and faststart
+pnpm --filter @maihan/fresh-api run media:verify-hevc
+```
+
+Outputs are resumable and land outside Git:
+
+```text
+var/media/converted/images/*.webp
+var/media/converted/videos-hevc/*.mp4
+var/imports/media-hevc/manifest.jsonl
+var/imports/media-hevc/verification.json
+```
+
+Quick Sync rejects unusually tall or high-resolution sources; the converter
+falls back to `libx265` per file and records `engine` and `fallback` in the
+manifest. A source taller than 1920 px is scaled down with preserved aspect
+ratio before encoding.
+
+Current converted library (2026-12-02): 33,146 WebP images (1.68 GB) + 6,602
+HEVC videos (5.61 GB) = **7.28 GB**, from 25.2 GB of source media. Every video
+is HEVC, at or below 1920 px, faststart, with zero missing or failed outputs.
+
+
 ## Folder rules
 
 ```text

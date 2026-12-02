@@ -1811,3 +1811,27 @@ finished and verified:
   outputs. The web and conversion images/videos are staged; database URLs still
   point at the vendor CDNs until R2/ImageKit upload.
 - R2 remains blocked on the dashboard billing activation.
+
+**2026-12-02 HEVC LIBRARY UNDER BUDGET.** The video library was re-encoded to
+HEVC (H.265) to fit the 9.5 GB media budget:
+- Engine: Intel Quick Sync `hevc_qsv` (ICQ 28, 1920 px cap, 1400k maxrate,
+  `hvc1` tag, faststart), with automatic per-file `libx265` CRF 28 fallback.
+- 6,602/6,602 videos converted; 6,532 Quick Sync + 70 software fallback;
+  0 failed, 0 missing, 0 zero-byte.
+- Videos: 21,902,317,145 bytes -> 5,606,992,144 bytes (74.4% saved).
+- Images unchanged: 33,146 WebP at 1,675,113,714 bytes.
+- **Whole media library: 7,282,105,858 bytes = 7.28 GB (6.78 GiB)**, under the
+  9.5 GB target and under R2's 10 GB free tier.
+- Verification: every output is HEVC, at or below 1920 px, duration matches the
+  source within 1 s, and moov precedes mdat (faststart). Report:
+  `var/imports/media-hevc/verification.json`.
+- Staged under `var/media/converted/videos-hevc`; manifest at
+  `var/imports/media-hevc/manifest.jsonl`.
+- The earlier H.264 batch remains on disk as a compatibility fallback but is no
+  longer the upload candidate.
+- R2 still returns error 10042 (`Please enable R2 through the Cloudflare
+  Dashboard`); bucket creation and upload remain blocked on billing activation.
+
+Next: complete R2 billing, create `maihan-gems-public` / `maihan-gems-private`,
+upload `videos-hevc` + WebP images, then replace `fresh.assets.url` with R2
+originals and ImageKit delivery URLs.
