@@ -1,3 +1,57 @@
+# STOREFRONT v19 - THE ACCOUNT ATELIER AND ONE AUTH DOOR (2026-12-03)
+
+- **Scope.** `/account/[[...accountPath]]`, `/account/login`,
+  `/account/register`, `/admin/login`, `/vendor/login`, the one `AuthShell`,
+  the query-free `Notice` primitive, and `apps/web/scripts/v19-*`. `api/`,
+  `packages/`, the storefront navbar, the funnel and the record card/hero are
+  untouched. No new dependency; no new client boundary.
+- **One door.** `components/auth/AuthShell.tsx` is the only sign-in frame:
+  50/50 above 900 px (photographic plate with wordmark, one editorial line and
+  a quiet caption; the form on paper in a 28 px plate), the plate above the
+  form at and below 900 px. It serves the three sign-in pages and the in-place
+  `/account` signed-out state; `components/account/AuthShell.tsx` and
+  `components/auth/AuthAside.tsx` are deleted. `AUTH_SHELL.md` is the spec.
+- **Account atelier.** Signed in, the island renders `PageShell` +
+  `PageMasthead` + `SectionHeader` panels. The section rail is a five-segment
+  scrolling control on a phone (current segment brought into view) and a
+  vertical rail from 1024; the current section is ink-ground and
+  `aria-current="page"`. Panels: Overview, Orders, Wishlist, Addresses,
+  Profile, each on `EmptyState` / shared primitives.
+- **Order rows.** `CommerceLine` gained one optional `href`: an order row is
+  the cart row with a single row-wide anchor (gold "ORDER" kind, Montserrat
+  order number, facts line, tabular amount). The cart row is unchanged (no
+  href, remove control retained).
+- **Forms and messages.** Every field is `Label` + `Input`, every action is
+  `Button`, and every failure/confirmation is the shared `Notice`
+  (`.mi-notice`, in `maihan-system.css` so the consoles can use it). The demo
+  control keeps its server flag and its placement in the shell.
+- **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` empty;
+  tests 618 passed / 21 skipped; slop clean; token scan clean (0 raw colour,
+  radius, shadow, duration or font size outside a token declaration); axe 0
+  nodes across 16 states A- 320/390/768/1440 (64 loads); overflow 0 px; clipped
+  0; one `<h1>` and one `<main>` per state; auth halves equal at 1440 and 0 px
+  gap above the form; 0 clipped current nav segments; targets under 24 px 0;
+  37 internal destinations, 0 failing; demo-flag-on run axe 0 (8 loads).
+  Initial JS: account 181.8 -> 183.5, login 183.3 -> 185.1, register 183.7 ->
+  185.5, admin 176.2 -> 176.6, vendor 176.4 -> 176.7 KB gzip (five-route total
+  901.4 -> 907.4; the delta is the brief's shared presentational modules inside
+  the existing islands, plus a 14 -> 16 chunk repartition; no `'use client'`
+  was added).
+- **Evidence.** `docs/design-shots/v19/README.md`, `AUTH_SHELL.md`,
+  `audit.json`, `audit-demo-on.json`, 32 state captures at 390/1440 (plus the
+  demo-flag-on pair), `link-check.txt`, `initial-js-{before,after}.json`, and
+  `v19-page-audit.mjs`, `v19-link-check.mjs`, `v19-initial-js.mjs`,
+  `v19-token-scan.mjs`.
+- **Deviations.** The signed-out `/account` renders the shell in place (no
+  redirect) to keep the route's three modes; the portal theme wrapper and its
+  dark toggle are gone from `/account` (the page theme is single-theme and the
+  `.portal-*` surfaces no longer exist); the customer doors keep the storefront
+  header/footer and use the template's `<main>`; `login-error` is an added gate
+  state; the scrolled-navbar contrast condition at 320 is recorded, not fixed
+  (navbar untouched).
+
+---
+
 # STOREFRONT v18 - THE COMMERCE FUNNEL ON THE PAGE THEME (2026-12-02)
 
 - **Scope.** `/cart`, `/checkout/order-summary`, `/checkout/payment-order`,

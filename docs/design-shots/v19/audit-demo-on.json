@@ -1,0 +1,570 @@
+{
+  "summary": {
+    "base": "http://localhost:3219",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "states": 2,
+    "pageLoads": 8,
+    "statuses": [
+      200
+    ],
+    "axeNodes": 0,
+    "axeViolations": [],
+    "axeIncomplete": 120,
+    "overflowMax": 0,
+    "clippedContainers": 0,
+    "clippedDetail": [],
+    "consoleErrorCount": 0,
+    "brokenImages": 0,
+    "h1Counts": [
+      1
+    ],
+    "duplicateH1": [],
+    "mainCounts": [
+      1
+    ],
+    "smallTargets": [],
+    "smallTargetsBelow24": 0,
+    "shells": {
+      "admin-login": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "vendor-login": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      }
+    },
+    "authSplit": {
+      "admin-login": {
+        "columns": "320px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 320,
+          "height": 276
+        },
+        "panel": {
+          "top": 276,
+          "left": 0,
+          "width": 320,
+          "height": 686
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      },
+      "vendor-login": {
+        "columns": "320px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 320,
+          "height": 276
+        },
+        "panel": {
+          "top": 276,
+          "left": 0,
+          "width": 320,
+          "height": 762
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      }
+    },
+    "authSplitFailures": [],
+    "authStackGapMax": 0,
+    "orderRowHeights": [],
+    "accountNavCurrent": [],
+    "accountNavCurrentFailures": [],
+    "navActiveClipped": []
+  },
+  "consoleErrors": [],
+  "results": [
+    {
+      "state": "admin-login",
+      "path": "/admin/login",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "Atelier console"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "320px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 320,
+          "height": 276
+        },
+        "panel": {
+          "top": 276,
+          "left": 0,
+          "width": 320,
+          "height": 686
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    },
+    {
+      "state": "admin-login",
+      "path": "/admin/login",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "Atelier console"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "390px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 390,
+          "height": 256
+        },
+        "panel": {
+          "top": 256,
+          "left": 0,
+          "width": 390,
+          "height": 663
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    },
+    {
+      "state": "admin-login",
+      "path": "/admin/login",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "Atelier console"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "768px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 768,
+          "height": 360
+        },
+        "panel": {
+          "top": 360,
+          "left": 0,
+          "width": 768,
+          "height": 697
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    },
+    {
+      "state": "admin-login",
+      "path": "/admin/login",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "Atelier console"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "720px 720px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 720,
+          "height": 900
+        },
+        "panel": {
+          "top": 0,
+          "left": 720,
+          "width": 720,
+          "height": 900
+        },
+        "halvesEqual": true,
+        "stacked": false,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    },
+    {
+      "state": "vendor-login",
+      "path": "/vendor/login",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "The vendor portal"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "320px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 320,
+          "height": 276
+        },
+        "panel": {
+          "top": 276,
+          "left": 0,
+          "width": 320,
+          "height": 762
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    },
+    {
+      "state": "vendor-login",
+      "path": "/vendor/login",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "The vendor portal"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "390px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 390,
+          "height": 256
+        },
+        "panel": {
+          "top": 256,
+          "left": 0,
+          "width": 390,
+          "height": 686
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    },
+    {
+      "state": "vendor-login",
+      "path": "/vendor/login",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "The vendor portal"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "768px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 768,
+          "height": 360
+        },
+        "panel": {
+          "top": 360,
+          "left": 0,
+          "width": 768,
+          "height": 721
+        },
+        "halvesEqual": true,
+        "stacked": true,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    },
+    {
+      "state": "vendor-login",
+      "path": "/vendor/login",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [],
+      "shells": {
+        "page": 0,
+        "plate": 0,
+        "masthead": 0,
+        "sectionHeader": 0,
+        "accountNav": 0,
+        "accountNavCurrent": 0,
+        "line": 0,
+        "linkedLine": 0,
+        "panel": 0,
+        "state": 0,
+        "taxon": 0,
+        "auth": 1,
+        "authMain": 1,
+        "form": 1
+      },
+      "h1": [
+        "The vendor portal"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "authSplit": {
+        "columns": "720px 720px",
+        "aside": {
+          "top": 0,
+          "left": 0,
+          "width": 720,
+          "height": 900
+        },
+        "panel": {
+          "top": 0,
+          "left": 720,
+          "width": 720,
+          "height": 900
+        },
+        "halvesEqual": true,
+        "stacked": false,
+        "stackGap": 0
+      },
+      "orderRow": null,
+      "navActiveClipped": null,
+      "brokenImages": []
+    }
+  ]
+}
