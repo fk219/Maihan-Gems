@@ -16,6 +16,7 @@
     "media:h265": "tsx src/convert-videos-h265.ts --engine libx265",
     "media:verify-hevc": "tsx src/verify-hevc-media.ts",
     "media:r2-cutover": "tsx src/switch-assets-to-r2.ts",
+    "media:verify-r2": "tsx src/verify-r2-media.ts",
     "media:verify": "tsx src/verify-converted-media.ts",
     "test": "node ../../apps/web/node_modules/vitest/vitest.mjs run --testTimeout=30000 --hookTimeout=30000",
     "mail:drain": "tsx src/drain-outbox.ts",

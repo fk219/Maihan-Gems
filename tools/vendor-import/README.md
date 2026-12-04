@@ -74,6 +74,63 @@ Current converted library (2026-12-02): 33,146 WebP images (1.68 GB) + 6,602
 HEVC videos (5.61 GB) = **7.28 GB**, from 25.2 GB of source media. Every video
 is HEVC, at or below 1920 px, faststart, with zero missing or failed outputs.
 
+## Upload to R2
+
+Buckets:
+
+| Bucket | Contents | Access |
+|---|---|---|
+| `maihan-gems-public` | product images and videos | public via the bucket's `r2.dev` domain |
+| `maihan-gems-private` | certificates, appraisals | private; signed URLs only |
+
+The upload token is an account R2 API token named `maihan-media-upload`,
+scoped to these two buckets with **Object Read & Write** and no other
+permissions. Its S3 keys live outside the repository; never commit them.
+
+Keys are laid out one-to-one with `fresh.assets`:
+
+```text
+media/images/{asset_id}.webp
+media/videos/{asset_id}.mp4
+```
+
+Upload with rclone (resumable; rerun to fill gaps):
+
+```bash
+rclone copy var/media/converted/images r2:maihan-gems-public/media/images \
+  --transfers 32 --checkers 64 --size-only --s3-no-check-bucket \
+  --header-upload "Cache-Control: public, max-age=31536000, immutable"
+
+rclone copy var/media/converted/videos-hevc r2:maihan-gems-public/media/videos \
+  --transfers 32 --checkers 64 --size-only --s3-no-check-bucket \
+  --header-upload "Cache-Control: public, max-age=31536000, immutable"
+```
+
+Then point the database at the bucket origin:
+
+```bash
+pnpm --filter @maihan/fresh-api run media:r2-cutover -- \
+  --base https://pub-93adf064d5c74f2a88cdb98024ee9d6e.r2.dev --check
+pnpm --filter @maihan/fresh-api run media:r2-cutover -- \
+  --base https://pub-93adf064d5c74f2a88cdb98024ee9d6e.r2.dev --apply
+```
+
+`--apply` writes a rollback copy of every previous URL to
+`var/imports/r2-cutover/` and verifies that all image/video rows point at the
+new origin before committing.
+
+Verify the live origin end to end:
+
+```bash
+pnpm --filter @maihan/fresh-api run media:verify-r2 -- \
+  --base https://pub-93adf064d5c74f2a88cdb98024ee9d6e.r2.dev
+```
+
+The `r2.dev` domain is Cloudflare's development endpoint and is rate-limited.
+Before public launch, put a custom media domain or ImageKit in front of the
+bucket and rerun the cutover with the new base.
+
+
 
 ## Folder rules
 

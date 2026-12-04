@@ -1835,3 +1835,31 @@ HEVC (H.265) to fit the 9.5 GB media budget:
 Next: complete R2 billing, create `maihan-gems-public` / `maihan-gems-private`,
 upload `videos-hevc` + WebP images, then replace `fresh.assets.url` with R2
 originals and ImageKit delivery URLs.
+
+**2026-12-04 R2 LIVE — MEDIA CUT OVER.** R2 was activated and the complete
+converted library is now served from Cloudflare:
+- Buckets: `maihan-gems-public` (WEUR, public media) and
+  `maihan-gems-private` (WEUR, certificates later).
+- Public origin: `https://pub-93adf064d5c74f2a88cdb98024ee9d6e.r2.dev`.
+- Upload credential: account R2 API token `maihan-media-upload`, scoped to
+  these two buckets only, Object Read & Write; keys stored outside Git.
+- Uploaded 39,748 objects / 7,282,105,858 bytes under
+  `media/images/{asset_id}.webp` and `media/videos/{asset_id}.mp4`.
+- Rclone checksum verification: 33,146 images + 6,602 videos match, **0
+  differences**; one video upload hit a 502 and succeeded on retry.
+- `fresh.assets.url` cut over: **39,748 / 39,748** image/video rows on the R2
+  origin, 0 vendor CDN leftovers. Rollback backup at
+  `var/imports/r2-cutover/assets-url-backup-2026-12-04T11-03-08-686Z.jsonl`.
+- Public verification: 12/12 sampled objects return HTTP 200 with
+  `image/webp` or `video/mp4`, non-zero length, and
+  `Cache-Control: public, max-age=31536000, immutable`.
+- Primary images remain 8,040; catalogue visibility unchanged (6,384 ACTIVE,
+  1,657 SOLD).
+- Commands added: `media:r2-cutover` (check/apply with rollback) and
+  `media:verify-r2`.
+- `r2.dev` is Cloudflare's development endpoint and is rate-limited. Before
+  public launch, attach a custom media domain or ImageKit and rerun the cutover
+  with the new base.
+
+Next: configure ImageKit/custom delivery domain, upload private certificates,
+and add an honest placeholder for `T-TOU-TRM-TH002-00009` (no source media).
