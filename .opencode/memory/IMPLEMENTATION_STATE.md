@@ -2737,3 +2737,34 @@ exceptions.
   (same 14 scripts), no new initial script.
 - **Evidence**: `docs/design-shots/v13/README.md`, `audit.json`, nine
   screenshots, `apps/web/scripts/v13-*.mjs`.
+
+## Console v21 pass - 2026-12-05
+
+The admin console and the vendor portal now share one chrome, table, KPI, form,
+empty and loading recipe. Presentation and structure only: no fetch,
+repository call, authorisation gate or business rule changed.
+
+- **Theme**: `apps/web/src/styles/console-v21.css` - 22 px navy rail capsule
+  with a gold hairline and an ink active pill, 44 px rows, 56/64 px sticky
+  blurred capsule header with a gold crown line, 1280/20-32-48/48-64-96 content
+  frame, 8.5 px table heads over a gold rule, 12 px tabular cells, 4% gold row
+  hover with a 2 px inset, KPI 8.5/26 Montserrat, drawer and sticky first
+  column, tokens only.
+- **Components**: `ConsoleSkeleton` (Skullet) reserves the real chrome;
+  `ConsoleStateSheet` plus `/console-preview` and `/console-preview/vendor`
+  (static, noindex) render the same classes without a session so the chrome is
+  measurable on a build with no database.
+- **Consoles**: 21 empty states replaced with the shared `EmptyState`; every
+  table header scoped, wrappers keyboard-focusable, identifying columns marked
+  `data-sticky`; skip link, `aria-current`, drawer Escape + focus return,
+  `aria-controls`; mobile timeline status text no longer hidden.
+- **Verification**: typecheck 0; build exit 0 with DATABASE_URL unset; 618
+  passed / 21 skipped; `check-slop` clean; `v21-token-scan` clean; axe 0 on
+  four states x four widths (16/16); overflow 0; console errors 0. `/admin`
+  and `/vendor` redirect to their doors without a session, so the 17 mounted
+  screens could not be audited live and are documented as such.
+- **Pre-existing**: `check-bundle-budgets` still fails the storefront
+  category page (185.4 > 170 KB gzip, documented at v17); product page passes
+  (186.2 <= 190).
+- **Evidence**: `docs/design-shots/v21/README.md`, `audit.json`, 12
+  screenshots, `apps/web/scripts/v21-*.mjs`.
