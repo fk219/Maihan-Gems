@@ -1,0 +1,1090 @@
+{
+  "base": "http://localhost:3230",
+  "generatedAt": "2026-12-04T19:37:30.318Z",
+  "states": [
+    {
+      "name": "admin-login",
+      "path": "/admin/login",
+      "kind": "door",
+      "width": 320,
+      "status": 200,
+      "finalPath": "/admin/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "admin-login",
+      "path": "/admin/login",
+      "kind": "door",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/admin/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "admin-login",
+      "path": "/admin/login",
+      "kind": "door",
+      "width": 768,
+      "status": 200,
+      "finalPath": "/admin/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "admin-login",
+      "path": "/admin/login",
+      "kind": "door",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/admin/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "vendor-login",
+      "path": "/vendor/login",
+      "kind": "door",
+      "width": 320,
+      "status": 200,
+      "finalPath": "/vendor/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "vendor-login",
+      "path": "/vendor/login",
+      "kind": "door",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/vendor/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "vendor-login",
+      "path": "/vendor/login",
+      "kind": "door",
+      "width": 768,
+      "status": 200,
+      "finalPath": "/vendor/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "vendor-login",
+      "path": "/vendor/login",
+      "kind": "door",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/vendor/login",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": null,
+      "chrome": {
+        "sidebarRadius": null,
+        "navRowHeight": null,
+        "headerHeight": null,
+        "headerPosition": null,
+        "tableHeadSize": null,
+        "tableHeadRule": null,
+        "tableCellSize": null,
+        "kpiLabelSize": null,
+        "kpiValueFont": null,
+        "kpiValueSize": null,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": null,
+      "axe": []
+    },
+    {
+      "name": "console-admin",
+      "path": "/console-preview",
+      "kind": "sheet",
+      "width": 320,
+      "status": 200,
+      "finalPath": "/console-preview",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0.984073 0.000162542 0.0117237 / 0.395431)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 120,
+          "wrapLeft": 30,
+          "cellLeft": 31
+        }
+      },
+      "axe": []
+    },
+    {
+      "name": "console-admin",
+      "path": "/console-preview",
+      "kind": "sheet",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/console-preview",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0 0 0 / 0)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 120,
+          "wrapLeft": 30,
+          "cellLeft": 31
+        }
+      },
+      "axe": []
+    },
+    {
+      "name": "console-admin",
+      "path": "/console-preview",
+      "kind": "sheet",
+      "width": 768,
+      "status": 200,
+      "finalPath": "/console-preview",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0 0 0 / 0)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 0,
+          "wrapLeft": 42,
+          "cellLeft": 43
+        }
+      },
+      "axe": []
+    },
+    {
+      "name": "console-admin",
+      "path": "/console-preview",
+      "kind": "sheet",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/console-preview",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0 0 0 / 0)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 0,
+          "wrapLeft": 324,
+          "cellLeft": 325
+        }
+      },
+      "axe": []
+    },
+    {
+      "name": "console-vendor",
+      "path": "/console-preview/vendor",
+      "kind": "sheet",
+      "width": 320,
+      "status": 200,
+      "finalPath": "/console-preview/vendor",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0 0 0 / 0)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 120,
+          "wrapLeft": 30,
+          "cellLeft": 31
+        }
+      },
+      "axe": []
+    },
+    {
+      "name": "console-vendor",
+      "path": "/console-preview/vendor",
+      "kind": "sheet",
+      "width": 390,
+      "status": 200,
+      "finalPath": "/console-preview/vendor",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0 0 0 / 0)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 120,
+          "wrapLeft": 30,
+          "cellLeft": 31
+        }
+      },
+      "axe": []
+    },
+    {
+      "name": "console-vendor",
+      "path": "/console-preview/vendor",
+      "kind": "sheet",
+      "width": 768,
+      "status": 200,
+      "finalPath": "/console-preview/vendor",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0 0 0 / 0)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 0,
+          "wrapLeft": 42,
+          "cellLeft": 43
+        }
+      },
+      "axe": []
+    },
+    {
+      "name": "console-vendor",
+      "path": "/console-preview/vendor",
+      "kind": "sheet",
+      "width": 1440,
+      "status": 200,
+      "finalPath": "/console-preview/vendor",
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "skipLink": {
+        "text": "Skip to console content",
+        "href": "#portal-content"
+      },
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "headerPosition": "sticky",
+        "tableHeadSize": 8.5,
+        "tableHeadRule": "rgba(201, 168, 76, 0.32)",
+        "tableCellSize": 12,
+        "kpiLabelSize": 8.5,
+        "kpiValueFont": "Montserrat, \"Montserrat Fallback\", Montserrat, ui-sans-serif, system-ui, sans-serif",
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "touch": [
+        {
+          "tag": "a",
+          "label": "Skip to main content",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "interactions": {
+        "rowBackground": "oklab(0 0 0 / 0)",
+        "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
+        "headerBackdrop": "blur(14px) saturate(1.1)",
+        "sticky": {
+          "scrollLeft": 0,
+          "wrapLeft": 324,
+          "cellLeft": 325
+        }
+      },
+      "axe": []
+    }
+  ],
+  "gated": [
+    {
+      "name": "admin-gated",
+      "requested": "/admin",
+      "status": 200,
+      "finalPath": "/admin/login"
+    },
+    {
+      "name": "vendor-gated",
+      "requested": "/vendor",
+      "status": 200,
+      "finalPath": "/vendor/login"
+    }
+  ]
+}
