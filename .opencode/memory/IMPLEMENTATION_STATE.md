@@ -1,4 +1,62 @@
+# ADMIN CONSOLE v22 — FOUR GOVERNANCE SCREENS MOUNTED (2026-12-05)
+
+- **Scope.** The admin console only: `components/mgh/operator/admin-nav.ts`,
+  `lib/admin-nav-grants.ts`, `admin-api.ts`, `console-parts.tsx`,
+  `console-labels.ts`, `screens/{Governance,Migration,Cms,CertificateReview}Screen.tsx`,
+  `ConsoleStateSheet.tsx`, `AdminConsoleApp.tsx`, `AdminShellMount.tsx`,
+  `app/admin/[[...adminPath]]/page.tsx`, `app/console-preview/page.tsx`,
+  `styles/console-v22.css`, `scripts/v22-console-audit.mjs`, and the token scan
+  scope. `api/`, `packages/`, the storefront navbar, the vendor portal and all
+  business rules are untouched. No new dependency.
+- **Screens.** Governance (conflicts: both sides, one confirmed resolution,
+  resolved view read-only; derived identities: awaiting/approved/rejected/all,
+  approve/reject with note, INV-08 wording, evidence stays INFERRED), Migration
+  (batch counts + open conflicts, hands the batch to Governance), Pages (list,
+  create draft, revision ledger, approve/reject, publish, archive), Certificate
+  review (queue in the repository's anomaly/confidence order, per-field
+  confidence + band, anomaly resolution, whole-document decision that prints the
+  domain refusal verbatim).
+- **One chrome.** Every screen renders `.portal-section` with the existing
+  `.portal-page-head`, ledger table, KPI, form, `EmptyState`,
+  `ConsoleSectionSkeleton` and `portal-notice`. No new shell, no new visual
+  language. `console-v22.css` adds only the compare/fact/form/anomaly
+  arrangements and the `.mp-state` mapping the console needed because it does
+  not load `maihan-pages.css` (fixes the 21 existing EmptyStates too).
+- **Gating.** `ADMIN_NAV` declares the (module, action) each new destination
+  needs; `grantsFor(role)` on the server calls the domain's `hasCapability` and
+  passes tab ids plus seven decision flags to the client. Pre-existing entries
+  are ungated and keep their visibility. `MIGRATION_ENGINEER` gets
+  Governance+Migration, `TRUST_REVIEWER` certificate review, `CONTENT_EDITOR`
+  Pages without approve/publish, `CONTENT_PUBLISHER` with them, `ADMIN_SUPER`
+  all, `READ_ONLY_ANALYST` none. The API remains the gate; the rail is display
+  filtering only.
+- **Data rules held.** No default side on a conflict; a rejection requires a
+  reason; no attribute is filled and no source SKU is created by an approval;
+  no batch is retried or deleted; publish is only enabled on an approved head;
+  archive only on a published page; certificate approval is never pre-empted.
+- **API defect found, not patched.** `POST /api/v1/admin/cms/pages/{pageId}/submit`
+  routes on `{pageId}` but `adminSubmitForReviewHandler` reads
+  `ctx.params['revisionId']`. The handler therefore submits `''` and refuses,
+  which also makes `IN_REVIEW` → decide → publish unreachable through the route
+  table. The CMS screen states this where a PENDING revision is shown and renders
+  no dead control. One-line fix belongs to `api/`, outside this task's boundary.
+- **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` unset
+  (`/console-preview` still static); tests 635 passed / 21 skipped (618 baseline
+  + 17 new: 13 rail/grant, 4 transport); slop clean; token scan clean; axe 0
+  nodes on `/console-preview` at 320/390/768/1440 (4/4); overflow 0 px; console
+  errors 0; `/admin` → `/admin/login`; five GET/POST endpoint families answer 401
+  before the DB seam; chrome unchanged (22/44/56-64/8.5/26/44).
+- **Evidence.** `docs/design-shots/v22/README.md`, `audit.json`,
+  `console-v22-{390,1440}.png`.
+- **Remaining unreachable.** Live-session screens (no DB in this environment),
+  the CMS submit/review/publish chain until the route defect is fixed, and vendor
+  orders / statement (vendor portal untouched by instruction). The four unmounted
+  admin panels stay unmounted; their behaviour is covered by the new screens.
+
+---
+
 # STOREFRONT v20 - THE EDITORIAL AND TRUST SURFACES (2026-12-04)
+
 
 - **Scope.** `/about`, `/about/[aboutSlug]`, `/blog`, `/blog/[postSlug]`,
   `/education/[[...educationPath]]`, `/policy`, `/policy/[policySlug]`,
