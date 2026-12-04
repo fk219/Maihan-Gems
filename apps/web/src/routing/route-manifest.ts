@@ -452,6 +452,22 @@ export const ROUTE_MANIFEST: readonly RouteManifestEntry[] = [
     group: 'storefront',
   },
   {
+    fsPath: 'src/app/console-preview/page.tsx',
+    sotPath: 'app/console-preview/page.tsx   # /console-preview',
+    authority:
+      'PROJECT_SOURCE_OF_TRUTH.md 12.2 (separate admin layout, separate authz) + the v16 card-preview precedent and the Phase 6 console brief: a noindex, static state sheet that renders the console chrome and the shared primitives with sample values so the landing state can be measured when /admin/** redirects without a session. It performs no fetch, no repository call and no authorisation; it is not linked and not indexed.',
+    storefront: false,
+    group: 'app-root',
+  },
+  {
+    fsPath: 'src/app/console-preview/vendor/page.tsx',
+    sotPath: 'app/console-preview/vendor/page.tsx   # /console-preview/vendor',
+    authority:
+      'PROJECT_SOURCE_OF_TRUTH.md 12.2 (separate vendor layout, separate authz) + the v16 card-preview precedent and the Phase 6 console brief: the vendor half of the noindex static state sheet. Same components and class names as the mounted vendor portal, no data call and no session.',
+    storefront: false,
+    group: 'app-root',
+  },
+  {
     fsPath: 'src/app/(storefront)/checkout/layout.tsx',
     sotPath: 'app/(storefront)/checkout/layout.tsx',
     authority: DEVELOP_PARITY,
