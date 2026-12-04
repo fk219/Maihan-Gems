@@ -159,17 +159,47 @@ pnpm --filter @maihan/fresh-api run settings:verify
 Current result (2026-12-05): **10,349 variants / 951 designs**, of which
 **10,328 are ACTIVE** with a positive USD price and a PRIMARY image, and
 **21 are ARCHIVED** (19 pages now redirect to the homepage, 2 return HTTP 502).
-There are **39,527 setting image assets** and **10,328 price-history rows**.
+There are **39,527 setting image assets** (WebP on R2) and **10,328
+price-history rows**. With vendor media, the whole library is **79,275 assets /
+8.00 GB on R2**.
 
 Price extraction is deterministic: the numeric `price:` in the rendered Nuxt
 state is used, and the regex price was validated against the state price on 10
-random variants (10/10 matched). Settings images currently point at the source
-CDN (`images.thenaturalsapphirecompany.com`) as an interim; the next media pass
-converts them to WebP and uploads them to `maihan-gems-public`.
+random variants (10/10 matched). The **39,527 setting images** are converted to
+WebP q80 and uploaded to `maihan-gems-public/media/settings/{asset_id}.webp`:
+**2.09 GB → 721 MB (65.4% saved)**, with `fresh.assets.url` cut over to R2.
 
-`setting_compatible_shapes` remains empty: the archived setting pages do not
-contain a shape-compatibility matrix, and none was invented. The storefront
-must treat an empty list as "ask the gemologist" rather than "all shapes".
+Shape compatibility is populated only from observed DYO configurations:
+
+```bash
+pnpm --filter @maihan/fresh-api run settings:shapes -- --check
+pnpm --filter @maihan/fresh-api run settings:shapes -- --apply
+```
+
+This reads the 9,812 `/design-your-own/review/` URLs, extracts the setting SKU
+and the chosen stone shape, and inserts only pairs that actually occurred:
+**5,182 observed pairs covering 3,539 settings and 11 shapes**. `asscher-octagon`
+is skipped because it is not a `fresh.shapes` member; nothing is inferred.
+
+Setting images conversion and R2 cutover:
+
+```bash
+pnpm --filter @maihan/fresh-api run settings:media -- --concurrency 32
+rclone copy var/media/converted/settings r2:maihan-gems-public/media/settings \
+  --transfers 32 --checkers 64 --size-only --s3-no-check-bucket \
+  --header-upload "Cache-Control: public, max-age=31536000, immutable"
+pnpm --filter @maihan/fresh-api run settings:r2-cutover -- --base https://pub-… --check
+pnpm --filter @maihan/fresh-api run settings:r2-cutover -- --base https://pub-… --apply
+pnpm --filter @maihan/fresh-api run settings:verify-media -- --base https://pub-…
+```
+
+Mixed-metal source URLs contain HTML-escaped `&amp;`; both the importer and the
+converter normalize it to `&` before fetching.
+
+`setting_compatible_shapes` remains empty for settings with no observed DYO
+configuration: the archived setting pages do not contain a shape-compatibility
+matrix, and none was invented. The storefront must treat an empty list as
+"ask the gemologist" rather than "all shapes".
 
 ## Folder rules
 

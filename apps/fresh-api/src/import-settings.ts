@@ -151,7 +151,7 @@ function cleanName(row: CrawlRow, metalName: string, styleName: string | null, t
 }
 
 function imageUrl(url: string): string {
-  return `${url.split('?')[0]}?d=1200x1200&s=ngc`;
+  return `${url.replaceAll('&amp;', '&').split('?')[0]}?d=1200x1200&s=ngc`;
 }
 
 async function main(): Promise<void> {
@@ -322,16 +322,15 @@ async function main(): Promise<void> {
         }
       }
 
-      const activeIds = active.map((r) => ids.get(r.ref)).filter((id): id is number => typeof id === 'number');
-      await client.query(
-        `DELETE FROM fresh.assets WHERE owner_kind = 'setting' AND owner_id = ANY($1::bigint[])`,
-        [activeIds],
+      const existingMedia = await client.query(
+        `SELECT DISTINCT owner_id::bigint AS id FROM fresh.assets WHERE owner_kind = 'setting'`,
       );
+      const hasMedia = new Set((existingMedia.rows as Array<{ id: string }>).map((row) => Number(row.id)));
 
       const assetRows: Array<{ ownerId: number; role: string; url: string; position: number; alt: string }> = [];
       for (const row of active) {
         const id = ids.get(row.ref);
-        if (!id) continue;
+        if (!id || hasMedia.has(id)) continue;
         row.images.forEach((url, position) => {
           assetRows.push({
             ownerId: id,

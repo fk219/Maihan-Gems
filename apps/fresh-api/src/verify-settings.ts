@@ -53,9 +53,13 @@ async function main(): Promise<void> {
     const history = await client.query(
       `SELECT count(*)::int AS n FROM fresh.price_history WHERE entity_kind = 'setting'`,
     );
+    const shapeRows = await client.query(
+      `SELECT count(*)::int AS rows, count(DISTINCT setting_id)::int AS settings FROM fresh.setting_compatible_shapes`,
+    );
 
     const list = await listSettings(anyClient, new URLSearchParams({ limit: '3' }));
     const design = await settingsByDesign(anyClient, 'JS1132');
+    const coveredDesign = await settingsByDesign(anyClient, 'JS1523');
     const detail = await settingDetailByCode(anyClient, 'JS1132R14');
 
     const report = {
@@ -65,6 +69,7 @@ async function main(): Promise<void> {
       archived_with_assets: archivedWithAssets.rows[0].n,
       assets: assets.rows[0],
       price_history: history.rows[0].n,
+      setting_shapes: { ...shapeRows.rows[0], covered_design_sample: coveredDesign.compatible_shapes },
       list_settings: { count: list.count, sample: list.items.slice(0, 2) },
       design_variants: { design: 'JS1132', count: design.count, shapes: design.compatible_shapes },
       detail: detail ? { ref: detail.ref, name: detail.name, price: detail.price_amount, variants: detail.variants.length } : null,

@@ -1893,20 +1893,35 @@ now in `fresh.settings`:
   **10,328 price-history rows**.
 - Prices come from the page's rendered Nuxt state. The regex price was
   validated against the state price on 10 random variants (10/10 matched).
-- No invented compatibility data: `setting_compatible_shapes` remains empty
-  because the archived setting pages carry no shape matrix. The storefront
-  must treat an empty list as "ask the gemologist", not "all shapes".
-- Settings images are source-CDN URLs for now
-  (`images.thenaturalsapphirecompany.com`); the next media pass converts and
-  uploads them to `maihan-gems-public`.
-- Total `fresh.assets` is now **79,275** (39,748 vendor media on R2 + 39,527
-  setting images on the source CDN).
-- `fresh-api` tests: **55/55 pass**; `@maihan/web` typecheck passes.
-- Commands added: `settings:import` (check/apply) and `settings:verify`.
+- Shape compatibility is evidence-based: the 9,812 DYO URLs yielded
+  **5,182 observed (setting, shape) pairs covering 3,539 settings** and 11
+  shapes. The remaining 6,796 active settings have no observed configuration;
+  their list stays empty ("ask the gemologist"), not "all shapes". The
+  `asscher-octagon` hybrid is skipped because it is not a `fresh.shapes` member.
+- Settings images are converted to WebP q80 and cut over to
+  `maihan-gems-public/media/settings/{asset_id}.webp`: **39,527 files,
+  2,085,158,185 → 721,229,952 bytes (65.4% saved)**, 0 failed, 0 missing,
+  checksum-verified, and all 12 sampled R2 URLs return 200 with immutable
+  caching. Mixed-metal source URLs contained HTML-escaped `&amp;`; 6,416 asset
+  rows were normalized to `&` and the converter normalizes before fetching.
+- Total `fresh.assets` is **79,275** (39,748 vendor media + 39,527 setting
+  images), **all on R2**, with 0 leftovers. Total converted library:
+  **8,003,335,810 bytes = 8.00 GB**; 18,368 PRIMARY images.
+- `fresh-api` tests: **55/55 pass**; `@maihan/web` typecheck and full suite pass:
+  **27 files / 213 tests passed / 5 skipped** with fresh-api running on 3010.
+- Commands added: `settings:import`, `settings:verify`, `settings:shapes`,
+  `settings:media`, `settings:r2-cutover`, `settings:verify-media`.
 - Database readiness audit: `audit-db-readiness.ts` writes
   `var/reports/db-readiness.json`; 24 non-empty tables, 32 runtime/deferred
   tables empty (commerce, auth sessions, certificates, CMS, feature flags).
 
-Next: convert setting images to WebP/R2, complete DNS, import private
-certificates, and implement the remaining storefront surfaces on the now
-complete catalogue.
+**2026-12-05 CERTIFICATE CLAIMS AUDITED.** 871 vendor submissions carry lab
+claims and 587 carry certificate images, but **none carry a certificate
+number**. The trust rule requires a number or a document before a certificate
+row is created, so 0 rows is the honest state; the claims stay in
+`vendor_submissions.payload`. No certificate number was invented.
+
+Next: complete the `maihangems.com` nameserver change for the production media
+domain, then implement the remaining storefront surfaces on the complete
+catalogue. Certificates remain deferred until a number or a private document is
+available.

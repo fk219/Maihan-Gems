@@ -282,12 +282,15 @@ export async function settingsByDesign(client: AnyClient, design: string) {
      WHERE s.design_code = $1 AND s.status <> 'ARCHIVED' ORDER BY m.sort`,
     [design.toUpperCase()],
   );
-  const shapes = rows[0]
-    ? await client.query(
-        `SELECT sh.slug FROM fresh.setting_compatible_shapes cs JOIN fresh.shapes sh ON sh.id = cs.shape_id WHERE cs.setting_id = $1`,
-        [rows[0].ref ? (await client.query(`SELECT id FROM fresh.settings WHERE ref = $1`, [rows[0].ref])).rows[0]?.id : null],
-      )
-    : { rows: [] };
+  const shapes = await client.query(
+    `SELECT DISTINCT sh.slug
+       FROM fresh.setting_compatible_shapes cs
+       JOIN fresh.shapes sh ON sh.id = cs.shape_id
+       JOIN fresh.settings s ON s.id = cs.setting_id
+      WHERE s.design_code = $1 AND s.status = 'ACTIVE'
+      ORDER BY sh.slug`,
+    [design.toUpperCase()],
+  );
   return { count: rows.length, items: rows, compatible_shapes: shapes.rows.map((r) => r.slug) };
 }
 
