@@ -1,3 +1,66 @@
+# STOREFRONT v20 - THE EDITORIAL AND TRUST SURFACES (2026-12-04)
+
+- **Scope.** `/about`, `/about/[aboutSlug]`, `/blog`, `/blog/[postSlug]`,
+  `/education/[[...educationPath]]`, `/policy`, `/policy/[policySlug]`,
+  `/showrooms`, `/showrooms/[showroomSlug]`, `/contact`, `/financing`,
+  `/protection-plan`, `/unsubscribe`, the shared editorial block in
+  `styles/maihan-pages.css`, and `apps/web/scripts/v20-*`. `api/`,
+  `packages/`, the admin and vendor consoles, the storefront navbar and the
+  catalogue card/hero are untouched. No new dependency; no new client boundary.
+- **One frame.** `components/system/EditorialShell.tsx` is `PageShell` +
+  `PageMasthead` plus one of three measures: `prose` (68ch), `narrow` (50ch) or
+  `wide` (the full plate). A 300px companion column joins from 1200px and stacks
+  below it, so the reading column keeps its measure; every route uses the shell.
+- **One article style.** `components/system/Prose.tsx` owns the h2/h3,
+  paragraph, list, blockquote and inline-link rules, the 62-72ch measure, the
+  paragraph/section rhythm and the 18px opening paragraph. No page writes prose
+  CSS. Article h2 is 28px, h3 19px, body 16/26 (measured, not asserted).
+- **Index and leaf.** The five index pages list their records with
+  `SectionHeader` and `components/system/EditorialCard.tsx` (the record card's
+  geometry and body order for a written entry, with no invented media). The five
+  leaf routes open with the masthead, carry the record in `Prose`, and close on
+  `components/editorial/NextReading.tsx`; none is a dead end.
+- **Trust pages.** `/contact` posts the existing `/api/fresh/leads` seam through
+  `Label`/`Input`/`Button` with `Notice` for both tones, and prints only the
+  observed organization identity (608 5th Avenue, New York; +1-212-804-9994).
+  The old form's invented SKU and date defaults are gone. `/financing` is a
+  three-row term sheet and `/protection-plan` a three-item care schedule, each
+  with an "At a glance" column (what it is / who it is for) and one action; the
+  existing terms are reproduced verbatim and no rate, threshold or guarantee was
+  added. `/unsubscribe` is one field, one button and one confirmation.
+- **Honest empty.** Six reachable states (`about`, `blog`, `policy`, `showrooms`
+  and `education` leaves with an unknown slug, plus the empty about index) render
+  an H1 "Not yet published." and a specific "No ... at this address." block with
+  the way back. Nothing is written to fill the gap. Content is the repo's
+  existing fixture layer, disclosed by the unchanged site-wide demo badge; the
+  source archive extracted no content (`[OBSERVED][DEFECT D5]`).
+- **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` empty;
+  tests 618 passed / 21 skipped; slop clean; token scan clean (0 raw colour,
+  radius, shadow, duration or font size in the phase5 block or new components);
+  axe 0 nodes across 22 states x 320/390/768/1440 (88 loads); overflow 0 px;
+  clipped containers 0; one `<h1>`, one `<main>` and one crumb
+  `aria-current="page"` per state; prose measure 68.1ch at 1440 and 67.3ch at
+  768, 0 states above 72ch; lead treatment 0 failures; 24 internal destinations,
+  0 failing, 0 redirects; targets under 24px 0 (36 inline links recorded as
+  exempt); console errors 4, all the deliberate `contact-error` fixture.
+  Initial JS: 13 route entries 2,267.0 -> 2,255.4 KB gzip (-11.6); nine routes
+  -1.1 each, contact -2.2, financing/protection +0.1 and unsubscribe +0.3
+  (repartition, no new island).
+- **Evidence.** `docs/design-shots/v20/README.md`, `audit.json`,
+  `link-check.json`, `initial-js-{before,after}.json`, 44 full-page captures at
+  390/1440 (including the six empty states and both Notice tones), and
+  `v20-page-audit.mjs`, `v20-link-check.mjs`, `v20-initial-js.mjs`,
+  `v20-token-scan.mjs`.
+- **Deviations.** The leaf masthead carries the record's facts, not its lede:
+  the lede is the article's opening paragraph. The showroom leaf is a split
+  (address/hours beside the prose). Per-salon telephone numbers are fixture
+  values and are not printed. The fixture's own em dashes are preserved; no new
+  sentence uses one. The five list-level empty guards are unreachable in this
+  build (every list has records) and are not measured. `ComingSoon`,
+  `ContactViewingFormClient` and `UnsubscribeForm` are deleted.
+
+---
+
 # STOREFRONT v19 - THE ACCOUNT ATELIER AND ONE AUTH DOOR (2026-12-03)
 
 - **Scope.** `/account/[[...accountPath]]`, `/account/login`,
