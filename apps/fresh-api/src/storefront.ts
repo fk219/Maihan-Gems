@@ -221,7 +221,7 @@ export async function listSettings(client: AnyClient, q: URLSearchParams) {
     `SELECT s.ref, s.sku, s.slug, s.name, s.design_code, s.price_amount, s.currency, s.status,
       s.min_ct, s.max_ct, s.description,
       jt.code AS jewellery_type, st.name AS style, st.slug AS style_slug, m.code AS metal, m.name AS metal_name,
-      (SELECT json_agg(sh.slug) FROM fresh.setting_compatible_shapes cs JOIN fresh.shapes sh ON sh.id = cs.shape_id WHERE cs.setting_id = s.id) AS compatible_shapes,
+      COALESCE((SELECT json_agg(sh.slug) FROM fresh.setting_compatible_shapes cs JOIN fresh.shapes sh ON sh.id = cs.shape_id WHERE cs.setting_id = s.id), '[]'::json) AS compatible_shapes,
       (SELECT url FROM fresh.assets a WHERE a.owner_kind='setting' AND a.owner_id=s.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.settings s
      JOIN fresh.jewellery_types jt ON jt.id = s.jewellery_type_id

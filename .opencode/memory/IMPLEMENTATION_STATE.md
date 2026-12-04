@@ -1875,3 +1875,38 @@ in the environment, so the custom domain is the zero-cost delivery path.
 Next: complete the GoDaddy nameserver change, attach the media subdomain, upload
 private certificates, and add an honest placeholder for
 `T-TOU-TRM-TH002-00009` (no source media).
+
+**2026-12-05 SETTINGS CATALOGUE RESTORED.** The missing jewellery settings are
+now in `fresh.settings`:
+- Source archive found intact at
+  `E:\FKodeLabs\Clients\Maihan Gems\naturalgemstones\naturalgemstones_dump`
+  (main worktree; absent from this worktree). It contains `crawler.sqlite`
+  plus the reverse-engineered datasets, and the same dump exists in Google
+  Drive.
+- Identity decoded from the 10,772 setting listing URLs: **951 design cores /
+  10,349 (design, metal) variants**. Reference mapping covers all 14 metals,
+  all 4 setting types (RING, EARRING, PENDANT, NECKLACE) and all 15 styles.
+- Live re-read of every setting page: **10,328 ACTIVE** with a positive USD
+  price and a PRIMARY image; **21 ARCHIVED** because the live page is gone
+  (19 redirect to the homepage) or still returns HTTP 502 (2).
+- **39,527 setting image assets** attached (up to 5 per setting) and
+  **10,328 price-history rows**.
+- Prices come from the page's rendered Nuxt state. The regex price was
+  validated against the state price on 10 random variants (10/10 matched).
+- No invented compatibility data: `setting_compatible_shapes` remains empty
+  because the archived setting pages carry no shape matrix. The storefront
+  must treat an empty list as "ask the gemologist", not "all shapes".
+- Settings images are source-CDN URLs for now
+  (`images.thenaturalsapphirecompany.com`); the next media pass converts and
+  uploads them to `maihan-gems-public`.
+- Total `fresh.assets` is now **79,275** (39,748 vendor media on R2 + 39,527
+  setting images on the source CDN).
+- `fresh-api` tests: **55/55 pass**; `@maihan/web` typecheck passes.
+- Commands added: `settings:import` (check/apply) and `settings:verify`.
+- Database readiness audit: `audit-db-readiness.ts` writes
+  `var/reports/db-readiness.json`; 24 non-empty tables, 32 runtime/deferred
+  tables empty (commerce, auth sessions, certificates, CMS, feature flags).
+
+Next: convert setting images to WebP/R2, complete DNS, import private
+certificates, and implement the remaining storefront surfaces on the now
+complete catalogue.

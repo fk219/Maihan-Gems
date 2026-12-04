@@ -132,6 +132,45 @@ bucket and rerun the cutover with the new base.
 
 
 
+## Recover settings catalogue
+
+The vendor feed does not contain jewellery settings. They come from the
+original Natural Gemstones archive plus a live re-read of every setting page:
+
+```text
+naturalgemstones/naturalgemstones_dump/reverse_engineered/data/urls.jsonl
+  -> 10,772 setting listing URLs
+var/imports/settings-live/urls.json
+  -> 951 designs / 10,349 (design, metal) variants
+var/imports/settings-live/crawl.jsonl
+  -> title, description, price, images, final URL, soft-404 flag
+var/imports/settings-live/resolved.jsonl
+  -> Nuxt-state price for pages whose price was a variable reference
+```
+
+Import and verify:
+
+```bash
+pnpm --filter @maihan/fresh-api run settings:import -- --check
+pnpm --filter @maihan/fresh-api run settings:import -- --apply
+pnpm --filter @maihan/fresh-api run settings:verify
+```
+
+Current result (2026-12-05): **10,349 variants / 951 designs**, of which
+**10,328 are ACTIVE** with a positive USD price and a PRIMARY image, and
+**21 are ARCHIVED** (19 pages now redirect to the homepage, 2 return HTTP 502).
+There are **39,527 setting image assets** and **10,328 price-history rows**.
+
+Price extraction is deterministic: the numeric `price:` in the rendered Nuxt
+state is used, and the regex price was validated against the state price on 10
+random variants (10/10 matched). Settings images currently point at the source
+CDN (`images.thenaturalsapphirecompany.com`) as an interim; the next media pass
+converts them to WebP and uploads them to `maihan-gems-public`.
+
+`setting_compatible_shapes` remains empty: the archived setting pages do not
+contain a shape-compatibility matrix, and none was invented. The storefront
+must treat an empty list as "ask the gemologist" rather than "all shapes".
+
 ## Folder rules
 
 ```text
