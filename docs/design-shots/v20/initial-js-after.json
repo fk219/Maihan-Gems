@@ -1,0 +1,71 @@
+﻿{
+  "nextDir": ".next",
+  "totalKb": 2255.4,
+  "routes": [
+    {
+      "route": "(storefront)/about",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/about/[aboutSlug]",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/blog",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/blog/[postSlug]",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/education/[[...educationPath]]",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/policy",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/policy/[policySlug]",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/showrooms",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/showrooms/[showroomSlug]",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/contact",
+      "initialJsGzipKb": 174.8,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/financing",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/protection-plan",
+      "initialJsGzipKb": 173.3,
+      "chunks": 15
+    },
+    {
+      "route": "(storefront)/unsubscribe",
+      "initialJsGzipKb": 174.3,
+      "chunks": 15
+    }
+  ]
+}

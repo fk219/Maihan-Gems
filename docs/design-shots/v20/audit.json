@@ -1,0 +1,8487 @@
+{
+  "summary": {
+    "base": "http://127.0.0.1:3220",
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "states": 22,
+    "pageLoads": 88,
+    "statuses": [
+      200
+    ],
+    "axeNodes": 0,
+    "axeViolations": [],
+    "axeIncomplete": 1811,
+    "overflowMax": 0,
+    "overflowStates": [],
+    "clippedContainers": 0,
+    "clippedDetail": [],
+    "consoleErrorCount": 4,
+    "brokenImages": 0,
+    "h1Counts": [
+      1
+    ],
+    "duplicateH1": [],
+    "mainCounts": [
+      1
+    ],
+    "smallTargets": [
+      {
+        "state": "about",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about",
+        "width": 320,
+        "tag": "a",
+        "text": "write to the house",
+        "w": 104.3,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "about",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about",
+        "width": 390,
+        "tag": "a",
+        "text": "write to the house",
+        "w": 286.6,
+        "h": 36,
+        "inline": true
+      },
+      {
+        "state": "about",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about",
+        "width": 768,
+        "tag": "a",
+        "text": "write to the house",
+        "w": 104.3,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "about",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about",
+        "width": 1440,
+        "tag": "a",
+        "text": "write to the house",
+        "w": 104.3,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "about-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "about-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "About",
+        "w": 35.2,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "blog-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "The Journal",
+        "w": 67.1,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "education-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Reading room",
+        "w": 79.4,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "policy-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Policy",
+        "w": 34,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showrooms",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showrooms",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showrooms",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showrooms",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 320,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 390,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 768,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 1440,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 320,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 390,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 768,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "showroom-empty",
+        "width": 1440,
+        "tag": "a",
+        "text": "Salons",
+        "w": 39,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact",
+        "width": 320,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact",
+        "width": 320,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact",
+        "width": 390,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact",
+        "width": 390,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact",
+        "width": 768,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact",
+        "width": 768,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact",
+        "width": 1440,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact",
+        "width": 1440,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-sent",
+        "width": 320,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 320,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-sent",
+        "width": 390,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 390,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-sent",
+        "width": 768,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 768,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-sent",
+        "width": 1440,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-sent",
+        "width": 1440,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-error",
+        "width": 320,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 320,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-error",
+        "width": 390,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 390,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-error",
+        "width": 768,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 768,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "contact-error",
+        "width": 1440,
+        "tag": "a",
+        "text": "your account",
+        "w": 75.8,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "contact-error",
+        "width": 1440,
+        "tag": "a",
+        "text": "+1-212-804-9994",
+        "w": 108.2,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "financing",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "financing",
+        "width": 320,
+        "tag": "a",
+        "text": "terms of sale",
+        "w": 241.5,
+        "h": 36,
+        "inline": true
+      },
+      {
+        "state": "financing",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "financing",
+        "width": 390,
+        "tag": "a",
+        "text": "terms of sale",
+        "w": 74.3,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "financing",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "financing",
+        "width": 768,
+        "tag": "a",
+        "text": "terms of sale",
+        "w": 74.3,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "financing",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "financing",
+        "width": 1440,
+        "tag": "a",
+        "text": "terms of sale",
+        "w": 74.3,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "protection-plan",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "protection-plan",
+        "width": 320,
+        "tag": "a",
+        "text": "delivery and returns policy",
+        "w": 228.3,
+        "h": 36,
+        "inline": true
+      },
+      {
+        "state": "protection-plan",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "protection-plan",
+        "width": 390,
+        "tag": "a",
+        "text": "delivery and returns policy",
+        "w": 149.7,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "protection-plan",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "protection-plan",
+        "width": 768,
+        "tag": "a",
+        "text": "delivery and returns policy",
+        "w": 149.7,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "protection-plan",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "protection-plan",
+        "width": 1440,
+        "tag": "a",
+        "text": "delivery and returns policy",
+        "w": 149.7,
+        "h": 17,
+        "inline": true
+      },
+      {
+        "state": "unsubscribe",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "unsubscribe",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "unsubscribe",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "unsubscribe",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "unsubscribe-sent",
+        "width": 320,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "unsubscribe-sent",
+        "width": 390,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "unsubscribe-sent",
+        "width": 768,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      },
+      {
+        "state": "unsubscribe-sent",
+        "width": 1440,
+        "tag": "a",
+        "text": "Home",
+        "w": 33.8,
+        "h": 32,
+        "inline": false
+      }
+    ],
+    "smallTargetsBelow24": 0,
+    "inlineTextTargets": 36,
+    "proseMeasureMax": 68.1,
+    "proseMeasureMinWide": 68.1,
+    "proseMeasureDetail": [
+      {
+        "state": "about",
+        "width": 320,
+        "proseMeasureCh": 25.4
+      },
+      {
+        "state": "about",
+        "width": 390,
+        "proseMeasureCh": 32.6
+      },
+      {
+        "state": "about",
+        "width": 768,
+        "proseMeasureCh": 67.3
+      },
+      {
+        "state": "about",
+        "width": 1440,
+        "proseMeasureCh": 68.1
+      },
+      {
+        "state": "about-leaf",
+        "width": 320,
+        "proseMeasureCh": 25.4
+      },
+      {
+        "state": "about-leaf",
+        "width": 390,
+        "proseMeasureCh": 32.6
+      },
+      {
+        "state": "about-leaf",
+        "width": 768,
+        "proseMeasureCh": 67.3
+      },
+      {
+        "state": "about-leaf",
+        "width": 1440,
+        "proseMeasureCh": 68.1
+      },
+      {
+        "state": "blog-leaf",
+        "width": 320,
+        "proseMeasureCh": 25.4
+      },
+      {
+        "state": "blog-leaf",
+        "width": 390,
+        "proseMeasureCh": 32.6
+      },
+      {
+        "state": "blog-leaf",
+        "width": 768,
+        "proseMeasureCh": 67.3
+      },
+      {
+        "state": "blog-leaf",
+        "width": 1440,
+        "proseMeasureCh": 68.1
+      },
+      {
+        "state": "education-leaf",
+        "width": 320,
+        "proseMeasureCh": 25.4
+      },
+      {
+        "state": "education-leaf",
+        "width": 390,
+        "proseMeasureCh": 32.6
+      },
+      {
+        "state": "education-leaf",
+        "width": 768,
+        "proseMeasureCh": 67.3
+      },
+      {
+        "state": "education-leaf",
+        "width": 1440,
+        "proseMeasureCh": 68.1
+      },
+      {
+        "state": "policy-leaf",
+        "width": 320,
+        "proseMeasureCh": 25.4
+      },
+      {
+        "state": "policy-leaf",
+        "width": 390,
+        "proseMeasureCh": 32.6
+      },
+      {
+        "state": "policy-leaf",
+        "width": 768,
+        "proseMeasureCh": 67.3
+      },
+      {
+        "state": "policy-leaf",
+        "width": 1440,
+        "proseMeasureCh": 68.1
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 320,
+        "proseMeasureCh": 25.4
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 390,
+        "proseMeasureCh": 32.6
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 768,
+        "proseMeasureCh": 67.3
+      },
+      {
+        "state": "showroom-leaf",
+        "width": 1440,
+        "proseMeasureCh": 68.1
+      }
+    ],
+    "leadTreatmentFailures": [],
+    "ecardAnchorFailures": [],
+    "crumbsCurrentFailures": [],
+    "typeScale": {
+      "about": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "16px",
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "about-leaf": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "about-empty": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "blog": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "blog-leaf": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "blog-empty": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "education": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "education-leaf": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "education-empty": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "policy": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "policy-leaf": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "policy-empty": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "showrooms": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "showroom-leaf": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "showroom-empty": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "contact": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "contact-sent": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "contact-error": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "financing": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "protection-plan": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "unsubscribe": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "unsubscribe-sent": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      }
+    },
+    "shells": {
+      "about": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 2,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "about-leaf": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "about-empty": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "blog": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "blog-leaf": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "blog-empty": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "education": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "education-leaf": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "education-empty": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "policy": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 5,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "policy-leaf": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 4
+      },
+      "policy-empty": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "showrooms": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "showroom-leaf": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "showroom-empty": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "contact": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "contact-sent": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "contact-error": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 1,
+        "taxon": 0
+      },
+      "financing": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "protection-plan": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "unsubscribe": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "unsubscribe-sent": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      }
+    },
+    "uniqueLinks": [
+      "/",
+      "/about",
+      "/about/atelier",
+      "/about/provenance",
+      "/account",
+      "/blog",
+      "/blog/field-notes-merelani-block-d-2026",
+      "/blog/unheated-ratnapura-corundum-silk-analysis",
+      "/blog/why-step-cuts-demand-higher-diaphaneity",
+      "/contact",
+      "/education",
+      "/education/earrings/calibrating-matched-pairs",
+      "/education/gemology/tanzanite-trichroism",
+      "/education/treatments/disclosure-protocol",
+      "/policy",
+      "/policy/ethical-sourcing",
+      "/policy/privacy-policy",
+      "/policy/shipping-and-returns",
+      "/policy/terms-of-service",
+      "/policy/treatment-disclosure",
+      "/showrooms",
+      "/showrooms/geneva",
+      "/showrooms/london",
+      "/showrooms/new-york",
+      "tel:+12128049994"
+    ],
+    "internalLinks": [
+      "/",
+      "/about",
+      "/about/atelier",
+      "/about/provenance",
+      "/account",
+      "/blog",
+      "/blog/field-notes-merelani-block-d-2026",
+      "/blog/unheated-ratnapura-corundum-silk-analysis",
+      "/blog/why-step-cuts-demand-higher-diaphaneity",
+      "/contact",
+      "/education",
+      "/education/earrings/calibrating-matched-pairs",
+      "/education/gemology/tanzanite-trichroism",
+      "/education/treatments/disclosure-protocol",
+      "/policy",
+      "/policy/ethical-sourcing",
+      "/policy/privacy-policy",
+      "/policy/shipping-and-returns",
+      "/policy/terms-of-service",
+      "/policy/treatment-disclosure",
+      "/showrooms",
+      "/showrooms/geneva",
+      "/showrooms/london",
+      "/showrooms/new-york"
+    ],
+    "nonInternalLinks": [
+      "tel:+12128049994"
+    ]
+  },
+  "consoleErrors": [
+    {
+      "state": "contact-error",
+      "width": 320,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "state": "contact-error",
+      "width": 390,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "state": "contact-error",
+      "width": 768,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "state": "contact-error",
+      "width": 1440,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "state": "about",
+      "path": "/about",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 33,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "write to the house",
+          "w": 104.3,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 2,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison & Evidence Philosophy"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 25.4,
+      "leadFontSize": null,
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "16px",
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/contact",
+        "/about/provenance",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about",
+      "path": "/about",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 32,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "write to the house",
+          "w": 286.6,
+          "h": 36,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 2,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison & Evidence Philosophy"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 32.6,
+      "leadFontSize": null,
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "16px",
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/contact",
+        "/about/provenance",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about",
+      "path": "/about",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 33,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "write to the house",
+          "w": 104.3,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 2,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison & Evidence Philosophy"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 67.3,
+      "leadFontSize": null,
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": "22px",
+        "proseParagraph": "16px",
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/contact",
+        "/about/provenance",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about",
+      "path": "/about",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 35,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "write to the house",
+          "w": 104.3,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 2,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison & Evidence Philosophy"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 68.1,
+      "leadFontSize": null,
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "16px",
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/contact",
+        "/about/provenance",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-leaf",
+      "path": "/about/provenance",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 15,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Chain of Custody & Mine-to-Vault Provenance"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 25.4,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-leaf",
+      "path": "/about/provenance",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 14,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Chain of Custody & Mine-to-Vault Provenance"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 32.6,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-leaf",
+      "path": "/about/provenance",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 14,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Chain of Custody & Mine-to-Vault Provenance"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 67.3,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-leaf",
+      "path": "/about/provenance",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Chain of Custody & Mine-to-Vault Provenance"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 68.1,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about",
+        "/about/atelier"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-empty",
+      "path": "/about/not-yet-published",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-empty",
+      "path": "/about/not-yet-published",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-empty",
+      "path": "/about/not-yet-published",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "about-empty",
+      "path": "/about/not-yet-published",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "About",
+          "w": 35.2,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/about",
+        "/about"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog",
+      "path": "/blog",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maihan Journal."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/blog/field-notes-merelani-block-d-2026",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog",
+      "path": "/blog",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maihan Journal."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/blog/field-notes-merelani-block-d-2026",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog",
+      "path": "/blog",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maihan Journal."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/blog/field-notes-merelani-block-d-2026",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog",
+      "path": "/blog",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 30,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maihan Journal."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/blog/field-notes-merelani-block-d-2026",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-leaf",
+      "path": "/blog/field-notes-merelani-block-d-2026",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 18,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Field Notes from Merelani Block D: Sorting Deep-Axis Zoisite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 25.4,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-leaf",
+      "path": "/blog/field-notes-merelani-block-d-2026",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 17,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Field Notes from Merelani Block D: Sorting Deep-Axis Zoisite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 32.6,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-leaf",
+      "path": "/blog/field-notes-merelani-block-d-2026",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 17,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Field Notes from Merelani Block D: Sorting Deep-Axis Zoisite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 67.3,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-leaf",
+      "path": "/blog/field-notes-merelani-block-d-2026",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 20,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Field Notes from Merelani Block D: Sorting Deep-Axis Zoisite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 68.1,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog/why-step-cuts-demand-higher-diaphaneity",
+        "/blog/unheated-ratnapura-corundum-silk-analysis"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-empty",
+      "path": "/blog/not-yet-published",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-empty",
+      "path": "/blog/not-yet-published",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-empty",
+      "path": "/blog/not-yet-published",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "blog-empty",
+      "path": "/blog/not-yet-published",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "The Journal",
+          "w": 67.1,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/blog",
+        "/blog"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education",
+      "path": "/education",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 27,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "How these stones are read."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/education/gemology/tanzanite-trichroism",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education",
+      "path": "/education",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 26,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "How these stones are read."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/education/gemology/tanzanite-trichroism",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education",
+      "path": "/education",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 25,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "How these stones are read."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/education/gemology/tanzanite-trichroism",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education",
+      "path": "/education",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 27,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "How these stones are read."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/education/gemology/tanzanite-trichroism",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-leaf",
+      "path": "/education/gemology/tanzanite-trichroism",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 20,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Understanding Trichroism & Thermal Disclosure in Merelani Tanzanite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 25.4,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-leaf",
+      "path": "/education/gemology/tanzanite-trichroism",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 19,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Understanding Trichroism & Thermal Disclosure in Merelani Tanzanite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 32.6,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-leaf",
+      "path": "/education/gemology/tanzanite-trichroism",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 19,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Understanding Trichroism & Thermal Disclosure in Merelani Tanzanite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 67.3,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-leaf",
+      "path": "/education/gemology/tanzanite-trichroism",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 22,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Understanding Trichroism & Thermal Disclosure in Merelani Tanzanite"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 68.1,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education/treatments/disclosure-protocol",
+        "/education/earrings/calibrating-matched-pairs"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-empty",
+      "path": "/education/not-yet-published",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-empty",
+      "path": "/education/not-yet-published",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-empty",
+      "path": "/education/not-yet-published",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "education-empty",
+      "path": "/education/not-yet-published",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Reading room",
+          "w": 79.4,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/education",
+        "/education"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy",
+      "path": "/policy",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 36,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 5,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The terms the house trades on."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy",
+      "path": "/policy",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 35,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 5,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The terms the house trades on."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy",
+      "path": "/policy",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 35,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 5,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The terms the house trades on."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy",
+      "path": "/policy",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 37,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 5,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The terms the house trades on."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-leaf",
+      "path": "/policy/shipping-and-returns",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 30,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 4
+      },
+      "h1": [
+        "Insured Vault Dispatch & 14-Day Inspection Returns"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 25.4,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-leaf",
+      "path": "/policy/shipping-and-returns",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 4
+      },
+      "h1": [
+        "Insured Vault Dispatch & 14-Day Inspection Returns"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 32.6,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-leaf",
+      "path": "/policy/shipping-and-returns",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 29,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 4
+      },
+      "h1": [
+        "Insured Vault Dispatch & 14-Day Inspection Returns"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 67.3,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-leaf",
+      "path": "/policy/shipping-and-returns",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 31,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 4
+      },
+      "h1": [
+        "Insured Vault Dispatch & 14-Day Inspection Returns"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 68.1,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy/privacy-policy",
+        "/policy/terms-of-service",
+        "/policy/treatment-disclosure",
+        "/policy/ethical-sourcing"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-empty",
+      "path": "/policy/not-yet-published",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-empty",
+      "path": "/policy/not-yet-published",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-empty",
+      "path": "/policy/not-yet-published",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "policy-empty",
+      "path": "/policy/not-yet-published",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Policy",
+          "w": 34,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy",
+        "/policy"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showrooms",
+      "path": "/showrooms",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 31,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Rooms by appointment."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/showrooms/geneva",
+        "/showrooms/new-york",
+        "/showrooms/london",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showrooms",
+      "path": "/showrooms",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 30,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Rooms by appointment."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/showrooms/geneva",
+        "/showrooms/new-york",
+        "/showrooms/london",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showrooms",
+      "path": "/showrooms",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 31,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Rooms by appointment."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/showrooms/geneva",
+        "/showrooms/new-york",
+        "/showrooms/london",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showrooms",
+      "path": "/showrooms",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 32,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 2,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 3,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Rooms by appointment."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [
+        1,
+        1,
+        1
+      ],
+      "links": [
+        "/",
+        "/showrooms/geneva",
+        "/showrooms/new-york",
+        "/showrooms/london",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-leaf",
+      "path": "/showrooms/geneva",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 26,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Geneva Flagship Salon & Lapidary Vault"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 25.4,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/contact",
+        "/showrooms/new-york",
+        "/showrooms/london"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-leaf",
+      "path": "/showrooms/geneva",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 25,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Geneva Flagship Salon & Lapidary Vault"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 32.6,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/contact",
+        "/showrooms/new-york",
+        "/showrooms/london"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-leaf",
+      "path": "/showrooms/geneva",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 25,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Geneva Flagship Salon & Lapidary Vault"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 67.3,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": "22px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/contact",
+        "/showrooms/new-york",
+        "/showrooms/london"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-leaf",
+      "path": "/showrooms/geneva",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 1,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 2
+      },
+      "h1": [
+        "Geneva Flagship Salon & Lapidary Vault"
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": 68.1,
+      "leadFontSize": "18px",
+      "bodyFontSize": "16px",
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": "28px",
+        "proseParagraph": "18px",
+        "nextTitle": "19px",
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/contact",
+        "/showrooms/new-york",
+        "/showrooms/london"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-empty",
+      "path": "/showrooms/not-yet-published",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-empty",
+      "path": "/showrooms/not-yet-published",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-empty",
+      "path": "/showrooms/not-yet-published",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "showroom-empty",
+      "path": "/showrooms/not-yet-published",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "Salons",
+          "w": 39,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 0,
+        "state": 1,
+        "aside": 0,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Not yet published."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/showrooms",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact",
+      "path": "/contact",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 27,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact",
+      "path": "/contact",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 26,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact",
+      "path": "/contact",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 26,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact",
+      "path": "/contact",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-sent",
+      "path": "/contact",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 18,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-sent",
+      "path": "/contact",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 16,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-sent",
+      "path": "/contact",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 17,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-sent",
+      "path": "/contact",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 18,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-error",
+      "path": "/contact",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-error",
+      "path": "/contact",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 27,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-error",
+      "path": "/contact",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 26,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "contact-error",
+      "path": "/contact",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 29,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "your account",
+          "w": 75.8,
+          "h": 17,
+          "inline": true
+        },
+        {
+          "tag": "a",
+          "text": "+1-212-804-9994",
+          "w": 108.2,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 1,
+        "notice": 1,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Contact the house."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/account",
+        "tel:+12128049994",
+        "/showrooms"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "financing",
+      "path": "/financing",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 28,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "terms of sale",
+          "w": 241.5,
+          "h": 36,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Vault financing and staged settlement."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/terms-of-service",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "financing",
+      "path": "/financing",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 26,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "terms of sale",
+          "w": 74.3,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Vault financing and staged settlement."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/terms-of-service",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "financing",
+      "path": "/financing",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 26,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "terms of sale",
+          "w": 74.3,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Vault financing and staged settlement."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/terms-of-service",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "financing",
+      "path": "/financing",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 29,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "terms of sale",
+          "w": 74.3,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Vault financing and staged settlement."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/terms-of-service",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "protection-plan",
+      "path": "/protection-plan",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 25,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "delivery and returns policy",
+          "w": 228.3,
+          "h": 36,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison care plan."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "protection-plan",
+      "path": "/protection-plan",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 24,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "delivery and returns policy",
+          "w": 149.7,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison care plan."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "protection-plan",
+      "path": "/protection-plan",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 24,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "delivery and returns policy",
+          "w": 149.7,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison care plan."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "protection-plan",
+      "path": "/protection-plan",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 25,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        },
+        {
+          "tag": "a",
+          "text": "delivery and returns policy",
+          "w": 149.7,
+          "h": 17,
+          "inline": true
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 1,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 1,
+        "panel": 0,
+        "state": 0,
+        "aside": 1,
+        "notice": 0,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "The Maison care plan."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": "19px"
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/",
+        "/policy/shipping-and-returns",
+        "/contact"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe",
+      "path": "/unsubscribe",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 11,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe",
+      "path": "/unsubscribe",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe",
+      "path": "/unsubscribe",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 10,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe",
+      "path": "/unsubscribe",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 11,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 0,
+        "form": 1,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe-sent",
+      "path": "/unsubscribe",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe-sent",
+      "path": "/unsubscribe",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 8,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "32px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe-sent",
+      "path": "/unsubscribe",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 8,
+      "documentWidth": 768,
+      "viewportWidth": 768,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "35.328px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    },
+    {
+      "state": "unsubscribe-sent",
+      "path": "/unsubscribe",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "axeViolations": [],
+      "axeNodes": 0,
+      "axeIncomplete": 9,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": 0,
+      "clipped": [],
+      "smallTargets": [
+        {
+          "tag": "a",
+          "text": "Home",
+          "w": 33.8,
+          "h": 32,
+          "inline": false
+        }
+      ],
+      "shells": {
+        "page": 1,
+        "plate": 1,
+        "masthead": 1,
+        "sectionHeader": 0,
+        "editorial": 1,
+        "column": 1,
+        "prose": 0,
+        "ecard": 0,
+        "ledger": 0,
+        "panel": 1,
+        "state": 0,
+        "aside": 0,
+        "notice": 1,
+        "form": 0,
+        "taxon": 0
+      },
+      "h1": [
+        "Unsubscribe."
+      ],
+      "h1Count": 1,
+      "mains": 1,
+      "crumbsCurrent": 1,
+      "proseMeasureCh": null,
+      "leadFontSize": null,
+      "bodyFontSize": null,
+      "typeScale": {
+        "h1": "54px",
+        "proseH2": null,
+        "proseParagraph": null,
+        "nextTitle": null,
+        "ledgerName": null
+      },
+      "ecardAnchors": [],
+      "links": [
+        "/"
+      ],
+      "brokenImages": []
+    }
+  ]
+}

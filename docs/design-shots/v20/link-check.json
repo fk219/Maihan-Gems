@@ -1,0 +1,281 @@
+{
+  "base": "http://127.0.0.1:3220",
+  "states": 19,
+  "destinations": 24,
+  "failing": 0,
+  "failures": [],
+  "redirects": [],
+  "tagged": [
+    {
+      "path": "/account",
+      "status": 200,
+      "ok": true,
+      "tag": "signed-out door; 200 is the sign-in surface",
+      "from": [
+        "/contact"
+      ]
+    }
+  ],
+  "hashTargets": 0,
+  "missingHashTargets": 0,
+  "hashChecks": [],
+  "results": [
+    {
+      "path": "/",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/about",
+        "/about/provenance",
+        "/about/not-yet-published",
+        "/blog",
+        "/blog/field-notes-merelani-block-d-2026",
+        "/blog/not-yet-published",
+        "/education",
+        "/education/gemology/tanzanite-trichroism",
+        "/education/not-yet-published",
+        "/policy",
+        "/policy/shipping-and-returns",
+        "/policy/not-yet-published",
+        "/showrooms",
+        "/showrooms/geneva",
+        "/showrooms/not-yet-published",
+        "/contact",
+        "/financing",
+        "/protection-plan",
+        "/unsubscribe"
+      ]
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/about/provenance",
+        "/about/not-yet-published"
+      ]
+    },
+    {
+      "path": "/about/atelier",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/about",
+        "/about/provenance"
+      ]
+    },
+    {
+      "path": "/about/provenance",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/about"
+      ]
+    },
+    {
+      "path": "/account",
+      "status": 200,
+      "ok": true,
+      "tag": "signed-out door; 200 is the sign-in surface",
+      "from": [
+        "/contact"
+      ]
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/blog/field-notes-merelani-block-d-2026",
+        "/blog/not-yet-published"
+      ]
+    },
+    {
+      "path": "/blog/field-notes-merelani-block-d-2026",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/blog"
+      ]
+    },
+    {
+      "path": "/blog/unheated-ratnapura-corundum-silk-analysis",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/blog",
+        "/blog/field-notes-merelani-block-d-2026"
+      ]
+    },
+    {
+      "path": "/blog/why-step-cuts-demand-higher-diaphaneity",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/blog",
+        "/blog/field-notes-merelani-block-d-2026"
+      ]
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/about",
+        "/showrooms",
+        "/showrooms/geneva",
+        "/financing",
+        "/protection-plan"
+      ]
+    },
+    {
+      "path": "/education",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/education/gemology/tanzanite-trichroism",
+        "/education/not-yet-published"
+      ]
+    },
+    {
+      "path": "/education/earrings/calibrating-matched-pairs",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/education",
+        "/education/gemology/tanzanite-trichroism"
+      ]
+    },
+    {
+      "path": "/education/gemology/tanzanite-trichroism",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/education"
+      ]
+    },
+    {
+      "path": "/education/treatments/disclosure-protocol",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/education",
+        "/education/gemology/tanzanite-trichroism"
+      ]
+    },
+    {
+      "path": "/policy",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/policy/shipping-and-returns",
+        "/policy/not-yet-published"
+      ]
+    },
+    {
+      "path": "/policy/ethical-sourcing",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/policy",
+        "/policy/shipping-and-returns"
+      ]
+    },
+    {
+      "path": "/policy/privacy-policy",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/policy",
+        "/policy/shipping-and-returns"
+      ]
+    },
+    {
+      "path": "/policy/shipping-and-returns",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/policy",
+        "/protection-plan"
+      ]
+    },
+    {
+      "path": "/policy/terms-of-service",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/policy",
+        "/policy/shipping-and-returns",
+        "/financing"
+      ]
+    },
+    {
+      "path": "/policy/treatment-disclosure",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/policy",
+        "/policy/shipping-and-returns"
+      ]
+    },
+    {
+      "path": "/showrooms",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/showrooms/geneva",
+        "/showrooms/not-yet-published",
+        "/contact"
+      ]
+    },
+    {
+      "path": "/showrooms/geneva",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/showrooms"
+      ]
+    },
+    {
+      "path": "/showrooms/london",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/showrooms",
+        "/showrooms/geneva"
+      ]
+    },
+    {
+      "path": "/showrooms/new-york",
+      "status": 200,
+      "ok": true,
+      "tag": null,
+      "from": [
+        "/showrooms",
+        "/showrooms/geneva"
+      ]
+    }
+  ]
+}
