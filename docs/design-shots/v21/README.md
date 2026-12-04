@@ -47,7 +47,7 @@ inside the frame.
 
 | Console | Screen (tab) | Shell / state | Verified |
 |---|---|---|---|
-| Admin | Overview (dashboard) | Shared shell, KPI row, takings chart, tiles, feed, EmptyState, ConsoleSkeleton on probe | Session-gated; state sheet measured |
+| Admin | Overview (dashboard) | Shared shell, KPI row, takings chart, tiles, feed, EmptyState, ConsoleSkeleton on the session probe and the first data load | Session-gated; state sheet measured |
 | Admin | Inventory (catalogue list + bulk edit: publish / hide / archive) | Shared shell, ledger table, selection bar, EmptyState, sticky first column | Session-gated |
 | Admin | Orders (list + order dossier) | Shared shell, ledger table, KPI, Notice | Session-gated |
 | Admin | Vendors (list + partner dossier + onboarding) | Shared shell, ledger table, KPI, form primitives, Notice | Session-gated |
@@ -58,7 +58,7 @@ inside the frame.
 | Admin | Settings | Shared shell, form primitives, Notice | Session-gated |
 | Admin | Help | Shared shell, static content | Session-gated |
 | Admin | Audit log | Shared shell, ledger table, EmptyState | Session-gated |
-| Vendor | Overview (dashboard) | Shared shell, KPI row, feeds, EmptyState, ConsoleSkeleton on probe | Session-gated; state sheet measured |
+| Vendor | Overview (dashboard) | Shared shell, KPI row, feeds, EmptyState, ConsoleSkeleton on the session probe | Session-gated; state sheet measured |
 | Vendor | Sales (analytics) | Shared shell, KPI row, chart, EmptyState | Session-gated |
 | Vendor | My Submissions | Shared shell, cards, house-feedback Notice, EmptyState | Session-gated |
 | Vendor | Live Inventory (products) | Shared shell, card grid, bulk actions, EmptyState | Session-gated |
@@ -191,7 +191,8 @@ one plate with a gold icon wash, so a KPI's colour no longer encodes its kind.
 - **Loading.** `ConsoleSkeleton` reserves the rail, the capsule, the section
   head, four KPI boxes and six 44 px rows. Bones are Skullet's through the
   design-system `Skeleton`; the wrapper owns `aria-busy` and the one
-  announcement.
+  announcement. It renders on the session probe and, in the admin console, until
+  the first catalogue read resolves, so a shell of zeroed KPIs is never painted.
 - **At 320/390.** The skeleton drops to one KPI column and two table columns; no
   layout shift when the data lands.
 

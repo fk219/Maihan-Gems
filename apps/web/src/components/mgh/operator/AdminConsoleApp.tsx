@@ -295,6 +295,7 @@ export default function AdminConsoleApp() {
   const [refundForm, setRefundForm] = useState({ amount: '', reason: '' });
   const [discountForm, setDiscountForm] = useState({ code: '', kind: 'PERCENT', value: '', min_subtotal: '' });
   const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
   const [vendorAction, setVendorAction] = useState<string | null>(null);
   const [actionError, setActionError] = useState('');
   const [issuedKey, setIssuedKey] = useState<{ code: string; key: string } | null>(null);
@@ -351,6 +352,7 @@ export default function AdminConsoleApp() {
       setAuthed(true);
     } catch { setAuthed(false); }
     setBusy(false);
+    setReady(true);
   }, []);
 
   useEffect(() => {
@@ -480,6 +482,7 @@ export default function AdminConsoleApp() {
   const logout = async () => {
     await fetch('/api/fresh-admin/login', { method: 'DELETE' });
     setAuthed(false);
+    setReady(false);
   };
 
   const searchInventory = useCallback(async (term?: string, status?: string) => {
@@ -929,8 +932,7 @@ export default function AdminConsoleApp() {
     return <ConsoleSkeleton eyebrow="Operations" label="Loading the admin console" items={9} />;
   }
 
-  if (!authed) {
-    return (
+  if (!authed) {    return (
       <div className="portal-shell portal-auth" data-portal-theme={theme}>
         <div className="portal-auth__inner">
           <div className="portal-auth__brand">
@@ -975,6 +977,12 @@ export default function AdminConsoleApp() {
         </div>
       </div>
     );
+  }
+
+  // The session probe has answered, but the first catalogue read has not. The
+  // skeleton reserves the same frame instead of painting a shell of zeros.
+  if (!ready) {
+    return <ConsoleSkeleton eyebrow="Operations" label="Loading the admin console" items={9} />;
   }
 
   const currentTab = NAV_GROUPS.flatMap((group) => group.items).find((item) => item.id === tab);

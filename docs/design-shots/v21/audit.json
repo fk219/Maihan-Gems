@@ -1,6 +1,6 @@
 {
   "base": "http://localhost:3230",
-  "generatedAt": "2026-12-04T19:37:30.318Z",
+  "generatedAt": "2026-12-04T19:51:28.259Z",
   "states": [
     {
       "name": "admin-login",
@@ -406,7 +406,7 @@
         }
       ],
       "interactions": {
-        "rowBackground": "oklab(0.984073 0.000162542 0.0117237 / 0.395431)",
+        "rowBackground": "oklab(0 0 0 / 0)",
         "firstCellInset": "rgb(201, 168, 76) 2px 0px 0px 0px inset",
         "headerBackdrop": "blur(14px) saturate(1.1)",
         "sticky": {
