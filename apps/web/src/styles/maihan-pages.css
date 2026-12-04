@@ -97,6 +97,16 @@
   --mp-fs-h1: clamp(32px, 4.6vw, 54px);
   --mp-fs-hero: clamp(30px, 4vw, 48px);
 
+  /* The article steps. A reading page needs one heading step below the page
+     H1 and one opening-paragraph step above the body, and a measure it is
+     comfortable to read at (62 to 72 characters; 68 is the middle). */
+  --mp-fs-article-h2: clamp(22px, 2.3vw, 28px);
+  --mp-fs-article-lead: 18px;
+  --mp-measure: 68ch;
+  --mp-measure-narrow: 50ch;
+  --mp-prose-gap: 18px;
+  --mp-prose-block: 40px;
+
   --mp-track-label: 0.14em;
   --mp-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --mp-dur-state: 160ms;
@@ -2419,7 +2429,8 @@ address.mp-receipt__item {
 
 /* A panel title below a SectionHeader: the same h3 the summary and state
    surfaces use, so a form and a receipt head a block identically. */
-.mp-panel .mp-panel__title {
+.mp-panel .mp-panel__title,
+.mp-aside .mp-panel__title {
   margin: 0;
   color: var(--mp-ink);
   font-family: var(--mp-display);
@@ -2543,6 +2554,435 @@ address.mp-receipt__item {
   overflow-wrap: anywhere;
 }
 /* phase4:account:end */
+
+/* phase5:editorial:start */
+
+/* ── the reading frame ────────────────────────────────────────────────────
+   PageShell and PageMasthead open the page; this is the one column the
+   editorial routes put their blocks in. A page chooses a measure and never a
+   width, a padding or a type size. */
+
+.mp-editorial {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mp-block);
+}
+
+.mp-editorial__column {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: calc(var(--mp-block) / 2);
+}
+
+.mp-editorial--prose .mp-editorial__column {
+  max-width: var(--mp-measure);
+}
+
+.mp-editorial--narrow .mp-editorial__column {
+  max-width: var(--mp-measure-narrow);
+}
+
+.mp-editorial--wide .mp-editorial__column {
+  max-width: none;
+}
+
+/* A companion column (the contact form, the house address) sits beside the
+   reading column only when there is room; below it, it follows in order. */
+@media (min-width: 1200px) {
+  .mp-editorial--split {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: calc(var(--mp-gap) * 2);
+    align-items: start;
+  }
+}
+
+.mp-editorial__after {
+  min-width: 0;
+}
+
+.mp-editorial address {
+  font-style: normal;
+}
+
+/* ── the one article style ────────────────────────────────────────────────
+   h2, h3, paragraph, list, blockquote and link, at the page theme's scale.
+   A page supplies semantic children and nothing else. */
+
+.mp-prose {
+  max-width: var(--mp-measure);
+  min-width: 0;
+  color: var(--mp-ink-soft);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-body);
+  line-height: 26px;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.mp-prose > * + * {
+  margin-block-start: var(--mp-prose-gap);
+}
+
+/* The opening paragraph: one step above the body, and the only paragraph in
+   the piece set that way. */
+.mp-prose > p:first-child,
+.mp-prose__lead {
+  margin-block-start: 0;
+  margin-bottom: 0;
+  color: var(--mp-ink-soft);
+  font-size: var(--mp-fs-article-lead);
+  line-height: 28px;
+}
+
+/* `body .golden-cloud-gallery h2` (one class, two elements) outranks a plain
+   `.mp-prose h2`, so the article scale is scoped with the page. */
+.mp-page .mp-prose h2 {
+  margin-block-start: var(--mp-prose-block);
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-article-h2);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.mp-page .mp-prose h3 {
+  margin-block-start: calc(var(--mp-prose-gap) * 1.6);
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h3);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* A heading and the block it introduces are one unit: they sit closer to each
+   other than two paragraphs do. */
+.mp-prose :is(h2, h3) + * {
+  margin-block-start: 12px;
+}
+
+.mp-prose > h2:first-child,
+.mp-prose > h3:first-child,
+.mp-prose section > h2:first-child,
+.mp-prose section > h3:first-child {
+  margin-block-start: 0;
+}
+
+/* Sections keep the block interval; paragraphs inside them keep the tight
+   one. Without this a section's own h2 margin and the sibling gap stack. */
+.mp-prose > section + section {
+  margin-block-start: var(--mp-prose-block);
+}
+
+.mp-prose p {
+  margin: 0;
+}
+
+.mp-prose p + p {
+  margin-block-start: var(--mp-prose-gap);
+}
+
+.mp-prose :is(ul, ol) {
+  margin-block: 0;
+  padding-inline-start: 1.25em;
+}
+
+.mp-prose ul {
+  list-style: disc;
+}
+
+.mp-prose ol {
+  list-style: decimal;
+}
+
+.mp-prose li {
+  padding-inline-start: 4px;
+}
+
+.mp-prose li + li {
+  margin-block-start: 8px;
+}
+
+.mp-prose li::marker {
+  color: var(--mp-gold-ink);
+}
+
+.mp-prose blockquote {
+  margin: 0;
+  padding-inline-start: 20px;
+  border-inline-start: 2px solid var(--mp-gold);
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h3);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mp-prose blockquote p {
+  margin: 0;
+}
+
+.mp-prose strong {
+  color: var(--mp-ink);
+  font-weight: 700;
+}
+
+/* An inline link keeps its underline at rest; gold is the rule, ink is the
+   word, so the text never drops below the body contrast. */
+.mp-prose a {
+  color: var(--mp-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--mp-line-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.mp-prose a:hover {
+  color: var(--mp-gold-ink);
+  text-decoration-color: currentColor;
+}
+
+.mp-prose hr {
+  height: 1px;
+  border: 0;
+  margin-block: var(--mp-prose-block);
+  background: var(--mp-line);
+}
+
+/* A fact list inside prose sits on the block rhythm, not the paragraph one. */
+.mp-prose .mp-prose__facts {
+  margin-block-start: calc(var(--mp-prose-gap) * 1.4);
+}
+
+/* ── the editorial tile (the record card, for a written entry) ───────────── */
+
+.mp-ecard__band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  border-radius: var(--mp-r-image);
+  background: var(--mp-plate);
+}
+
+.mp-ecard__meta {
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-meta);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Two lines for a written title: it is a sentence, not a record name. */
+.mp-card .mp-ecard__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-name);
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.mp-ecard__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-fact);
+  line-height: 21px;
+}
+
+.mp-card .mp-ecard__action {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ── the quiet close (next reading, related pages) ──────────────────────── */
+
+.mp-next {
+  display: grid;
+  gap: 14px;
+  padding-top: 28px;
+  border-top: 1px solid var(--mp-line-soft);
+}
+
+.mp-next .mp-next__title {
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h3);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* A next-reading pair does not need a third empty column. */
+@media (min-width: 768px) {
+  .mp-next .mp-taxon-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── forms on the editorial surface ─────────────────────────────────────── */
+
+.mp-panel--form {
+  display: grid;
+  min-width: 0;
+  max-width: var(--mp-measure);
+  gap: 16px;
+  padding: 22px;
+  background: var(--mp-plate-soft);
+}
+
+.mp-form {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  justify-items: stretch;
+}
+
+.mp-form__row {
+  display: grid;
+  min-width: 0;
+}
+
+.mp-form .mp-note {
+  max-width: 56ch;
+}
+
+.mp-form-result {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.mp-form-result .mp-note {
+  max-width: 56ch;
+}
+
+/* The form's action is a control, not a full-width banner. */
+.mp-form > .mi-btn {
+  justify-self: start;
+}
+
+.mp-field-area {
+  min-height: 132px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+/* ── the term sheet (financing, care schedule) ──────────────────────────── */
+
+.mp-ledger {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mp-ledger__row {
+  display: grid;
+  gap: 6px;
+  padding-block: 20px;
+  border-top: 1px solid var(--mp-line-soft);
+}
+
+.mp-ledger__row:last-child {
+  border-bottom: 1px solid var(--mp-line-soft);
+}
+
+.mp-ledger__label {
+  margin: 0;
+  color: var(--mp-gold-ink);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-label);
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: var(--mp-track-label);
+  text-transform: uppercase;
+}
+
+.mp-ledger .mp-ledger__name {
+  margin: 0;
+  color: var(--mp-ink);
+  font-family: var(--mp-display);
+  font-size: var(--mp-fs-h3);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.mp-ledger__body {
+  margin: 0;
+  max-width: var(--mp-measure);
+  color: var(--mp-muted);
+  font-family: var(--mp-sans);
+  font-size: var(--mp-fs-body);
+  line-height: 26px;
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  .mp-ledger__row {
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 28px;
+  }
+
+  .mp-ledger__label {
+    grid-column: 1;
+  }
+
+  .mp-ledger__name,
+  .mp-ledger__body {
+    grid-column: 2;
+  }
+
+  .mp-ledger--plain .mp-ledger__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mp-ledger--plain .mp-ledger__name,
+  .mp-ledger--plain .mp-ledger__body {
+    grid-column: auto;
+  }
+}
+
+/* ── the marketing aside (what it is, who it is for, one action) ────────── */
+
+.mp-aside {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border-radius: var(--mp-r-card);
+  background: var(--mp-plate-soft);
+}
+
+.mp-aside__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* In a 300 px companion column a two-column definition list has no room for
+   its value; the label sits above it, as it does on a phone. */
+.mp-aside .mp-deflist > div {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* phase5:editorial:end */
 
 /* ── shared states ──────────────────────────────────────────────────────────
    One empty, one error, one skeleton. A page never writes its own. */

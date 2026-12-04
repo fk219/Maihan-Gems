@@ -24,6 +24,13 @@ export {
 } from './PageMasthead.js';
 export { SectionHeader, type SectionHeaderProps } from './SectionHeader.js';
 export {
+  EditorialShell,
+  type EditorialMeasure,
+  type EditorialShellProps,
+} from './EditorialShell.js';
+export { Prose, type ProseProps } from './Prose.js';
+export { EditorialCard, type EditorialCardProps } from './EditorialCard.js';
+export {
   RecordCard,
   type RecordCardProps,
   type RecordImage,
