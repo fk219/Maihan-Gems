@@ -8,6 +8,10 @@
  * live session whose user carries an administrative role the page redirects to
  * the sign-in route (ADR-027). The console's own probe (`/api/fresh/admin/stats`)
  * answers 401 in exactly the same case, so a direct API call is refused too.
+ *
+ * The role also decides what the rail shows. `grantsFor` asks the domain's one
+ * capability table, and the result crosses to the client as plain data. It is
+ * display filtering only: every endpoint still gates on its own.
  */
 import type { Metadata } from 'next';
 import dynamicImport from 'next/dynamic';
@@ -15,7 +19,9 @@ import { redirect } from 'next/navigation';
 import '../../../styles/mgh-applet.css';
 import '../../../styles/portal-premium.css';
 import '../../../styles/console-v21.css';
+import '../../../styles/console-v22.css';
 import { Toaster } from '../../../components/system/Toaster.js';
+import { grantsFor } from '../../../lib/admin-nav-grants.js';
 import { getAdminSession } from '../../../lib/admin-session.js';
 
 export const metadata: Metadata = {
@@ -39,7 +45,7 @@ export default async function AdminGatePage(): Promise<React.JSX.Element> {
 
   return (
     <>
-      <AdminShellMount />
+      <AdminShellMount grants={grantsFor(session.role)} />
       <Toaster />
     </>
   );

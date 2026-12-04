@@ -3,16 +3,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
-  Activity, ArrowLeft, ArrowUpRight, BadgePercent, Bell,
+  Activity, ArrowLeft, ArrowUpRight, Bell,
   Building2, Check, ChevronDown, ChevronRight, CircleDollarSign, ClipboardCheck,
-  Clock, CreditCard, Eye, EyeOff, Gem, LayoutDashboard, LogOut, Mail,
-  Menu, MoreVertical, PanelLeftClose, Moon, PackageSearch, Plus, RotateCcw, Search,
-  ShoppingCart, Settings, ShieldCheck, Sun, Trash2, TrendingDown, TrendingUp, Truck, X, HelpCircle,
+  Clock, CreditCard, Eye, EyeOff, Gem, LogOut, Mail,
+  Menu, MoreVertical, PanelLeftClose, Moon, Plus, RotateCcw, Search,
+  ShoppingCart, Settings, Sun, Trash2, TrendingDown, TrendingUp, Truck, X,
 } from 'lucide-react';
 import { EmptyState } from '../../system/EmptyState.js';
 import { ConsoleSkeleton } from './ConsoleSkeleton.js';
+import { ADMIN_NAV, filterAdminNav, type AdminTab, type ConsoleGrants } from './admin-nav.js';
+import { badgeClass, statusLabel } from './console-labels.js';
+import { CertificateReviewScreen } from './screens/CertificateReviewScreen.js';
+import { CmsScreen } from './screens/CmsScreen.js';
+import { GovernanceScreen } from './screens/GovernanceScreen.js';
+import { MigrationScreen } from './screens/MigrationScreen.js';
 
-type Tab = 'overview' | 'inventory' | 'orders' | 'submissions' | 'vendors' | 'discounts' | 'certificates' | 'leads' | 'audit' | 'settings' | 'help';
+type Tab = AdminTab;
 
 interface Stats {
   gemstones_total: number; gemstones_active: number; gemstones_sold: number;
@@ -97,48 +103,6 @@ const PAYMENT_LABELS: Record<string, string> = {
   test: 'Test card', stripe: 'Card', cash: 'Cash', bank: 'Bank transfer', unrecorded: 'Unrecorded',
 };
 const PAYMENT_COLORS = ['var(--p-accent)', 'var(--p-info)', 'var(--p-warn-fill)', 'var(--p-good-fill)'];
-
-const NAV_GROUPS: Array<{ head: string; items: Array<{ id: Tab; label: string; icon: LucideIcon }> }> = [
-  {
-    head: 'Shop',
-    items: [
-      { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-      { id: 'inventory', label: 'Inventory', icon: PackageSearch },
-      { id: 'orders', label: 'Orders', icon: ShoppingCart },
-      { id: 'submissions', label: 'Submissions', icon: ClipboardCheck },
-      { id: 'vendors', label: 'Vendors', icon: Building2 },
-      { id: 'discounts', label: 'Discounts', icon: BadgePercent },
-      { id: 'certificates', label: 'Certificates', icon: ShieldCheck },
-      { id: 'leads', label: 'Leads', icon: Mail },
-    ],
-  },
-  {
-    head: 'Support',
-    items: [
-      { id: 'settings', label: 'Settings', icon: Settings },
-      { id: 'help', label: 'Help', icon: HelpCircle },
-      { id: 'audit', label: 'Audit log', icon: Activity },
-    ],
-  },
-];
-
-const STATUS_LABELS: Record<string, string> = {
-  PENDING_PAYMENT: 'Awaiting payment', PAID: 'Paid', IN_FULFILLMENT: 'In fulfilment',
-  FULFILLED: 'Fulfilled', DELIVERED: 'Delivered', CANCELLED: 'Cancelled', REFUNDED: 'Refunded',
-  ACTIVE: 'Active', DRAFT: 'Draft', SOLD: 'Sold', RESERVED: 'Reserved', ARCHIVED: 'Archived',
-  SUBMITTED: 'Submitted', HOLD: 'On hold', APPROVED: 'Approved', REJECTED: 'Rejected',
-  NEW: 'New', CONTACTED: 'Contacted', CONVERTED: 'Converted', LOST: 'Lost',
-};
-
-const statusLabel = (status: string) => STATUS_LABELS[status] ?? status.replaceAll('_', ' ').toLowerCase();
-
-const badgeClass = (status: string) => {
-  if (['ACTIVE', 'PAID', 'APPROVED', 'CONVERTED', 'DELIVERED', 'FULFILLED'].includes(status)) return 'portal-badge portal-badge--active';
-  if (['SUBMITTED', 'RESERVED', 'PENDING_PAYMENT', 'NEW', 'QUOTE', 'IN_FULFILLMENT', 'HOLD'].includes(status)) return 'portal-badge portal-badge--pending';
-  if (['SOLD', 'CONTACTED', 'REFUNDED'].includes(status)) return 'portal-badge portal-badge--sold';
-  if (['REJECTED', 'CANCELLED', 'LOST'].includes(status)) return 'portal-badge portal-badge--rejected';
-  return 'portal-badge portal-badge--draft';
-};
 
 const toneClass = (status: string) => {
   if (['ACTIVE', 'PAID', 'APPROVED', 'DELIVERED', 'FULFILLED', 'CONVERTED'].includes(status)) return 'is-good';
@@ -261,7 +225,11 @@ const formatDay = (date: Date) =>
 const addressLine = (address: Record<string, unknown>) =>
   Object.values(address).filter((value) => typeof value === 'string' && value.trim().length > 0).join(' Ã‚Â· ');
 
-export default function AdminConsoleApp() {
+export default function AdminConsoleApp({
+  grants = null,
+}: {
+  readonly grants?: ConsoleGrants | null;
+} = {}) {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [adminEmail, setAdminEmail] = useState('admin@maihangems.com');
   const [password, setPassword] = useState('');
@@ -273,6 +241,8 @@ export default function AdminConsoleApp() {
   const [totpCode, setTotpCode] = useState('');
   const [totpError, setTotpError] = useState('');
   const [tab, setTab] = useState<Tab>('overview');
+  const [governanceBatch, setGovernanceBatch] = useState<{ id: string; key: string } | null>(null);
+  const visibleNav = useMemo(() => filterAdminNav(ADMIN_NAV, grants?.tabs ?? null), [grants]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [inventory, setInventory] = useState<InvItem[]>([]);
   const [selectedInventory, setSelectedInventory] = useState<string[]>([]);
@@ -870,7 +840,7 @@ export default function AdminConsoleApp() {
 
   const paletteEntries = useMemo<PaletteEntry[]>(() => {
     const entries: PaletteEntry[] = [];
-    for (const group of NAV_GROUPS) {
+    for (const group of visibleNav) {
       for (const item of group.items) {
         entries.push({
           id: `tab-${item.id}`, group: 'Navigate', label: item.label, hint: 'Page', icon: item.icon,
@@ -878,6 +848,7 @@ export default function AdminConsoleApp() {
             setTab(item.id);
             setOrderDetail(null);
             setSelectedVendor(null);
+            setGovernanceBatch(null);
             setMenuOpen(false);
           },
         });
@@ -922,7 +893,7 @@ export default function AdminConsoleApp() {
       });
     }
     return entries;
-  }, [orders, inventory, vendors, openOrder, searchInventory, invStatus]);
+  }, [orders, inventory, vendors, openOrder, searchInventory, invStatus, visibleNav]);
 
   const visiblePalette = paletteEntries
     .filter((entry) => `${entry.group} ${entry.label} ${entry.hint ?? ''}`.toLowerCase().includes(paletteQuery.trim().toLowerCase()))
@@ -985,7 +956,8 @@ export default function AdminConsoleApp() {
     return <ConsoleSkeleton eyebrow="Operations" label="Loading the admin console" items={9} />;
   }
 
-  const currentTab = NAV_GROUPS.flatMap((group) => group.items).find((item) => item.id === tab);
+  const currentNavGroup = ADMIN_NAV.find((group) => group.items.some((item) => item.id === tab));
+  const currentTab = currentNavGroup?.items.find((item) => item.id === tab);
   const pendingReview = submissions.filter((submission) => submission.status === 'SUBMITTED').length;
   const newLeads = leads.filter((lead) => lead.status === 'NEW').length;
   const notificationCount = pendingReview + newLeads;
@@ -1022,7 +994,7 @@ export default function AdminConsoleApp() {
 
       <aside id="portal-nav" className={`portal-sidebar ${collapsed ? 'is-collapsed' : ''} ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         <div className="portal-brand">
-          <button type="button" className="portal-brand__logo" onClick={() => { setTab('overview'); setOrderDetail(null); setSelectedVendor(null); }}>
+          <button type="button" className="portal-brand__logo" onClick={() => { setTab('overview'); setOrderDetail(null); setSelectedVendor(null); setGovernanceBatch(null); }}>
             <span className="portal-brand__mark"><Gem /></span>
             <span className="portal-brand__text">
               <span className="portal-brand__name">Maihan Gems</span>
@@ -1041,7 +1013,7 @@ export default function AdminConsoleApp() {
         </div>
 
         <nav className="portal-nav">
-          {NAV_GROUPS.map((group) => (
+          {visibleNav.map((group) => (
             <div key={group.head}>
               <p className="portal-nav__head">{group.head}</p>
               {group.items.map((item) => {
@@ -1057,6 +1029,7 @@ export default function AdminConsoleApp() {
                       setTab(item.id);
                       setOrderDetail(null);
                       setSelectedVendor(null);
+                      setGovernanceBatch(null);
                       setMenuOpen(false);
                     }}
                   >
@@ -1103,7 +1076,7 @@ export default function AdminConsoleApp() {
               <Menu />
             </button>
             <div className="portal-top__where">
-              <span>Shop</span>
+              <span>{currentNavGroup?.head ?? 'Shop'}</span>
               <ChevronRight className="portal-top__sep" />
               <b>{currentTab?.label ?? 'Overview'}</b>
             </div>
@@ -2490,6 +2463,27 @@ export default function AdminConsoleApp() {
             </div>
           </div>
         ) : null}
+        {tab === 'governance' ? (
+          <GovernanceScreen
+            batchId={governanceBatch?.id ?? null}
+            batchKey={governanceBatch?.key ?? null}
+            onClearBatch={() => setGovernanceBatch(null)}
+            grants={grants}
+          />
+        ) : null}
+
+        {tab === 'migration' ? (
+          <MigrationScreen
+            onOpenGovernance={(id, key) => {
+              setGovernanceBatch({ id, key });
+              setTab('governance');
+            }}
+          />
+        ) : null}
+
+        {tab === 'content' ? <CmsScreen grants={grants} /> : null}
+
+        {tab === 'certificate-review' ? <CertificateReviewScreen grants={grants} /> : null}
       </main>
 
       {paletteOpen ? (

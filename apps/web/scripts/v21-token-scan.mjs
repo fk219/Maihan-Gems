@@ -28,6 +28,7 @@ const repoRoot = join(webRoot, '..', '..');
 
 const CSS_FILES = [
   { path: join(webRoot, 'src/styles/console-v21.css'), range: null },
+  { path: join(webRoot, 'src/styles/console-v22.css'), range: null },
   {
     path: join(webRoot, 'src/styles/maihan-system.css'),
     range: ['/* phase6:primitives:start */', '/* phase6:primitives:end */'],
@@ -38,6 +39,12 @@ const TSX_FILES = [
   'apps/web/src/components/mgh/operator/AdminConsoleApp.tsx',
   'apps/web/src/components/mgh/operator/VendorPortalApp.tsx',
   'apps/web/src/components/mgh/operator/ConsoleSkeleton.tsx',
+  'apps/web/src/components/mgh/operator/ConsoleStateSheet.tsx',
+  'apps/web/src/components/mgh/operator/console-parts.tsx',
+  'apps/web/src/components/mgh/operator/screens/GovernanceScreen.tsx',
+  'apps/web/src/components/mgh/operator/screens/MigrationScreen.tsx',
+  'apps/web/src/components/mgh/operator/screens/CmsScreen.tsx',
+  'apps/web/src/components/mgh/operator/screens/CertificateReviewScreen.tsx',
 ];
 
 const HITS = [];

@@ -15,12 +15,12 @@
  * Server-compatible: no state, no effects, no handlers.
  */
 import {
-  Activity, BadgePercent, Bell, Building2, ChevronRight, ClipboardCheck, Gem, HelpCircle,
-  LayoutDashboard, Mail, Menu, Package, PackageSearch, PlusCircle, Search, Settings, ShieldCheck,
-  ShoppingCart, Sun, TrendingUp,
+  Bell, Building2, ChevronRight, Gem, LayoutDashboard, Menu, Package,
+  PackageSearch, PlusCircle, Search, Settings, Sun, TrendingUp,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { EmptyState } from '../../system/EmptyState.js';
+import { ADMIN_NAV } from './admin-nav.js';
 
 export type ConsoleSheetPortal = 'admin' | 'vendor';
 
@@ -46,29 +46,16 @@ interface Row {
   readonly price: string;
 }
 
-const ADMIN_NAV: ReadonlyArray<{ head: string; items: ReadonlyArray<NavItem> }> = [
-  {
-    head: 'Shop',
-    items: [
-      { label: 'Overview', icon: LayoutDashboard, active: true },
-      { label: 'Inventory', icon: PackageSearch },
-      { label: 'Orders', icon: ShoppingCart },
-      { label: 'Submissions', icon: ClipboardCheck },
-      { label: 'Vendors', icon: Building2 },
-      { label: 'Discounts', icon: BadgePercent },
-      { label: 'Certificates', icon: ShieldCheck },
-      { label: 'Leads', icon: Mail },
-    ],
-  },
-  {
-    head: 'Support',
-    items: [
-      { label: 'Settings', icon: Settings },
-      { label: 'Help', icon: HelpCircle },
-      { label: 'Audit log', icon: Activity },
-    ],
-  },
-];
+const ADMIN_NAV_SHEET: ReadonlyArray<{ head: string; items: ReadonlyArray<NavItem> }> = ADMIN_NAV.map(
+  (group) => ({
+    head: group.head,
+    items: group.items.map((item) => ({
+      label: item.label,
+      icon: item.icon,
+      active: item.id === 'overview',
+    })),
+  }),
+);
 
 const VENDOR_NAV: ReadonlyArray<{ head: string; items: ReadonlyArray<NavItem> }> = [
   {
@@ -121,7 +108,7 @@ export function ConsoleStateSheet({ portal }: { readonly portal: ConsoleSheetPor
   const admin = portal === 'admin';
   const name = admin ? 'Maihan Gems' : 'Sample Atelier';
   const eyebrow = admin ? 'Operations' : 'Partners';
-  const nav = admin ? ADMIN_NAV : VENDOR_NAV;
+  const nav = admin ? ADMIN_NAV_SHEET : VENDOR_NAV;
   const kpis = admin ? ADMIN_KPIS : VENDOR_KPIS;
   const action = admin ? 'New partner' : 'Add product';
   const foot = admin ? 'Administrator' : 'V-AE-000';
@@ -132,7 +119,12 @@ export function ConsoleStateSheet({ portal }: { readonly portal: ConsoleSheetPor
 
       <span className="console-sheet__scrim" aria-hidden="true" />
 
-      <aside id="portal-nav" className="portal-sidebar" aria-label="Main navigation">
+      {/* The rail is a scroll container once the console has this many
+          destinations. The sheet's rows are inert spans, so the container
+          itself takes focus to stay keyboard-scrollable (axe
+          scrollable-region-focusable); the mounted console's rows are buttons
+          and already satisfy it. */}
+      <aside id="portal-nav" className="portal-sidebar" aria-label="Main navigation" tabIndex={0}>
         <div className="portal-brand">
           <span className="portal-brand__logo">
             <span className="portal-brand__mark"><Gem aria-hidden="true" /></span>
@@ -321,6 +313,297 @@ export function ConsoleStateSheet({ portal }: { readonly portal: ConsoleSheetPor
                 {[0, 1, 2].map((index) => (
                   <span className="console-sheet__bone" key={index} />
                 ))}
+              </div>
+            </section>
+          </div>
+
+          <div className="console-sheet__screens">
+            <section className="portal-card portal-card--pad">
+              <header className="portal-card__head">
+                <div>
+                  <h2 className="portal-card__title">Conflicts</h2>
+                  <p className="portal-card__sub">Both sides, kept verbatim, decided once.</p>
+                </div>
+                <span className="portal-badge portal-badge--pending">Open</span>
+              </header>
+
+              <div className="console-compare">
+                <div className="console-compare__side">
+                  <p className="portal-label">Side A</p>
+                  <p className="console-value">Sample value from the first source</p>
+                  <span className="console-link">Open source A</span>
+                </div>
+                <div className="console-compare__side">
+                  <p className="portal-label">Side B</p>
+                  <p className="console-value">Sample value from the second source</p>
+                  <span className="console-link">Open source B</span>
+                </div>
+              </div>
+
+              <div className="console-form">
+                <div>
+                  <label className="portal-label" htmlFor="sheet-conflict-resolution">Resolution</label>
+                  <input
+                    id="sheet-conflict-resolution"
+                    className="portal-input"
+                    placeholder="The value the canonical record will hold"
+                  />
+                </div>
+                <div className="console-form__row">
+                  <span className="portal-btn portal-btn--ghost portal-btn--sm">Use side A</span>
+                  <span className="portal-btn portal-btn--ghost portal-btn--sm">Use side B</span>
+                  <span className="portal-btn portal-btn--gold portal-btn--sm">Resolve once</span>
+                </div>
+              </div>
+
+              <div className="portal-table-wrap" role="region" aria-label="Sample conflict queue" tabIndex={0}>
+                <table className="portal-table">
+                  <caption className="visually-hidden">Sample conflict queue</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sticky>Entity</th>
+                      <th scope="col">Field</th>
+                      <th scope="col">State</th>
+                      <th scope="col">Decision</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample stone ref</span><span className="dim">gemstone</span></td>
+                      <td className="mono">weight_ct</td>
+                      <td><span className="portal-badge portal-badge--pending">Open</span></td>
+                      <td><span className="portal-btn portal-btn--ghost portal-btn--sm">Read both sides</span></td>
+                    </tr>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample stone ref</span><span className="dim">gemstone</span></td>
+                      <td className="mono">origin</td>
+                      <td><span className="portal-badge portal-badge--active">Resolved</span></td>
+                      <td><span className="portal-btn portal-btn--ghost portal-btn--sm">Read decision</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="portal-card portal-card--pad">
+              <header className="portal-card__head">
+                <div>
+                  <h2 className="portal-card__title">Derived identities</h2>
+                  <p className="portal-card__sub">A review decision, never a source SKU.</p>
+                </div>
+                <span className="portal-badge portal-badge--pending">Awaiting review</span>
+              </header>
+
+              <div className="portal-table-wrap" role="region" aria-label="Sample derived identities" tabIndex={0}>
+                <table className="portal-table">
+                  <caption className="visually-hidden">Sample derived identities</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sticky>Piece</th>
+                      <th scope="col">Derived SKU</th>
+                      <th scope="col">Evidence</th>
+                      <th scope="col">Review</th>
+                      <th scope="col">Note</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample pendant</span><span className="dim">sample-pendant</span></td>
+                      <td className="mono">MG-DYO-0001</td>
+                      <td><span className="portal-badge portal-badge--draft">Inferred</span></td>
+                      <td><span className="portal-badge portal-badge--pending">Unreviewed</span></td>
+                      <td>Sample note</td>
+                    </tr>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample ring</span><span className="dim">sample-ring</span></td>
+                      <td className="mono">MG-DYO-0002</td>
+                      <td><span className="portal-badge portal-badge--draft">Inferred</span></td>
+                      <td><span className="portal-badge portal-badge--active">Approved</span></td>
+                      <td>Attributes stay null</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="console-form">
+                <div>
+                  <label className="portal-label" htmlFor="sheet-identity-note">Note or rejection reason</label>
+                  <textarea
+                    id="sheet-identity-note"
+                    className="portal-textarea"
+                    rows={2}
+                    placeholder="A rejection requires a reason."
+                  />
+                </div>
+                <div className="console-form__row">
+                  <span className="portal-btn portal-btn--gold portal-btn--sm">Approve identity</span>
+                  <span className="portal-btn portal-btn--danger portal-btn--sm">Reject identity</span>
+                </div>
+              </div>
+            </section>
+
+            <section className="portal-card portal-card--pad">
+              <header className="portal-card__head">
+                <div>
+                  <h2 className="portal-card__title">Pages</h2>
+                  <p className="portal-card__sub">Draft, review, publish, archive.</p>
+                </div>
+                <span className="portal-btn portal-btn--gold portal-btn--sm">New page</span>
+              </header>
+
+              <div className="portal-table-wrap" role="region" aria-label="Sample CMS pages" tabIndex={0}>
+                <table className="portal-table">
+                  <caption className="visually-hidden">Sample CMS pages</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sticky>Page</th>
+                      <th scope="col">Kind</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" className="num">Version</th>
+                      <th scope="col">Open</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample buying guide</span></td>
+                      <td>Buying guide</td>
+                      <td><span className="portal-badge portal-badge--draft">Draft</span></td>
+                      <td className="num">3</td>
+                      <td><span className="portal-btn portal-btn--ghost portal-btn--sm">Open</span></td>
+                    </tr>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample care page</span></td>
+                      <td>Static</td>
+                      <td><span className="portal-badge portal-badge--active">Published</span></td>
+                      <td className="num">1</td>
+                      <td><span className="portal-btn portal-btn--ghost portal-btn--sm">Open</span></td>
+                    </tr>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample policy page</span></td>
+                      <td>Policy</td>
+                      <td><span className="portal-badge portal-badge--sold">Archived</span></td>
+                      <td className="num">4</td>
+                      <td><span className="portal-btn portal-btn--ghost portal-btn--sm">Open</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="console-form__row">
+                <span className="portal-btn portal-btn--gold">Publish approved revision</span>
+                <span className="portal-btn portal-btn--danger">Archive page</span>
+              </div>
+            </section>
+
+            <section className="portal-card portal-card--pad">
+              <header className="portal-card__head">
+                <div>
+                  <h2 className="portal-card__title">Certificate review</h2>
+                  <p className="portal-card__sub">Anomalies first, then the least confident field.</p>
+                </div>
+                <span className="portal-badge portal-badge--pending">3 awaiting</span>
+              </header>
+
+              <div className="portal-table-wrap" role="region" aria-label="Sample certificate queue" tabIndex={0}>
+                <table className="portal-table">
+                  <caption className="visually-hidden">Sample certificate queue</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sticky>Certificate</th>
+                      <th scope="col">Status</th>
+                      <th scope="col" className="num">Overall</th>
+                      <th scope="col" className="num">Lowest</th>
+                      <th scope="col" className="num">Anomalies</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample laboratory</span><span className="dim">Sample number</span></td>
+                      <td><span className="portal-badge portal-badge--pending">Extracted</span></td>
+                      <td className="num">91%</td>
+                      <td className="num">58%</td>
+                      <td className="num">1 error · 0 warning</td>
+                    </tr>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample laboratory</span><span className="dim">Sample number</span></td>
+                      <td><span className="portal-badge portal-badge--active">Cross-checked</span></td>
+                      <td className="num">96%</td>
+                      <td className="num">93%</td>
+                      <td className="num">0 error · 1 warning</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="console-sheet__caption">Per-field confidence</p>
+              <div className="portal-table-wrap" role="region" aria-label="Sample per-field confidence" tabIndex={0}>
+                <table className="portal-table">
+                  <caption className="visually-hidden">Sample per-field confidence</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Field</th>
+                      <th scope="col">Value</th>
+                      <th scope="col">Confidence</th>
+                      <th scope="col">Band</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="mono">lab_name</td>
+                      <td>Sample laboratory</td>
+                      <td className="num">98%</td>
+                      <td><span className="portal-badge portal-badge--active">High</span></td>
+                    </tr>
+                    <tr>
+                      <td className="mono">weight_ct</td>
+                      <td>1.42</td>
+                      <td className="num">58%</td>
+                      <td><span className="portal-badge portal-badge--pending">Low</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="portal-card portal-card--pad">
+              <header className="portal-card__head">
+                <div>
+                  <h2 className="portal-card__title">Migration</h2>
+                  <p className="portal-card__sub">Batches, counts and their open conflicts.</p>
+                </div>
+                <span className="portal-badge portal-badge--active">Completed</span>
+              </header>
+
+              <div className="portal-table-wrap" role="region" aria-label="Sample import batches" tabIndex={0}>
+                <table className="portal-table">
+                  <caption className="visually-hidden">Sample import batches</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sticky>Batch</th>
+                      <th scope="col" className="num">Accepted</th>
+                      <th scope="col" className="num">Quarantined</th>
+                      <th scope="col" className="num">Conflicts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample batch 01</span><span className="dim">Sample source · 1,024 staged</span></td>
+                      <td className="num">982</td>
+                      <td className="num">11</td>
+                      <td className="num">31 open · 44 total</td>
+                    </tr>
+                    <tr>
+                      <td data-sticky><span className="strong">Sample batch 02</span><span className="dim">Sample source · 2,240 staged</span></td>
+                      <td className="num">2,198</td>
+                      <td className="num">6</td>
+                      <td className="num">12 open · 12 total</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="console-form__row">
+                <span className="portal-btn portal-btn--ghost portal-btn--sm">Open conflicts</span>
               </div>
             </section>
           </div>

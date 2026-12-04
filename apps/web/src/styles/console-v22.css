@@ -1,0 +1,222 @@
+/* =============================================================================
+ * console-v22.css — the governance screens' layer (Phase 7)
+ * =============================================================================
+ * Loaded after console-v21.css by the admin route and the console state sheet.
+ * It adds no chrome: the rail, capsule, frame, ledger, KPI, form, Notice,
+ * EmptyState and skeleton are the Phase 6 recipes. What is here is the handful
+ * of arrangements the four new screens need — a two-sided compare, a detail
+ * fact list, an anomaly list and a form grid — plus the `.mp-state` mapping the
+ * console's EmptyState needs because it does not load `maihan-pages.css`.
+ *
+ * Tokens only: colour, radius, shadow, duration and font size read a custom
+ * property. Layout lengths follow the same px scale console-v21.css uses.
+ * ========================================================================== */
+
+/* ── EmptyState inside the console ──────────────────────────────────────────
+   `EmptyState` renders `.mp-state`; that recipe lives in maihan-pages.css,
+   which the console does not load. This maps the same component onto the
+   console plate, so the 21 existing sites and the new lists read as one. */
+
+.portal-shell .mp-state {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 24px var(--mc-gap);
+  border-radius: var(--mc-r-card);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-paper-deep);
+}
+
+.portal-shell .mp-state__title {
+  margin: 0;
+  font-family: var(--mi-font-display);
+  font-size: var(--mi-fs-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--mc-ink);
+}
+
+.portal-shell .mp-state__body {
+  color: var(--mc-muted);
+  font-size: var(--mi-fs-body);
+  line-height: 1.55;
+}
+
+.portal-shell .mp-state__body p {
+  margin: 0;
+}
+
+.portal-shell .mp-state__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 4px;
+}
+
+/* ── section-level loading ──────────────────────────────────────────────── */
+
+.console-section-skeleton {
+  display: grid;
+  gap: var(--mc-gap);
+}
+
+/* ── detail arrangements ────────────────────────────────────────────────── */
+
+.console-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--mc-gap);
+  margin-block: 12px 4px;
+}
+
+.console-screen .console-subhead {
+  margin: var(--mc-gap) 0 10px;
+  font-size: var(--mi-fs-title);
+}
+
+.console-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--mc-gap);
+  margin-block: var(--mc-gap);
+}
+
+.console-fact {
+  min-width: 0;
+}
+
+.console-fact__value {
+  margin-block-start: 4px;
+  color: var(--mc-ink);
+  font-size: var(--mi-fs-body);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.console-fact__value p {
+  margin: 0;
+}
+
+/* The two sides of one conflict. One column on a phone, two from tablet. */
+.console-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mc-gap);
+  margin-block: var(--mc-gap);
+}
+
+.console-compare__side {
+  min-width: 0;
+  padding: 14px;
+  border-radius: var(--mi-r-sm);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-paper-deep);
+}
+
+.console-value {
+  margin: 6px 0 8px;
+  color: var(--mc-ink);
+  font-size: var(--mi-fs-body);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.console-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.console-link {
+  color: var(--mc-gold-text);
+  font-size: var(--mi-fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  text-underline-offset: 3px;
+}
+
+.console-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ── forms at console density ───────────────────────────────────────────── */
+
+.console-form {
+  display: grid;
+  gap: 14px;
+  margin-block-start: var(--mc-gap);
+}
+
+.console-form__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mc-gap);
+}
+
+.console-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── anomaly list ───────────────────────────────────────────────────────── */
+
+.console-anomalies {
+  display: grid;
+  gap: 0;
+  margin: 0 0 var(--mc-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.console-anomalies__item {
+  padding-block: 14px;
+  border-top: 1px solid var(--mc-line-soft);
+}
+
+.console-anomalies__item:first-child {
+  border-top: 0;
+}
+
+.console-anomalies__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── state sheet: the four new sections, side by side where there is room ── */
+
+.console-sheet__screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mc-gap);
+}
+
+.console-sheet__caption {
+  margin: 14px 0 0;
+  color: var(--mc-muted);
+  font-size: var(--mi-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+}
+
+/* The sheet mirrors full-frame screens, so its sections stay full width at
+   every measured viewport; the half-width grid clipped the widest ledgers. */
+
+@media (min-width: 768px) {
+  .console-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .console-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

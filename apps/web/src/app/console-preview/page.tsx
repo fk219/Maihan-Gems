@@ -11,6 +11,7 @@
 import type { Metadata } from 'next';
 import '../../styles/portal-premium.css';
 import '../../styles/console-v21.css';
+import '../../styles/console-v22.css';
 import { ConsoleStateSheet } from '../../components/mgh/operator/ConsoleStateSheet.js';
 
 export const metadata: Metadata = {
