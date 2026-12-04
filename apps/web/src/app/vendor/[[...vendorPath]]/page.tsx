@@ -15,6 +15,7 @@ import dynamicImport from 'next/dynamic';
 import { redirect } from 'next/navigation';
 import '../../../styles/mgh-applet.css';
 import '../../../styles/portal-premium.css';
+import '../../../styles/console-v21.css';
 import { Toaster } from '../../../components/system/Toaster.js';
 import { getVendorSession } from '../../../lib/vendor-session.js';
 

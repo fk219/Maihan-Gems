@@ -385,6 +385,41 @@ html body {
   resize: vertical;
 }
 
+/* phase6:primitives:start */
+/* Density and shape variants of the same field. The console's table search and
+   inline editors need a shorter control and a left inset for a magnifier; they
+   are the primitive's own geometry, not a second field. */
+.mi-field--sm {
+  min-height: 36px;
+  border-radius: var(--mi-r-sm);
+  font-size: var(--mi-fs-ui);
+}
+
+.mi-field--area {
+  padding: 10px 14px;
+  min-height: 92px;
+  resize: vertical;
+}
+
+.mi-field--search {
+  padding-left: 40px;
+}
+
+.mi-field--mono {
+  letter-spacing: 0.12em;
+}
+
+.mi-checkbox {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 12px;
+  margin: -12px;
+  accent-color: var(--mi-gold-deep);
+  cursor: pointer;
+}
+/* phase6:primitives:end */
+
 .mi-field::placeholder,
 .portal-input::placeholder,
 .portal-textarea::placeholder {

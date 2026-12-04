@@ -1,0 +1,1235 @@
+/* =============================================================================
+ * console-v21.css â€” the console chrome, table, KPI and form layer (Phase 6)
+ * =============================================================================
+ * Loaded by the admin and vendor routes AFTER portal-premium.css, so it is the
+ * last word on the mounted consoles (AdminConsoleApp, VendorPortalApp). No
+ * component logic, data call or authorisation gate is touched here; every rule
+ * is presentation.
+ *
+ * The shell is the storefront's grammar, in operator density:
+ *
+ *   .portal-sidebar    22 px navy capsule, gold hairline, 44 px rows, ink pill
+ *   .portal-top        56 / 64 px sticky capsule, blur, gold crown line
+ *   .portal-section    the content frame: 1280 max, 20/32/48 gutters,
+ *                      48/64/96 vertical rhythm (the PageShell scale)
+ *   .portal-table      one ledger: 8.5 px heads, gold rule, 12 px cells,
+ *                      4% gold row hover with a 2 px inset
+ *   .portal-stat       one KPI: 8.5 px label, Montserrat figure, one note
+ *
+ * Tokens only. The four paper values the storefront page theme owns are
+ * restated once in the token block because the console does not load
+ * maihan-pages.css, and a console token is the narrower dependency.
+ * ========================================================================== */
+
+.portal-shell {
+  /* â”€â”€ paper ramp (the storefront's, restated for the console) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  --mc-paper: #fbf8f2;
+  --mc-paper-deep: #f6f1e6;
+  --mc-plate: #fffdf8;
+  --mc-ink: #0d1b2a;
+  --mc-muted: #526071;
+  --mc-faint: #626d7a;
+  --mc-gold-text: #8b6914;
+  --mc-line: rgba(13, 27, 42, 0.13);
+  --mc-line-soft: rgba(13, 27, 42, 0.07);
+  --mc-line-strong: color-mix(in srgb, var(--mc-ink) 46%, transparent);
+  --mc-on-ink: #fffdf8;
+  --mc-rail-hover: rgba(255, 255, 255, 0.06);
+  --mc-focus: #6f5310;
+
+  /* â”€â”€ the one interaction wash â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  --mc-table-hover-plate: color-mix(in srgb, var(--mi-gold) 4%, var(--mc-plate));
+
+  /* â”€â”€ geometry â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  --mc-shell-max: 1280px;
+  --mc-gutter: 20px;
+  --mc-gap: 16px;
+  --mc-block: 48px;
+  --mc-top-h: 56px;
+  --mc-row-h: 44px;
+  --mc-fs-cell: 12px;
+  --mc-fs-brand: 17px;
+  --mc-r-card: 20px;
+  --mc-r-chrome: var(--mi-r-sidebar);
+
+  /* â”€â”€ the crown line + capsule lift â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  --mc-crown: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--mi-gold-line-strong) 18%,
+    var(--mi-gold-line-strong) 82%,
+    transparent 100%
+  );
+  --mc-shadow-chrome: 0 1px 0 color-mix(in srgb, var(--mi-gold) 26%, transparent),
+    0 18px 40px -32px rgba(13, 27, 42, 0.45);
+  --mc-shadow-plate: 0 1px 2px rgba(13, 27, 42, 0.04),
+    0 18px 40px -34px rgba(139, 105, 20, 0.4);
+  --mc-shadow-plate-hover: 0 2px 4px rgba(13, 27, 42, 0.05),
+    0 26px 48px -34px rgba(139, 105, 20, 0.46);
+  --mc-shadow-ink-pill: inset 0 0 0 1px var(--mi-gold-line),
+    0 10px 20px -16px rgba(0, 0, 0, 0.8);
+
+  /* mgh-applet.css paints the global ring. On paper the decorative gold is
+     2.1:1; the dark gold ink is 7.07:1 and is the ring the storefront uses. */
+  --focus-ring-ink: var(--mc-focus);
+
+  background-color: var(--mc-paper);
+  background-image:
+    radial-gradient(60% 26% at 50% 0%, color-mix(in srgb, var(--mi-gold) 8%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, var(--mc-plate) 0%, var(--mc-paper) 42%, var(--mc-paper-deep) 100%);
+  color: var(--mc-ink);
+}
+
+.portal-shell[data-portal-theme="dark"] {
+  --mc-paper: #08121e;
+  --mc-paper-deep: #0a1320;
+  --mc-plate: #0b1626;
+  --mc-ink: #f1f5f9;
+  --mc-muted: #94a3b8;
+  --mc-faint: #94a3b8;
+  --mc-gold-text: #e8c96a;
+  --mc-line: rgba(226, 232, 240, 0.14);
+  --mc-line-soft: rgba(226, 232, 240, 0.08);
+  --mc-line-strong: color-mix(in srgb, var(--mc-ink) 42%, transparent);
+  --mc-on-ink: #f1f5f9;
+  --mc-table-hover-plate: color-mix(in srgb, var(--mi-gold) 6%, var(--mc-plate));
+  --mc-shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.35), 0 20px 44px -34px rgba(0, 0, 0, 0.7);
+  --mc-shadow-plate-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 28px 52px -34px rgba(0, 0, 0, 0.75);
+}
+
+/* The gutter and block scale are the storefront PageShell's (maihan-pages). */
+@media (min-width: 768px) {
+  .portal-shell {
+    --mc-gutter: 32px;
+    --mc-gap: 20px;
+    --mc-block: 64px;
+    --mc-top-h: 64px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-shell {
+    --mc-gutter: 48px;
+    --mc-gap: 24px;
+    --mc-block: 96px;
+  }
+}
+
+/* â”€â”€ the skip link â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   First tab stop in both consoles. Hidden until it takes focus, then a gold
+   capsule on the paper stage. */
+
+.portal-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: var(--mi-r-pill);
+  border: 1px solid var(--mi-gold-line-strong);
+  background: var(--mc-plate);
+  color: var(--mc-ink);
+  font-family: var(--mi-font-sans);
+  font-size: var(--mi-fs-meta);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: var(--mi-shadow-capsule-light);
+  transform: translateY(calc(-100% - 24px));
+  transition: transform var(--dur-160) var(--ease-silk);
+}
+
+.portal-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* â”€â”€ the rail â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   22 px navy capsule. One gold hairline around it and one crown line on the
+   top edge. The active destination is an ink pill, not a gold block: gold is
+   material here (a rule, a mark), never a row of navigation. */
+
+.portal-sidebar {
+  width: 248px;
+  padding: 14px 12px;
+  border-radius: var(--mc-r-chrome);
+  border: 1px solid color-mix(in srgb, var(--mi-gold) 22%, transparent);
+  background: var(--mi-navy-deep);
+  box-shadow: var(--mi-shadow-sidebar-panel);
+  position: sticky;
+  top: 12px;
+}
+
+.portal-sidebar::before {
+  background: var(--mc-crown);
+  opacity: 0.9;
+}
+
+.portal-brand {
+  padding: 2px 4px 14px;
+}
+
+.portal-brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--mi-r-sm);
+  background-color: var(--mi-gold-deep);
+  background-image: var(--mi-gold-cta);
+  color: var(--mc-on-ink);
+  box-shadow: var(--mi-shadow-gold-sm);
+}
+
+.portal-brand__name {
+  font-family: var(--mi-font-display);
+  font-size: var(--mc-fs-brand);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.portal-brand__eyebrow {
+  font-size: var(--mi-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  color: var(--mi-gold-soft);
+}
+
+.portal-brand__collapse {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--mi-r-xs);
+  border-color: color-mix(in srgb, var(--mi-gold) 24%, transparent);
+  color: var(--mi-gold-soft);
+}
+
+.portal-nav__head {
+  padding: 10px 12px 6px;
+  font-size: var(--mi-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  color: color-mix(in srgb, var(--mc-on-ink) 64%, transparent);
+}
+
+.portal-nav__head:not(:first-child) {
+  margin-top: 10px;
+}
+
+.portal-nav__item {
+  min-height: var(--mc-row-h);
+  padding: 0 14px;
+  margin-bottom: 2px;
+  border-radius: var(--mi-r-pill);
+  font-size: var(--mi-fs-body);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--mc-on-ink) 62%, transparent);
+  transition:
+    background-color var(--dur-160) var(--ease-silk),
+    color var(--dur-160) var(--ease-silk),
+    box-shadow var(--dur-160) var(--ease-silk);
+}
+
+.portal-nav__item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.portal-nav__item:hover {
+  background: var(--mc-rail-hover);
+  color: var(--mc-on-ink);
+}
+
+/* The ink pill: the rail's own ink, one gold hairline, gold-soft icon. */
+.portal-nav__item.is-active {
+  background: var(--mi-navy);
+  background-image: none;
+  color: var(--mc-on-ink);
+  box-shadow: var(--mc-shadow-ink-pill);
+}
+
+.portal-nav__item.is-active svg {
+  color: var(--mi-gold-soft);
+}
+
+.portal-nav__item.is-active .portal-nav__count {
+  background: color-mix(in srgb, var(--mi-gold) 22%, transparent);
+  color: var(--mi-gold-soft);
+}
+
+.portal-nav__count {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: var(--mi-r-pill);
+  background: var(--mc-rail-hover);
+  color: var(--mc-on-ink);
+  font-size: var(--mi-fs-label);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.portal-nav__count--warn {
+  background: color-mix(in srgb, var(--mi-warning) 26%, transparent);
+  color: var(--mi-gold-soft);
+}
+
+.portal-sidebar__footer {
+  border-top-color: color-mix(in srgb, var(--mi-gold) 18%, transparent);
+}
+
+.portal-sidebar__me {
+  min-height: var(--mc-row-h);
+  border-radius: var(--mi-r-input);
+  padding: 6px 8px;
+}
+
+.portal-avatar {
+  background: color-mix(in srgb, var(--mi-gold) 18%, transparent);
+  color: var(--mi-gold-soft);
+  font-family: var(--mi-font-display);
+}
+
+.portal-user__item {
+  min-height: var(--mc-row-h);
+}
+
+/* â”€â”€ the capsule header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   56 px on a phone, 64 px from 768. Blurred paper, one hairline, one gold
+   crown line. Its content sits on the same gutters as the frame below it. */
+
+.portal-main {
+  gap: 0;
+}
+
+.portal-top {
+  position: sticky;
+  top: 12px;
+  z-index: 30;
+  height: var(--mc-top-h);
+  min-height: var(--mc-top-h);
+  width: 100%;
+  max-width: var(--mc-shell-max);
+  margin-inline: auto;
+  padding: 0 var(--mc-gutter);
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mi-r-pill);
+  background: color-mix(in srgb, var(--mc-plate) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: var(--mc-shadow-chrome);
+  flex-wrap: nowrap;
+}
+
+.portal-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--mc-crown);
+  opacity: 0.9;
+}
+
+.portal-top__where {
+  font-size: var(--mi-fs-ui);
+  color: var(--mc-muted);
+}
+
+.portal-top__where b {
+  font-family: var(--mi-font-display);
+  font-weight: 600;
+  color: var(--mc-ink);
+}
+
+.portal-top__search {
+  min-height: 40px;
+  border-radius: var(--mi-r-pill);
+  border-color: var(--mc-line);
+  background: var(--mc-plate);
+  color: var(--mc-faint);
+  box-shadow: none;
+}
+
+.portal-top__search:hover {
+  border-color: var(--mc-line-strong);
+}
+
+.portal-top__kbd {
+  border-radius: var(--mi-r-xs);
+  background: var(--mc-paper-deep);
+  color: var(--mc-muted);
+  font-family: var(--mi-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.portal-chip {
+  min-height: 36px;
+  border-radius: var(--mi-r-pill);
+  border-color: var(--mc-line);
+  background: var(--mc-plate);
+  color: var(--mc-muted);
+  font-size: var(--mi-fs-label);
+  letter-spacing: var(--mi-track-label);
+}
+
+.portal-chip--live {
+  border-color: var(--mi-gold-line);
+  background: var(--mi-gold-wash-08);
+  color: var(--mc-gold-text);
+}
+
+.portal-live-dot {
+  background: var(--mi-positive);
+  box-shadow: none;
+}
+
+.portal-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--mi-r-pill);
+  border-color: var(--mc-line);
+  background: var(--mc-plate);
+  color: var(--mc-ink);
+}
+
+.portal-icon-btn:hover {
+  border-color: var(--mc-line-strong);
+  background: var(--mc-plate);
+}
+
+.portal-menu-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--mi-r-pill);
+}
+
+/* â”€â”€ the content frame â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   The storefront's 1280 / 20-32-48 / 48-64-96, applied to the console. */
+
+.portal-section {
+  width: 100%;
+  max-width: var(--mc-shell-max);
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: var(--mc-gutter);
+  padding-block: var(--mc-block) calc(var(--mc-block) / 2);
+  gap: 0;
+}
+
+.portal-section > * {
+  min-width: 0;
+}
+
+.portal-section > :not(script) + :not(script) {
+  margin-block-start: var(--mc-block);
+}
+
+/* A control row belongs to the block beneath it, not to the page rhythm. */
+.portal-section > .portal-inline + :not(script) {
+  margin-block-start: var(--mc-gap);
+}
+
+.portal-section > :first-child {
+  margin-block-start: 0;
+}
+
+.portal-greeting {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.portal-greeting__title {
+  font-family: var(--mi-font-display);
+  font-size: var(--mi-fs-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mc-ink);
+}
+
+.portal-greeting__sub,
+.portal-page-sub {
+  font-size: var(--mi-fs-body);
+  color: var(--mc-muted);
+}
+
+.portal-page-title {
+  font-family: var(--mi-font-display);
+  font-size: var(--mi-fs-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--mc-ink);
+}
+
+.portal-kicker {
+  font-size: var(--mi-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  color: var(--mc-gold-text);
+}
+
+.portal-foot {
+  max-width: var(--mc-shell-max);
+  margin-inline: auto;
+  padding: 0 var(--mc-gutter) var(--mc-block);
+  font-size: var(--mi-fs-meta);
+  color: var(--mc-faint);
+}
+
+.portal-foot b {
+  color: var(--mc-muted);
+}
+
+/* â”€â”€ plates â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   The storefront card's 20 px tray and top hairline, in console density. */
+
+.portal-card {
+  border-radius: var(--mc-r-card);
+  border-color: var(--mc-line);
+  background: var(--mc-plate);
+  box-shadow: var(--mc-shadow-plate);
+}
+
+.portal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--mc-crown);
+  opacity: 0.5;
+}
+
+.portal-card__title {
+  font-family: var(--mi-font-display);
+  font-size: var(--mi-fs-title);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--mc-ink);
+}
+
+.portal-card__sub {
+  font-size: var(--mi-fs-meta);
+  color: var(--mc-muted);
+}
+
+.portal-card__actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.portal-grid--stats,
+.portal-grid--top,
+.portal-grid--mid,
+.portal-grid--bottom {
+  gap: var(--mc-gap);
+}
+
+/* The overview's quick tiles were four pastel fills. One plate, one rule. */
+.portal-tiles {
+  gap: var(--mc-gap);
+}
+
+.portal-tile,
+.portal-tile--gold,
+.portal-tile--butter,
+.portal-tile--sky,
+.portal-tile--mint {
+  border-radius: var(--mc-r-card);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-plate);
+  box-shadow: var(--mc-shadow-plate);
+  color: var(--mc-ink);
+}
+
+.portal-tile:hover {
+  transform: none;
+  border-color: var(--mi-gold-line);
+  box-shadow: var(--mc-shadow-plate-hover);
+}
+
+.portal-tile__icon {
+  border-radius: var(--mi-r-sm);
+  background: var(--mi-gold-wash-08);
+  color: var(--mc-gold-text);
+}
+
+.portal-tile__title {
+  font-size: var(--mi-fs-label);
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  color: var(--mc-muted);
+}
+
+.portal-tile__value {
+  font-family: var(--mi-font-display);
+  font-size: var(--mi-fs-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mc-ink);
+}
+
+.portal-tile__sub {
+  color: var(--mc-muted);
+}
+
+/* â”€â”€ the KPI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   One style: 8.5 px tracked label, Montserrat figure with tabular lining
+   numerals, one delta note. The `.mi-kpi` primitive and the console's
+   `.portal-stat` / `.portal-kpi` read the same declarations. */
+
+.portal-stat,
+.portal-kpi,
+.mi-kpi {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.portal-stat__label,
+.portal-kpi__label,
+.mi-kpi__label {
+  font-family: var(--mi-font-sans);
+  font-size: var(--mi-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  color: var(--mc-muted);
+}
+
+.portal-stat__value,
+.portal-kpi__value,
+.mi-kpi__value {
+  font-family: var(--mi-font-display);
+  font-size: var(--mi-fs-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--mc-ink);
+}
+
+.portal-stat__meta,
+.portal-kpi__meta,
+.mi-kpi__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--mi-fs-meta);
+  color: var(--mc-muted);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.portal-stat {
+  padding: 18px;
+}
+
+.mi-kpi__delta--up {
+  color: var(--mi-positive);
+}
+
+.mi-kpi__delta--down {
+  color: var(--mi-negative);
+}
+
+/* â”€â”€ the ledger table â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   8.5 px uppercase heads over one gold hairline, 12 px tabular cells,
+   numbers right, a 4% gold row hover with a 2 px inset. */
+
+.portal-table-wrap {
+  border-radius: var(--mc-r-card);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-plate);
+  box-shadow: var(--mc-shadow-plate);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mi-font-sans);
+  font-size: var(--mc-fs-cell);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.portal-table thead th {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--mi-gold-line);
+  background: var(--mc-plate);
+  color: var(--mc-muted);
+  font-size: var(--mi-fs-label);
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.portal-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--mc-line-soft);
+  color: var(--mc-muted);
+  font-size: var(--mc-fs-cell);
+  vertical-align: middle;
+}
+
+.portal-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.portal-table tbody tr {
+  transition: background-color var(--dur-160) var(--ease-silk);
+}
+
+.portal-table tbody tr:hover {
+  background: var(--mc-table-hover-plate);
+}
+
+.portal-table tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 var(--mi-gold);
+}
+
+.portal-table tbody tr:hover td[data-sticky] {
+  background: var(--mc-table-hover-plate);
+}
+
+.portal-table .num,
+.portal-table [data-num] {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.portal-table .strong {
+  color: var(--mc-ink);
+  font-weight: 700;
+}
+
+.portal-table .mono {
+  font-family: var(--mi-font-sans);
+  font-size: var(--mi-fs-meta);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--mc-gold-text);
+}
+
+.portal-table .dim {
+  display: block;
+  font-size: var(--mi-fs-meta);
+  color: var(--mc-faint);
+}
+
+.portal-table .portal-input--sm,
+.portal-table .mi-field--sm {
+  text-align: right;
+  font-size: var(--mi-fs-ui);
+}
+
+/* â”€â”€ forms: the shared primitives' recipe â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.portal-input,
+.portal-select,
+.portal-textarea,
+.portal-shell .mi-field {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--mc-line-strong);
+  border-radius: var(--mi-r-input);
+  background: var(--mc-plate);
+  color: var(--mc-ink);
+  font-family: var(--mi-font-sans);
+  font-size: var(--mi-fs-body);
+  font-variant-numeric: tabular-nums lining-nums;
+  transition:
+    border-color var(--dur-160) var(--ease-silk),
+    box-shadow var(--dur-160) var(--ease-silk);
+}
+
+.portal-textarea,
+.portal-shell .mi-field--area {
+  padding: 10px 14px;
+  min-height: 92px;
+  resize: vertical;
+}
+
+.portal-input::placeholder,
+.portal-textarea::placeholder,
+.portal-shell .mi-field::placeholder {
+  color: var(--mc-faint);
+}
+
+.portal-input:hover,
+.portal-select:hover,
+.portal-textarea:hover,
+.portal-shell .mi-field:hover {
+  border-color: var(--mi-gold-line-strong);
+}
+
+.portal-input:focus,
+.portal-select:focus,
+.portal-textarea:focus,
+.portal-shell .mi-field:focus {
+  outline: none;
+  border-color: var(--mi-gold-deep);
+  box-shadow: 0 0 0 3px var(--mi-gold-ring);
+}
+
+.portal-input--sm,
+.portal-select--sm,
+.portal-shell .mi-field--sm {
+  min-height: 36px;
+  border-radius: var(--mi-r-sm);
+  font-size: var(--mi-fs-ui);
+}
+
+.portal-input--search,
+.portal-shell .mi-field--search {
+  padding-left: 40px;
+}
+
+.portal-input--mono,
+.portal-shell .mi-field--mono {
+  letter-spacing: 0.12em;
+}
+
+.portal-label,
+.portal-shell .mi-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mi-font-sans);
+  font-size: var(--mi-fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+  color: var(--mc-muted);
+}
+
+.portal-checkbox {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 12px;
+  margin: -12px;
+  accent-color: var(--mi-gold-deep);
+}
+
+.portal-notice,
+.portal-shell .mi-notice {
+  border-radius: var(--mi-r-xs);
+  border-color: var(--mc-line);
+  font-size: var(--mi-fs-body);
+}
+
+.portal-notice--good {
+  background: var(--mi-positive-soft);
+}
+
+/* The segmented control: one ink pill on paper, not a second card system. */
+.portal-seg {
+  border-radius: var(--mi-r-pill);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-paper-deep);
+  padding: 3px;
+}
+
+.portal-seg__item {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--mi-r-pill);
+  font-size: var(--mi-fs-meta);
+  font-weight: 700;
+  color: var(--mc-muted);
+}
+
+.portal-seg__item.is-active {
+  background: var(--mc-plate);
+  color: var(--mc-ink);
+  box-shadow: var(--mi-shadow-capsule-light);
+}
+
+/* â”€â”€ status: a chip with a label, never a lone colour â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.portal-badge {
+  padding: 4px 9px;
+  border-radius: var(--mi-r-pill);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-plate);
+  color: var(--mc-muted);
+  font-size: var(--mi-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+}
+
+.portal-badge--active {
+  background: color-mix(in srgb, var(--mi-positive) 12%, var(--mc-plate));
+  border-color: color-mix(in srgb, var(--mi-positive) 30%, transparent);
+  color: color-mix(in srgb, var(--mi-positive) 62%, var(--mc-ink));
+}
+
+.portal-badge--pending {
+  background: color-mix(in srgb, var(--mi-warning) 14%, var(--mc-plate));
+  border-color: color-mix(in srgb, var(--mi-warning) 32%, transparent);
+  color: color-mix(in srgb, var(--mi-warning) 58%, var(--mc-ink));
+}
+
+.portal-badge--sold {
+  background: color-mix(in srgb, var(--mi-info) 12%, var(--mc-plate));
+  border-color: color-mix(in srgb, var(--mi-info) 30%, transparent);
+  color: color-mix(in srgb, var(--mi-info) 55%, var(--mc-ink));
+}
+
+.portal-badge--rejected {
+  background: color-mix(in srgb, var(--mi-negative) 12%, var(--mc-plate));
+  border-color: color-mix(in srgb, var(--mi-negative) 30%, transparent);
+  color: color-mix(in srgb, var(--mi-negative) 68%, var(--mc-ink));
+}
+
+.portal-badge--draft {
+  background: var(--mc-paper-deep);
+  border-color: var(--mc-line);
+  color: var(--mc-muted);
+}
+
+/* The timeline's status text was hidden on a phone, leaving a colour-only dot.
+   It now stays, at meta size, in every viewport. */
+.portal-tl__status {
+  display: inline-flex;
+  font-size: var(--mi-fs-label);
+  letter-spacing: var(--mi-track-label);
+  text-transform: uppercase;
+}
+
+.portal-tl__status.is-good,
+.portal-aged__pill.is-fresh {
+  color: color-mix(in srgb, var(--mi-positive) 62%, var(--mc-ink));
+}
+
+.portal-tl__status.is-late,
+.portal-aged__pill.is-aged {
+  color: color-mix(in srgb, var(--mi-negative) 68%, var(--mc-ink));
+}
+
+.portal-tl__status.is-pending,
+.portal-aged__pill.is-slow {
+  color: color-mix(in srgb, var(--mi-warning) 58%, var(--mc-ink));
+}
+
+/* â”€â”€ empty states: the one shared recipe (mp-state), under the console name â”€ */
+
+.portal-empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 28px var(--mc-gap);
+  border-radius: var(--mc-r-card);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-paper-deep);
+}
+
+.portal-empty__mark {
+  display: none;
+}
+
+.portal-empty__title {
+  margin: 0;
+  font-family: var(--mi-font-display);
+  font-size: var(--mi-fs-title);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--mc-ink);
+}
+
+.portal-empty__sub {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--mi-fs-body);
+  color: var(--mc-muted);
+}
+
+/* â”€â”€ the loading shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   The skeleton reserves the real chrome: the rail, the capsule, the section
+   head, the KPI row and the table row height. Nothing shifts when it lands. */
+
+.portal-skeleton .portal-section > * + * {
+  margin-block-start: var(--mc-block);
+}
+
+.portal-skeleton__head {
+  display: grid;
+  gap: 10px;
+}
+
+.portal-skeleton__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mc-gap);
+}
+
+.portal-skeleton__table {
+  display: grid;
+  gap: 1px;
+  border-radius: var(--mc-r-card);
+  border: 1px solid var(--mc-line);
+  background: var(--mc-plate);
+  padding: 14px;
+}
+
+.portal-skeleton__row {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 0.8fr;
+  gap: var(--mc-gap);
+  align-items: center;
+  min-height: var(--mc-row-h);
+}
+
+.portal-skeleton__nav {
+  display: grid;
+  gap: 6px;
+}
+
+/* â”€â”€ overlays â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.portal-palette,
+.portal-notifications__panel,
+.portal-user__panel {
+  border-radius: var(--mi-r-dialog);
+  border-color: var(--mc-line);
+  background: var(--mc-plate);
+  box-shadow: var(--mi-shadow-dialog);
+}
+
+.portal-palette__item {
+  min-height: var(--mc-row-h);
+  border-radius: var(--mi-r-sm);
+}
+
+.portal-palette__item:hover,
+.portal-palette__item.is-active {
+  background: var(--mc-table-hover-plate);
+  box-shadow: inset 2px 0 0 var(--mi-gold);
+}
+
+/* â”€â”€ the drawer and the narrow table â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+@media (max-width: 900px) {
+  .portal-shell {
+    padding: 10px;
+  }
+
+  .portal-sidebar {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    bottom: 10px;
+    height: auto;
+    border-radius: var(--mc-r-chrome);
+  }
+
+  .portal-top {
+    top: 8px;
+  }
+
+  /* The search keeps its trigger and loses its label, so the capsule stays
+     56 px instead of wrapping to two rows. */
+  .portal-top__search {
+    flex: 0 0 auto;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .portal-top__search span,
+  .portal-top__search kbd {
+    display: none;
+  }
+
+  .portal-chip:not(.portal-chip--live) {
+    display: none;
+  }
+
+  .portal-top__where {
+    display: flex;
+  }
+
+  .portal-table :is(th, td)[data-sticky] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--mc-plate);
+  }
+
+  .portal-table thead th[data-sticky] {
+    z-index: 2;
+  }
+
+  .portal-table tbody tr:hover td[data-sticky] {
+    background: var(--mc-table-hover-plate);
+  }
+}
+
+@media (max-width: 640px) {
+  /* The menu, the palette trigger, notifications and the one action fit a
+     320 px capsule. The crumb is the first thing to go; the drawer carries the
+     current destination anyway. */
+  .portal-top__where {
+    display: none;
+  }
+
+  .portal-chip--live {
+    display: none;
+  }
+
+  /* The header keeps four targets at 320: menu, palette, notifications and
+     the one action. The theme switch lives in the user menu on a phone; the
+     action becomes its icon, with the accessible name supplied in markup. */
+  .portal-top__tools > .portal-icon-btn {
+    display: none;
+  }
+
+  .portal-top__tools > .portal-btn {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .portal-top__tools > .portal-btn > span {
+    display: none;
+  }
+
+  .portal-skeleton__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portal-skeleton__row {
+    grid-template-columns: 1fr 0.6fr;
+  }
+
+  .portal-skeleton__row > :nth-child(n + 3) {
+    display: none;
+  }
+
+  .portal-empty {
+    padding: 22px var(--mc-gap);
+  }
+}
+
+/* â”€â”€ reduced motion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-sidebar,
+  .portal-table tbody tr,
+  .portal-nav__item {
+    transition-duration: 0.01ms;
+  }
+
+  .portal-tile:hover {
+    transform: none;
+  }
+}
+
+/* =============================================================================
+ * THE STATE SHEET
+ * The noindex route the console chrome is measured on. It is markup built from
+ * the same classes the mounted consoles use, so what axe reads here is the
+ * shell, the KPI row, the ledger and the form recipe, not a second theme.
+ * ========================================================================== */
+
+.portal-shell .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.console-sheet {
+  --mc-form-gap: 12px;
+  min-height: 100vh;
+}
+
+.console-sheet__icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--mi-r-xs);
+  opacity: 0.7;
+}
+
+.console-sheet__search-icon {
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: var(--mi-r-pill);
+}
+
+.console-sheet__scrim {
+  display: none;
+}
+
+.console-sheet__filters {
+  align-items: center;
+}
+
+.console-sheet__field {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.console-sheet__field .portal-input {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.console-sheet__field .console-sheet__search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mc-faint);
+}
+
+.console-sheet__select {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.console-sheet__form {
+  display: grid;
+  gap: var(--mc-form-gap);
+}
+
+.console-sheet .portal-inline {
+  flex-wrap: wrap;
+}
+
+.console-sheet__bones {
+  display: grid;
+  gap: 8px;
+  margin-block-start: var(--mc-gap);
+}
+
+.console-sheet__bone {
+  height: var(--mc-row-h);
+  border-radius: var(--mi-r-xs);
+  background: var(--mi-skeleton-base);
+}
+
+.console-sheet__notice {
+  margin: 0;
+  font-size: var(--mi-fs-meta);
+  color: var(--mc-faint);
+}
+

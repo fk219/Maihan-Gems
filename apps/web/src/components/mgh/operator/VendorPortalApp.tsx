@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MediaImage } from '@/components/mgh/ui/MediaImage';
 import type { LucideIcon } from 'lucide-react';
 import {
@@ -9,6 +9,8 @@ import {
   LogOut, Menu, MoreVertical, PanelLeftClose, Moon, Package, PackageSearch, Plus, PlusCircle, Search,
   Settings, Sun, Trash2, TrendingDown, TrendingUp, XCircle,
 } from 'lucide-react';
+import { EmptyState } from '../../system/EmptyState.js';
+import { ConsoleSkeleton } from './ConsoleSkeleton.js';
 
 const badgeClass = (status: string) => {
   if (['ACTIVE', 'APPROVED'].includes(status)) return 'portal-badge portal-badge--active';
@@ -201,7 +203,7 @@ const greeting = () => {
 };
 
 const formatClock = (date: Date) =>
-  `${date.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' })} · ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+  `${date.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' })} Â· ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
 
 const formatDay = (date: Date) =>
   date.toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -243,6 +245,7 @@ export default function VendorPortalApp() {
   const [issuedApiKey, setIssuedApiKey] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -318,6 +321,20 @@ export default function VendorPortalApp() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // The drawer closes on Escape and returns focus to the control that opened
+  // it. The palette effect above closes every overlay; this adds the focus
+  // return, which only the drawer needs.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   const login = async (event: React.FormEvent) => {
     event.preventDefault(); setError(''); setBusy(true);
     const response = await fetch('/api/fresh-vendor-password/login', {
@@ -368,7 +385,7 @@ export default function VendorPortalApp() {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ token: resetToken.trim(), password: resetPassword }),
     });
-    if (response.ok) { setResetPassword(''); setAuthMode('login'); setNotice('Password updated — sign in.'); }
+    if (response.ok) { setResetPassword(''); setAuthMode('login'); setNotice('Password updated â€” sign in.'); }
     else {
       const data = (await response.json().catch(() => ({}))) as { error?: string };
       setError(data.error ?? 'Reset failed');
@@ -434,7 +451,7 @@ export default function VendorPortalApp() {
     if (response.ok) {
       const data = (await response.json()) as { apiKey: string };
       setIssuedApiKey(data.apiKey);
-      setNotice('API key rotated — store it now, it is shown once.');
+      setNotice('API key rotated â€” store it now, it is shown once.');
     } else {
       const data = (await response.json().catch(() => ({}))) as { error?: string };
       setError(data.error ?? 'Could not rotate the key');
@@ -639,7 +656,7 @@ export default function VendorPortalApp() {
       entries.push({
         id: `sub-${submission.id}`, group: 'Submissions',
         label: String(submission.payload?.['variety'] ?? submission.payload?.['jewellery_type'] ?? `Submission #${submission.id}`),
-        hint: `${statusLabel(submission.status)} · ${submission.resulting_ref ?? `#${submission.id}`}`,
+        hint: `${statusLabel(submission.status)} Â· ${submission.resulting_ref ?? `#${submission.id}`}`,
         icon: ClipboardCheck,
         run: () => { setTab('submissions'); setSubTab('all'); setMenuOpen(false); },
       });
@@ -647,7 +664,7 @@ export default function VendorPortalApp() {
     for (const item of inventory.slice(0, 6)) {
       entries.push({
         id: `inv-${item.ref}`, group: 'Inventory', label: item.name,
-        hint: `${item.ref} · ${item.variety}`, icon: Gem,
+        hint: `${item.ref} Â· ${item.variety}`, icon: Gem,
         run: () => { setTab('inventory'); setInvFilter(item.ref); setMenuOpen(false); },
       });
     }
@@ -658,7 +675,9 @@ export default function VendorPortalApp() {
     .filter((entry) => `${entry.group} ${entry.label} ${entry.hint ?? ''}`.toLowerCase().includes(paletteQuery.trim().toLowerCase()))
     .slice(0, 14);
 
-  if (authed === null) return <div className="portal-shell" />;
+  if (authed === null) {
+    return <ConsoleSkeleton eyebrow="Partners" label="Loading the vendor portal" items={6} />;
+  }
 
   if (!authed) {
     return (
@@ -737,7 +756,7 @@ export default function VendorPortalApp() {
 
             <button type="submit" disabled={busy} className="portal-btn portal-btn--gold w-full">
               {busy
-                ? 'Working…'
+                ? 'Workingâ€¦'
                 : authMode === 'login' ? 'Enter the atelier'
                 : authMode === 'setup' ? 'Set password & enter'
                 : authMode === 'forgot' ? 'Send reset token'
@@ -768,9 +787,10 @@ export default function VendorPortalApp() {
 
   return (
     <div className="portal-shell" data-portal-theme={theme}>
+      <a className="portal-skip" href="#portal-content">Skip to console content</a>
       {menuOpen ? <button type="button" className="portal-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} /> : null}
 
-      <aside className={`portal-sidebar ${collapsed ? 'is-collapsed' : ''} ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
+      <aside id="portal-nav" className={`portal-sidebar ${collapsed ? 'is-collapsed' : ''} ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         <div className="portal-brand">
           <button type="button" className="portal-brand__logo" onClick={() => setTab('overview')}>
             <span className="portal-brand__mark"><Gem /></span>
@@ -801,6 +821,8 @@ export default function VendorPortalApp() {
                     key={item.id}
                     type="button"
                     className={`portal-nav__item ${tab === item.id ? 'is-active' : ''}`}
+                    aria-current={tab === item.id ? 'page' : undefined}
+                    aria-label={item.label}
                     onClick={() => { setTab(item.id); setMenuOpen(false); }}
                   >
                     <item.icon />
@@ -839,10 +861,10 @@ export default function VendorPortalApp() {
         </div>
       </aside>
 
-      <main className="portal-main">
+      <main className="portal-main" id="portal-content" tabIndex={-1}>
         <header className="portal-top">
           <div className="portal-top__left">
-            <button type="button" className="portal-menu-btn" aria-label="Open navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+            <button type="button" ref={menuButtonRef} className="portal-menu-btn" aria-label="Open navigation" aria-expanded={menuOpen} aria-controls="portal-nav" onClick={() => setMenuOpen(true)}>
               <Menu />
             </button>
             <div className="portal-top__where">
@@ -854,8 +876,8 @@ export default function VendorPortalApp() {
 
           <button type="button" className="portal-top__search" onClick={() => { setPaletteQuery(''); setPaletteOpen(true); }}>
             <Search />
-            <span>Search inventory, submissions…</span>
-            <kbd className="portal-top__kbd">⌘K</kbd>
+            <span>Search inventory, submissionsâ€¦</span>
+            <kbd className="portal-top__kbd">âŒ˜K</kbd>
           </button>
 
           <div className="portal-top__tools">
@@ -907,7 +929,7 @@ export default function VendorPortalApp() {
             >
               {theme === 'light' ? <Moon /> : <Sun />}
             </button>
-            <button type="button" className="portal-btn portal-btn--gold" onClick={() => setTab('new')}>
+            <button type="button" className="portal-btn portal-btn--gold" aria-label="Add product" onClick={() => setTab('new')}>
               <Plus />
               <span>New</span>
             </button>
@@ -920,7 +942,7 @@ export default function VendorPortalApp() {
               <div>
                 <h1 className="portal-greeting__title">{greeting()}, {vendorName || 'Partner'}</h1>
                 <p className="portal-greeting__sub">
-                  {formatDay(now)} · {liveItems} pieces live · <b>{pendingReview} awaiting the house</b>
+                  {formatDay(now)} Â· {liveItems} pieces live Â· <b>{pendingReview} awaiting the house</b>
                 </p>
               </div>
               <div className="portal-greeting__actions">
@@ -940,7 +962,7 @@ export default function VendorPortalApp() {
                 <header className="portal-card__head">
                   <div>
                     <h2 className="portal-card__title">Inventory</h2>
-                    <p className="portal-card__sub">{chartRange.label} · value listed against {chartRange.previousLabel.toLowerCase()}</p>
+                    <p className="portal-card__sub">{chartRange.label} Â· value listed against {chartRange.previousLabel.toLowerCase()}</p>
                   </div>
                   <div className="portal-seg" role="group" aria-label="Inventory range">
                     {(Object.keys(CHART_RANGES) as ChartRange[]).map((value) => (
@@ -1042,7 +1064,7 @@ export default function VendorPortalApp() {
                 <button type="button" className="portal-tile portal-tile--gold" onClick={() => setTab('inventory')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><Package /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">â†—</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Live items</span>
@@ -1054,7 +1076,7 @@ export default function VendorPortalApp() {
                 <button type="button" className="portal-tile portal-tile--butter" onClick={() => setTab('submissions')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><ClipboardCheck /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">â†—</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Awaiting review</span>
@@ -1066,7 +1088,7 @@ export default function VendorPortalApp() {
                 <button type="button" className="portal-tile portal-tile--sky" onClick={() => setTab('inventory')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><DollarSign /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">â†—</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Sold</span>
@@ -1078,7 +1100,7 @@ export default function VendorPortalApp() {
                 <button type="button" className="portal-tile portal-tile--mint" onClick={() => setTab('inventory')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><Gem /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">â†—</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Inventory value</span>
@@ -1094,7 +1116,7 @@ export default function VendorPortalApp() {
                 <header className="portal-card__head">
                   <div>
                     <h2 className="portal-card__title">Submission timeline</h2>
-                    <p className="portal-card__sub">{pendingReview} awaiting the house · {submissions.length} lifetime</p>
+                    <p className="portal-card__sub">{pendingReview} awaiting the house Â· {submissions.length} lifetime</p>
                   </div>
                   <div className="portal-card__actions">
                     <button type="button" className="portal-btn portal-btn--ghost portal-btn--sm" onClick={() => setTab('submissions')}>
@@ -1107,11 +1129,9 @@ export default function VendorPortalApp() {
                 </header>
 
                 {timelineSubmissions.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><ClipboardCheck /></div>
-                    <p className="portal-empty__title">Nothing submitted yet</p>
-                    <p className="portal-empty__sub">Your first piece will appear here for review.</p>
-                  </div>
+                  <EmptyState title="Nothing submitted yet">
+                      <p>Your first piece will appear here for review.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-timeline">
                     {timelineSubmissions.map((submission) => {
@@ -1129,7 +1149,7 @@ export default function VendorPortalApp() {
                           </span>
                           <span className="portal-tl__info">
                             <span className="portal-tl__name">{String(submission.payload?.['variety'] ?? submission.payload?.['jewellery_type'] ?? 'Item')}</span>
-                            <span className="portal-tl__sub">{String(submission.payload?.['vendor_ref'] ?? '—')} · {submission.resulting_ref ?? `#${submission.id}`}</span>
+                            <span className="portal-tl__sub">{String(submission.payload?.['vendor_ref'] ?? 'â€”')} Â· {submission.resulting_ref ?? `#${submission.id}`}</span>
                           </span>
                           <span className={`portal-tl__status ${tone}`}>{statusLabel(submission.status)}</span>
                         </button>
@@ -1152,11 +1172,9 @@ export default function VendorPortalApp() {
                 </header>
 
                 {topPieces.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><Gem /></div>
-                    <p className="portal-empty__title">No priced pieces</p>
-                    <p className="portal-empty__sub">Priced inventory will rank here.</p>
-                  </div>
+                  <EmptyState title="No priced pieces">
+                      <p>Priced inventory will rank here.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-best">
                     {topPieces.map((item, index) => (
@@ -1191,11 +1209,9 @@ export default function VendorPortalApp() {
                 </header>
 
                 {statusBreakdown.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><AlertCircle /></div>
-                    <p className="portal-empty__title">Nothing to chart</p>
-                    <p className="portal-empty__sub">Submission states appear after the first review.</p>
-                  </div>
+                  <EmptyState title="Nothing to chart">
+                      <p>Submission states appear after the first review.</p>
+                    </EmptyState>
                 ) : (
                   <>
                     <div className="portal-mix__stack">
@@ -1204,7 +1220,7 @@ export default function VendorPortalApp() {
                           key={item.status}
                           className="portal-mix__seg"
                           style={{ flexGrow: item.count, background: item.color }}
-                          title={`${statusLabel(item.status)} · ${item.count}`}
+                          title={`${statusLabel(item.status)} Â· ${item.count}`}
                         />
                       ))}
                     </div>
@@ -1217,7 +1233,7 @@ export default function VendorPortalApp() {
                             </span>
                             <span className="portal-mix__label">
                               <b>{statusLabel(item.status)}</b>
-                              <small>{Math.round((item.count / Math.max(1, statusBreakdown.reduce((total, entry) => total + entry.count, 0))) * 100)}% · {item.count} submissions</small>
+                              <small>{Math.round((item.count / Math.max(1, statusBreakdown.reduce((total, entry) => total + entry.count, 0))) * 100)}% Â· {item.count} submissions</small>
                             </span>
                           </div>
                           <svg className="portal-mix__spark" viewBox="0 0 60 20" aria-hidden="true">
@@ -1237,7 +1253,7 @@ export default function VendorPortalApp() {
                 <header className="portal-card__head">
                   <div>
                     <h2 className="portal-card__title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--p-good-fill)' }} />
+                      <span style={{ width: 7, height: 7, borderRadius: 'var(--mi-r-pill)', background: 'var(--p-good-fill)' }} />
                       Latest activity
                     </h2>
                     <p className="portal-card__sub">The newest submissions from your house</p>
@@ -1248,11 +1264,9 @@ export default function VendorPortalApp() {
                 </header>
 
                 {latestSubmissions.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><PackageSearch /></div>
-                    <p className="portal-empty__title">No activity yet</p>
-                    <p className="portal-empty__sub">Submit your first piece from Add Product.</p>
-                  </div>
+                  <EmptyState title="No activity yet">
+                      <p>Submit your first piece from Add Product.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-feed">
                     {latestSubmissions.slice(0, 4).map((submission) => (
@@ -1265,7 +1279,7 @@ export default function VendorPortalApp() {
                         <span className="portal-feed__avatar">{initials(String(submission.payload?.['variety'] ?? submission.submission_kind))}</span>
                         <span className="portal-feed__info">
                           <span className="portal-feed__name">{String(submission.payload?.['variety'] ?? submission.payload?.['jewellery_type'] ?? 'Item')}</span>
-                          <span className="portal-feed__sub">{String(submission.payload?.['vendor_ref'] ?? `#${submission.id}`)} · {new Date(submission.created_at).toLocaleDateString('en-GB')}</span>
+                          <span className="portal-feed__sub">{String(submission.payload?.['vendor_ref'] ?? `#${submission.id}`)} Â· {new Date(submission.created_at).toLocaleDateString('en-GB')}</span>
                         </span>
                         <span className="portal-feed__meta">{statusLabel(submission.status)}</span>
                       </button>
@@ -1286,11 +1300,9 @@ export default function VendorPortalApp() {
                 </header>
 
                 {agedInventory.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><Gem /></div>
-                    <p className="portal-empty__title">No stock to review</p>
-                    <p className="portal-empty__sub">Aged pieces surface here after listing.</p>
-                  </div>
+                  <EmptyState title="No stock to review">
+                      <p>Aged pieces surface here after listing.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-aged">
                     {agedInventory.map((item) => {
@@ -1301,7 +1313,7 @@ export default function VendorPortalApp() {
                           <span className="portal-aged__days">{days}</span>
                           <span className="portal-aged__info">
                             <span className="portal-aged__name">{item.name}</span>
-                            <span className="portal-aged__sub">{item.variety} · {item.ref} · {fmt(item.price_amount, item.currency)}</span>
+                            <span className="portal-aged__sub">{item.variety} Â· {item.ref} Â· {fmt(item.price_amount, item.currency)}</span>
                           </span>
                           <span className={`portal-aged__pill ${pill.className}`}>{pill.label}</span>
                         </div>
@@ -1347,9 +1359,9 @@ export default function VendorPortalApp() {
             </section>
 
             <footer className="portal-foot">
-              <span>❖</span>
+              <span>â–</span>
               <span>
-                Your atelier: <b>{stats?.total_items ?? inventory.length}</b> pieces · <b>{money(stats?.total_value ?? 0, stats?.currency ?? 'USD')}</b> live value · last submission {recentSubmission ? new Date(recentSubmission.created_at).toLocaleDateString('en-GB') : '—'} · data as of just now
+                Your atelier: <b>{stats?.total_items ?? inventory.length}</b> pieces Â· <b>{money(stats?.total_value ?? 0, stats?.currency ?? 'USD')}</b> live value Â· last submission {recentSubmission ? new Date(recentSubmission.created_at).toLocaleDateString('en-GB') : 'â€”'} Â· data as of just now
               </span>
             </footer>
           </div>
@@ -1376,7 +1388,7 @@ export default function VendorPortalApp() {
               <header className="portal-card__head">
                 <div>
                   <h2 className="portal-card__title">Revenue by day</h2>
-                  <p className="portal-card__sub">Last 30 days · settled order lines</p>
+                  <p className="portal-card__sub">Last 30 days Â· settled order lines</p>
                 </div>
               </header>
               {analytics && analytics.series.length > 0 ? (
@@ -1406,11 +1418,9 @@ export default function VendorPortalApp() {
                   </svg>
                 </div>
               ) : (
-                <div className="portal-empty">
-                  <div className="portal-empty__mark"><TrendingUp /></div>
-                  <p className="portal-empty__title">No settled sales yet</p>
-                  <p className="portal-empty__sub">Revenue appears after the house settles an order containing your pieces.</p>
-                </div>
+                <EmptyState title="No settled sales yet">
+                    <p>Revenue appears after the house settles an order containing your pieces.</p>
+                  </EmptyState>
               )}
             </section>
 
@@ -1477,11 +1487,9 @@ export default function VendorPortalApp() {
             </div>
 
             {submissions.filter((submission) => subTab === 'all' || submission.status === subTab).length === 0 ? (
-              <div className="portal-card portal-empty">
-                <div className="portal-empty__mark"><PackageSearch /></div>
-                <p className="portal-empty__title">Nothing here yet</p>
-                <p className="portal-empty__sub">Submit your first piece from Add Product.</p>
-              </div>
+              <EmptyState title="Nothing here yet">
+                  <p>Submit your first piece from Add Product.</p>
+                </EmptyState>
             ) : (
               <div className="space-y-3">
                 {submissions.filter((submission) => subTab === 'all' || submission.status === subTab).map((submission) => (
@@ -1490,7 +1498,7 @@ export default function VendorPortalApp() {
                       <div>
                         <p className="portal-kicker" style={{ marginBottom: 2 }}>{submission.submission_kind}</p>
                         <p style={{ margin: 0, fontSize: 'var(--p-fs-xl)', fontWeight: 700 }}>{String(submission.payload?.['variety'] ?? submission.payload?.['jewellery_type'] ?? 'Item')}</p>
-                        <p className="portal-card__sub">Your ref · {String(submission.payload?.['vendor_ref'] ?? '—')}</p>
+                        <p className="portal-card__sub">Your ref Â· {String(submission.payload?.['vendor_ref'] ?? 'â€”')}</p>
                         {submission.resulting_ref ? <p className="portal-mono" style={{ margin: '6px 0 0' }}>Listed as {submission.resulting_ref}</p> : null}
                       </div>
                       <span className={badgeClass(submission.status)}>{statusLabel(submission.status)}</span>
@@ -1514,7 +1522,7 @@ export default function VendorPortalApp() {
               <div>
                 <p className="portal-kicker">Vault</p>
                 <h1 className="portal-page-title">Live Inventory</h1>
-                <p className="portal-page-sub">Control what clients see — mark sold, hide or remove.</p>
+                <p className="portal-page-sub">Control what clients see â€” mark sold, hide or remove.</p>
               </div>
               <button type="button" className="portal-btn portal-btn--ghost" onClick={() => downloadCsv('maihan-partner-inventory.csv', [
                 ['Reference', 'Name', 'Kind', 'Status', 'Variety', 'Price', 'Currency', 'Quantity', 'Created'],
@@ -1528,7 +1536,7 @@ export default function VendorPortalApp() {
                 <input
                   value={invFilter}
                   onChange={(event) => setInvFilter(event.target.value)}
-                  placeholder="Filter by name, reference or variety…"
+                  placeholder="Filter by name, reference or varietyâ€¦"
                   className="portal-input portal-input--search"
                 />
               </div>
@@ -1548,11 +1556,9 @@ export default function VendorPortalApp() {
             {error ? <p className="portal-notice">{error}</p> : null}
 
             {filteredInventory.length === 0 ? (
-              <div className="portal-card portal-empty">
-                <div className="portal-empty__mark"><Package /></div>
-                <p className="portal-empty__title">{inventory.length === 0 ? 'No inventory yet' : 'Nothing matches'}</p>
-                <p className="portal-empty__sub">{inventory.length === 0 ? 'Approved items appear here with their controls.' : 'Try a different name or reference.'}</p>
-              </div>
+              <EmptyState title={inventory.length === 0 ? 'No inventory yet' : 'Nothing matches'}>
+                  <p>{inventory.length === 0 ? 'Approved items appear here with their controls.' : 'Try a different name or reference.'}</p>
+                </EmptyState>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredInventory.map((item) => (
@@ -1562,7 +1568,7 @@ export default function VendorPortalApp() {
                         {item.primary_image ? (
                           <MediaImage src={item.primary_image} alt={item.name} className="w-full h-full object-cover" sizes="76px" />
                         ) : (
-                          <span style={{ fontSize: 24, color: 'var(--p-accent-deep)' }}>{item.variety.charAt(0)}</span>
+                          <span style={{ fontSize: 'var(--mi-fs-display)', color: 'var(--p-accent-deep)' }}>{item.variety.charAt(0)}</span>
                         )}
                       </div>
                       <div className="space-y-1 min-w-0 flex-1">
@@ -1579,9 +1585,9 @@ export default function VendorPortalApp() {
                             <span className={badgeClass(item.status)}>{statusLabel(item.status)}</span>
                           </div>
                         </div>
-                        <p className="portal-card__sub">{item.variety}{item.shape ? ` · ${item.shape}` : ''}{item.weight_ct ? ` · ${item.weight_ct}ct` : ''}</p>
+                        <p className="portal-card__sub">{item.variety}{item.shape ? ` Â· ${item.shape}` : ''}{item.weight_ct ? ` Â· ${item.weight_ct}ct` : ''}</p>
                         <p style={{ margin: 0, fontSize: 'var(--p-fs-md)', fontWeight: 600, color: 'var(--p-accent-deep)' }}>{fmt(item.price_amount, item.currency)}</p>
-                        <p className="portal-card__sub" style={{ fontSize: 10 }}>{item.ref} · {item.origin_type}{item.origin ? ` · ${item.origin}` : ''}{item.owner_kind === 'product' ? ` · stock ${item.quantity ?? 0}` : ''}</p>
+                        <p className="portal-card__sub" style={{ fontSize: 'var(--mi-fs-micro)' }}>{item.ref} Â· {item.origin_type}{item.origin ? ` Â· ${item.origin}` : ''}{item.owner_kind === 'product' ? ` Â· stock ${item.quantity ?? 0}` : ''}</p>
                       </div>
                     </div>
 
@@ -1616,7 +1622,7 @@ export default function VendorPortalApp() {
                         </span>
                       ) : null}
                       <label className="portal-btn portal-btn--ghost portal-btn--sm cursor-pointer">
-                        <ImagePlus /> {uploadingRef === item.ref ? 'Uploading…' : 'Add photo'}
+                        <ImagePlus /> {uploadingRef === item.ref ? 'Uploadingâ€¦' : 'Add photo'}
                         <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
                           onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadImage(item.ref, file); event.currentTarget.value = ''; }} />
                       </label>
@@ -1635,7 +1641,7 @@ export default function VendorPortalApp() {
                               {(certs[item.ref] ?? []).map((certificate) => (
                                 <li key={certificate.id} className="flex items-center justify-between gap-2 py-1.5" style={{ borderBottom: '1px solid var(--p-line)' }}>
                                   <div>
-                                    <span className="portal-mono">{certificate.agency} · {certificate.cert_no}</span>
+                                    <span className="portal-mono">{certificate.agency} Â· {certificate.cert_no}</span>
                                     <span className="portal-badge portal-badge--draft" style={{ marginLeft: 8 }}>{certificate.verified}</span>
                                   </div>
                                   <button type="button" onClick={() => void removeCertificate(item.ref, certificate.id)} disabled={busy} aria-label="Remove certificate" className="portal-icon-btn" style={{ width: 26, height: 26 }}><Trash2 /></button>
@@ -1644,7 +1650,7 @@ export default function VendorPortalApp() {
                             </ul>
                           )}
                           <div className="grid grid-cols-2 gap-2 pt-1">
-                            <input value={certForm.agency} onChange={(event) => setCertForm((current) => ({ ...current, agency: event.target.value }))} placeholder="Agency (GRS, GIA…)" className="portal-input portal-input--sm" />
+                            <input value={certForm.agency} onChange={(event) => setCertForm((current) => ({ ...current, agency: event.target.value }))} placeholder="Agency (GRS, GIAâ€¦)" className="portal-input portal-input--sm" />
                             <input value={certForm.cert_no} onChange={(event) => setCertForm((current) => ({ ...current, cert_no: event.target.value }))} placeholder="Report number" className="portal-input portal-input--sm" />
                             <input value={certForm.url} onChange={(event) => setCertForm((current) => ({ ...current, url: event.target.value }))} placeholder="https:// report link" className="portal-input portal-input--sm col-span-2" />
                             <button type="button" onClick={() => void addCertificate(item.ref)} disabled={busy || !certForm.agency || !certForm.cert_no} className="portal-btn portal-btn--gold portal-btn--sm col-span-2">Add certificate</button>
@@ -1749,16 +1755,16 @@ export default function VendorPortalApp() {
 
               <div>
                 <label htmlFor="v-desc" className="portal-label">Description (optional)</label>
-                <textarea id="v-desc" value={form['description']} onChange={set('description')} rows={3} className="portal-textarea" placeholder="Describe the stone or piece…" />
+                <textarea id="v-desc" value={form['description']} onChange={set('description')} rows={3} className="portal-textarea" placeholder="Describe the stone or pieceâ€¦" />
               </div>
 
               {error ? <p className="portal-notice">{error}</p> : null}
 
               <button type="submit" disabled={busy} className="portal-btn portal-btn--gold w-full">
-                {busy ? 'Submitting…' : 'Submit for approval'}
+                {busy ? 'Submittingâ€¦' : 'Submit for approval'}
               </button>
               <p className="portal-card__sub" style={{ lineHeight: 1.6 }}>
-                Your reference is yours alone — the house mints its own code when approved. Photos can be added from Live Inventory after approval.
+                Your reference is yours alone â€” the house mints its own code when approved. Photos can be added from Live Inventory after approval.
               </p>
             </form>
           </div>
@@ -1789,7 +1795,7 @@ export default function VendorPortalApp() {
               <button type="button" onClick={() => void rotateApiKey()} className="portal-btn portal-btn--ghost portal-btn--sm">Rotate API key</button>
               {issuedApiKey ? (
                 <div className="rounded-lg p-3 space-y-2" style={{ border: '1px solid var(--p-accent)', background: 'var(--p-accent-soft)' }}>
-                  <p className="portal-label" style={{ marginBottom: 0 }}>New key — shown once</p>
+                  <p className="portal-label" style={{ marginBottom: 0 }}>New key â€” shown once</p>
                   <code className="block break-all font-mono text-[10.5px]" style={{ color: 'var(--p-text)' }}>{issuedApiKey}</code>
                   <button type="button" onClick={() => void navigator.clipboard?.writeText(issuedApiKey)} className="portal-btn portal-btn--ghost portal-btn--sm">Copy key</button>
                 </div>
@@ -1804,8 +1810,8 @@ export default function VendorPortalApp() {
 
             <div className="portal-card portal-card--pad space-y-2">
               <p className="portal-label">Account</p>
-              <p style={{ margin: 0, fontSize: 'var(--p-fs-md)', color: 'var(--p-text)' }}>{email || '—'}</p>
-              <p className="portal-mono" style={{ margin: 0 }}>{vendorCode || '—'}</p>
+              <p style={{ margin: 0, fontSize: 'var(--p-fs-md)', color: 'var(--p-text)' }}>{email || 'â€”'}</p>
+              <p className="portal-mono" style={{ margin: 0 }}>{vendorCode || 'â€”'}</p>
             </div>
           </div>
         ) : null}
@@ -1820,14 +1826,14 @@ export default function VendorPortalApp() {
                 autoFocus
                 value={paletteQuery}
                 onChange={(event) => setPaletteQuery(event.target.value)}
-                placeholder="Search inventory, submissions, pages…"
+                placeholder="Search inventory, submissions, pagesâ€¦"
                 aria-label="Search"
               />
               <kbd>ESC</kbd>
             </div>
             <div className="portal-palette__list">
               {visiblePalette.length === 0 ? (
-                <p className="portal-palette__empty">Nothing matches “{paletteQuery}”.</p>
+                <p className="portal-palette__empty">Nothing matches â€œ{paletteQuery}â€.</p>
               ) : (
                 visiblePalette.map((entry, index) => {
                   const previous = visiblePalette[index - 1];

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   Activity, ArrowLeft, ArrowUpRight, BadgePercent, Bell,
@@ -9,6 +9,8 @@ import {
   Menu, MoreVertical, PanelLeftClose, Moon, PackageSearch, Plus, RotateCcw, Search,
   ShoppingCart, Settings, ShieldCheck, Sun, Trash2, TrendingDown, TrendingUp, Truck, X, HelpCircle,
 } from 'lucide-react';
+import { EmptyState } from '../../system/EmptyState.js';
+import { ConsoleSkeleton } from './ConsoleSkeleton.js';
 
 type Tab = 'overview' | 'inventory' | 'orders' | 'submissions' | 'vendors' | 'discounts' | 'certificates' | 'leads' | 'audit' | 'settings' | 'help';
 
@@ -251,13 +253,13 @@ const greeting = () => {
 };
 
 const formatClock = (date: Date) =>
-  `${date.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' })} · ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+  `${date.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' })} Ã‚Â· ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
 
 const formatDay = (date: Date) =>
   date.toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' });
 
 const addressLine = (address: Record<string, unknown>) =>
-  Object.values(address).filter((value) => typeof value === 'string' && value.trim().length > 0).join(' · ');
+  Object.values(address).filter((value) => typeof value === 'string' && value.trim().length > 0).join(' Ã‚Â· ');
 
 export default function AdminConsoleApp() {
   const [authed, setAuthed] = useState<boolean | null>(null);
@@ -305,6 +307,7 @@ export default function AdminConsoleApp() {
   });
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -390,6 +393,20 @@ export default function AdminConsoleApp() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  // The drawer closes on Escape and returns focus to the control that opened
+  // it. The palette effect above also closes every overlay on Escape; this one
+  // adds the focus return, which only the drawer needs.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const login = async (event: React.FormEvent) => {
     event.preventDefault(); setLoginError(''); setBusy(true);
@@ -711,7 +728,7 @@ export default function AdminConsoleApp() {
     const response = await fetch('/api/fresh/admin/outbox/dispatch', { method: 'POST' });
     const data = (await response.json().catch(() => ({}))) as { error?: string; provider_configured?: boolean };
     if (!response.ok) setActionError(data.error ?? 'Could not dispatch the outbox');
-    else if (!data.provider_configured) setActionError('No email provider configured — messages stay queued (dev transport).');
+    else if (!data.provider_configured) setActionError('No email provider configured Ã¢â‚¬â€ messages stay queued (dev transport).');
     const refreshed = await fetch('/api/fresh/admin/outbox?limit=10', { cache: 'no-store' });
     if (refreshed.ok) setOutbox((await refreshed.json()) as OutboxData);
     setBusy(false);
@@ -866,7 +883,7 @@ export default function AdminConsoleApp() {
     for (const order of orders.slice(0, 6)) {
       entries.push({
         id: `order-${order.order_number}`, group: 'Orders', label: order.order_number,
-        hint: `${order.email} · ${statusLabel(order.status)}`, icon: ShoppingCart,
+        hint: `${order.email} Ã‚Â· ${statusLabel(order.status)}`, icon: ShoppingCart,
         run: () => {
           setTab('orders');
           setSelectedVendor(null);
@@ -878,7 +895,7 @@ export default function AdminConsoleApp() {
     for (const item of inventory.slice(0, 6)) {
       entries.push({
         id: `inv-${item.ref}`, group: 'Inventory', label: item.name,
-        hint: `${item.ref} · ${item.variety}`, icon: Gem,
+        hint: `${item.ref} Ã‚Â· ${item.variety}`, icon: Gem,
         run: () => {
           setTab('inventory');
           setOrderDetail(null);
@@ -892,7 +909,7 @@ export default function AdminConsoleApp() {
     for (const vendor of vendors.slice(0, 4)) {
       entries.push({
         id: `vendor-${vendor.code}`, group: 'Vendors', label: vendor.name,
-        hint: `${vendor.code} · ${vendor.country ?? '—'}`, icon: Building2,
+        hint: `${vendor.code} Ã‚Â· ${vendor.country ?? 'Ã¢â‚¬â€'}`, icon: Building2,
         run: () => {
           setTab('vendors');
           setOrderDetail(null);
@@ -908,7 +925,9 @@ export default function AdminConsoleApp() {
     .filter((entry) => `${entry.group} ${entry.label} ${entry.hint ?? ''}`.toLowerCase().includes(paletteQuery.trim().toLowerCase()))
     .slice(0, 14);
 
-  if (authed === null) return <div className="portal-shell" />;
+  if (authed === null) {
+    return <ConsoleSkeleton eyebrow="Operations" label="Loading the admin console" items={9} />;
+  }
 
   if (!authed) {
     return (
@@ -944,7 +963,7 @@ export default function AdminConsoleApp() {
             )}
             {loginError ? <p className="portal-notice">{loginError}</p> : null}
             <button type="submit" disabled={busy || (challengeToken !== null && otp.length !== 6)} className="portal-btn portal-btn--gold w-full">
-              {busy ? 'Opening the vault…' : challengeToken ? 'Verify code' : 'Enter the console'}
+              {busy ? 'Opening the vaultÃ¢â‚¬Â¦' : challengeToken ? 'Verify code' : 'Enter the console'}
             </button>
             {challengeToken ? (
               <button type="button" onClick={() => { setChallengeToken(null); setOtp(''); setLoginError(''); }} className="portal-card__sub" style={{ background: 'none', border: 0, cursor: 'pointer' }}>
@@ -990,9 +1009,10 @@ export default function AdminConsoleApp() {
 
   return (
     <div className="portal-shell" data-portal-theme={theme}>
+      <a className="portal-skip" href="#portal-content">Skip to console content</a>
       {menuOpen ? <button type="button" className="portal-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} /> : null}
 
-      <aside className={`portal-sidebar ${collapsed ? 'is-collapsed' : ''} ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
+      <aside id="portal-nav" className={`portal-sidebar ${collapsed ? 'is-collapsed' : ''} ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
         <div className="portal-brand">
           <button type="button" className="portal-brand__logo" onClick={() => { setTab('overview'); setOrderDetail(null); setSelectedVendor(null); }}>
             <span className="portal-brand__mark"><Gem /></span>
@@ -1023,6 +1043,8 @@ export default function AdminConsoleApp() {
                     key={item.id}
                     type="button"
                     className={`portal-nav__item ${tab === item.id ? 'is-active' : ''}`}
+                    aria-current={tab === item.id ? 'page' : undefined}
+                    aria-label={item.label}
                     onClick={() => {
                       setTab(item.id);
                       setOrderDetail(null);
@@ -1066,10 +1088,10 @@ export default function AdminConsoleApp() {
         </div>
       </aside>
 
-      <main className="portal-main">
+      <main className="portal-main" id="portal-content" tabIndex={-1}>
         <header className="portal-top">
           <div className="portal-top__left">
-            <button type="button" className="portal-menu-btn" aria-label="Open navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+            <button type="button" ref={menuButtonRef} className="portal-menu-btn" aria-label="Open navigation" aria-expanded={menuOpen} aria-controls="portal-nav" onClick={() => setMenuOpen(true)}>
               <Menu />
             </button>
             <div className="portal-top__where">
@@ -1081,8 +1103,8 @@ export default function AdminConsoleApp() {
 
           <button type="button" className="portal-top__search" onClick={() => { setPaletteQuery(''); setPaletteOpen(true); }}>
             <Search />
-            <span>Search orders, gems, partners…</span>
-            <kbd className="portal-top__kbd">⌘K</kbd>
+            <span>Search orders, gems, partnersÃ¢â‚¬Â¦</span>
+            <kbd className="portal-top__kbd">Ã¢Å’ËœK</kbd>
           </button>
 
           <div className="portal-top__tools">
@@ -1148,7 +1170,7 @@ export default function AdminConsoleApp() {
             >
               {theme === 'light' ? <Moon /> : <Sun />}
             </button>
-            <button type="button" className="portal-btn portal-btn--gold" onClick={openNewPartner}>
+            <button type="button" className="portal-btn portal-btn--gold" aria-label="New partner" onClick={openNewPartner}>
               <Plus />
               <span>New</span>
             </button>
@@ -1161,7 +1183,7 @@ export default function AdminConsoleApp() {
               <div>
                 <h1 className="portal-greeting__title">{greeting()}, Admin</h1>
                 <p className="portal-greeting__sub">
-                  {formatDay(now)} · {activeOrders.length} orders in motion · <b>{stats?.orders_pending ?? pendingOrders.length} awaiting payment</b>
+                  {formatDay(now)} Ã‚Â· {activeOrders.length} orders in motion Ã‚Â· <b>{stats?.orders_pending ?? pendingOrders.length} awaiting payment</b>
                 </p>
               </div>
               <div className="portal-greeting__actions">
@@ -1181,7 +1203,7 @@ export default function AdminConsoleApp() {
                 <header className="portal-card__head">
                   <div>
                     <h2 className="portal-card__title">Takings</h2>
-                    <p className="portal-card__sub">{chartRange.label} · settled orders against {chartRange.previousLabel.toLowerCase()}</p>
+                    <p className="portal-card__sub">{chartRange.label} Ã‚Â· settled orders against {chartRange.previousLabel.toLowerCase()}</p>
                   </div>
                   <div className="portal-seg" role="group" aria-label="Takings range">
                     {(Object.keys(CHART_RANGES) as ChartRange[]).map((value) => (
@@ -1283,7 +1305,7 @@ export default function AdminConsoleApp() {
                 <button type="button" className="portal-tile portal-tile--gold" onClick={() => setTab('orders')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><ClipboardCheck /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">Ã¢â€ â€”</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Orders to fulfil</span>
@@ -1295,7 +1317,7 @@ export default function AdminConsoleApp() {
                 <button type="button" className="portal-tile portal-tile--butter" onClick={() => setTab('submissions')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><ClipboardCheck /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">Ã¢â€ â€”</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Awaiting review</span>
@@ -1307,7 +1329,7 @@ export default function AdminConsoleApp() {
                 <button type="button" className="portal-tile portal-tile--sky" onClick={() => setTab('vendors')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><Building2 /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">Ã¢â€ â€”</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Active partners</span>
@@ -1319,7 +1341,7 @@ export default function AdminConsoleApp() {
                 <button type="button" className="portal-tile portal-tile--mint" onClick={() => setTab('inventory')}>
                   <span className="portal-tile__head">
                     <span className="portal-tile__icon"><Gem /></span>
-                    <span className="portal-tile__arrow">↗</span>
+                    <span className="portal-tile__arrow">Ã¢â€ â€”</span>
                   </span>
                   <span>
                     <span className="portal-tile__title">Inventory value</span>
@@ -1348,11 +1370,9 @@ export default function AdminConsoleApp() {
                 </header>
 
                 {timelineOrders.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><ShoppingCart /></div>
-                    <p className="portal-empty__title">No orders in motion</p>
-                    <p className="portal-empty__sub">New orders will land here as they are placed.</p>
-                  </div>
+                  <EmptyState title="No orders in motion">
+                      <p>New orders will land here as they are placed.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-timeline">
                     {timelineOrders.map((order) => {
@@ -1371,7 +1391,7 @@ export default function AdminConsoleApp() {
                           </span>
                           <span className="portal-tl__info">
                             <span className="portal-tl__name">{order.email}</span>
-                            <span className="portal-tl__sub">{order.order_number} · {order.currency} {Number(order.grand_total).toLocaleString()}</span>
+                            <span className="portal-tl__sub">{order.order_number} Ã‚Â· {order.currency} {Number(order.grand_total).toLocaleString()}</span>
                           </span>
                           <span className={`portal-tl__status ${tone}`}>{statusLabel(order.status)}</span>
                         </button>
@@ -1395,11 +1415,9 @@ export default function AdminConsoleApp() {
                 </header>
 
                 {topVendors.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><Building2 /></div>
-                    <p className="portal-empty__title">No partners yet</p>
-                    <p className="portal-empty__sub">Invite the first house to the network.</p>
-                  </div>
+                  <EmptyState title="No partners yet">
+                      <p>Invite the first house to the network.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-best">
                     {topVendors.map((vendor, index) => (
@@ -1413,7 +1431,7 @@ export default function AdminConsoleApp() {
                         <span className="portal-best__rank">{index + 1}</span>
                         <span className="portal-best__details">
                           <span className="portal-best__header">
-                            <span className="portal-best__name">{vendor.name} <small>{vendor.country ?? '—'}</small></span>
+                            <span className="portal-best__name">{vendor.name} <small>{vendor.country ?? 'Ã¢â‚¬â€'}</small></span>
                             <span className="portal-best__value">{partnerMetric === 'value' ? money(vendor.inventory_value, stats?.revenue_currency ?? 'USD') : partnerMetric === 'revenue' ? money(vendor.revenue, stats?.revenue_currency ?? 'USD') : `${vendor.live_gems} live`}</span>
                           </span>
                           <span className="portal-best__track">
@@ -1435,11 +1453,9 @@ export default function AdminConsoleApp() {
                 </header>
 
                 {paymentBreakdown.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><CreditCard /></div>
-                    <p className="portal-empty__title">No payments yet</p>
-                    <p className="portal-empty__sub">Payment methods appear after the first settled order.</p>
-                  </div>
+                  <EmptyState title="No payments yet">
+                      <p>Payment methods appear after the first settled order.</p>
+                    </EmptyState>
                 ) : (
                   <>
                     <div className="portal-mix__stack">
@@ -1448,7 +1464,7 @@ export default function AdminConsoleApp() {
                           key={item.provider}
                           className="portal-mix__seg"
                           style={{ flexGrow: item.count, background: item.color }}
-                          title={`${paymentLabel(item.provider)} · ${item.count}`}
+                          title={`${paymentLabel(item.provider)} Ã‚Â· ${item.count}`}
                         />
                       ))}
                     </div>
@@ -1485,7 +1501,7 @@ export default function AdminConsoleApp() {
                 <header className="portal-card__head">
                   <div>
                     <h2 className="portal-card__title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--p-good-fill)' }} />
+                      <span style={{ width: 7, height: 7, borderRadius: 'var(--mi-r-pill)', background: 'var(--p-good-fill)' }} />
                       Latest orders
                     </h2>
                     <p className="portal-card__sub">As they land in the ledger</p>
@@ -1496,11 +1512,9 @@ export default function AdminConsoleApp() {
                 </header>
 
                 {latestOrders.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><CircleDollarSign /></div>
-                    <p className="portal-empty__title">No orders yet</p>
-                    <p className="portal-empty__sub">The till feed begins with the first sale.</p>
-                  </div>
+                  <EmptyState title="No orders yet">
+                      <p>The till feed begins with the first sale.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-feed">
                     {latestOrders.map((order) => (
@@ -1509,12 +1523,12 @@ export default function AdminConsoleApp() {
                         key={order.order_number}
                         className="portal-feed__item"
                         onClick={() => { setTab('orders'); void openOrder(order.order_number); }}
-                        style={{ border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', width: '100%', borderRadius: 0 }}
+                        style={{ border: 'none', background: 'transparent', textAlign: 'left', cursor: 'pointer', width: '100%' }}
                       >
                         <span className="portal-feed__avatar">{initials(order.email)}</span>
                         <span className="portal-feed__info">
                           <span className="portal-feed__name">{order.email}</span>
-                          <span className="portal-feed__sub">{order.order_number} · {new Date(order.placed_at).toLocaleDateString('en-GB')}</span>
+                          <span className="portal-feed__sub">{order.order_number} Ã‚Â· {new Date(order.placed_at).toLocaleDateString('en-GB')}</span>
                         </span>
                         <span className="portal-feed__meta">{statusLabel(order.status)}</span>
                         <span className="portal-feed__amount">{order.currency} {Number(order.grand_total).toLocaleString()}</span>
@@ -1536,11 +1550,9 @@ export default function AdminConsoleApp() {
                 </header>
 
                 {agedInventory.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><Gem /></div>
-                    <p className="portal-empty__title">No stock to review</p>
-                    <p className="portal-empty__sub">Aged pieces surface here after listing.</p>
-                  </div>
+                  <EmptyState title="No stock to review">
+                      <p>Aged pieces surface here after listing.</p>
+                    </EmptyState>
                 ) : (
                   <div className="portal-aged">
                     {agedInventory.map((item) => {
@@ -1551,7 +1563,7 @@ export default function AdminConsoleApp() {
                           <span className="portal-aged__days">{days}</span>
                           <span className="portal-aged__info">
                             <span className="portal-aged__name">{item.name}</span>
-                            <span className="portal-aged__sub">{item.variety} · {item.ref} · {item.price_amount ? money(item.price_amount, item.currency) : 'On request'}</span>
+                            <span className="portal-aged__sub">{item.variety} Ã‚Â· {item.ref} Ã‚Â· {item.price_amount ? money(item.price_amount, item.currency) : 'On request'}</span>
                           </span>
                           <span className={`portal-aged__pill ${pill.className}`}>{pill.label}</span>
                         </div>
@@ -1579,7 +1591,7 @@ export default function AdminConsoleApp() {
                     <span className="portal-till__dot" />
                     <div>
                       <p className="portal-till__name">Gemstones</p>
-                      <p className="portal-till__sub">{stats?.gemstones_active ?? 0} active · {stats?.gemstones_total ?? 0} total</p>
+                      <p className="portal-till__sub">{stats?.gemstones_active ?? 0} active Ã‚Â· {stats?.gemstones_total ?? 0} total</p>
                     </div>
                   </div>
                   <span className="portal-till__value">{money(stats?.inventory_value ?? 0, stats?.revenue_currency ?? 'USD')}</span>
@@ -1589,7 +1601,7 @@ export default function AdminConsoleApp() {
                     <span className="portal-till__dot" />
                     <div>
                       <p className="portal-till__name">Settings</p>
-                      <p className="portal-till__sub">{stats?.settings_active ?? 0} active · {stats?.settings_total ?? 0} total</p>
+                      <p className="portal-till__sub">{stats?.settings_active ?? 0} active Ã‚Â· {stats?.settings_total ?? 0} total</p>
                     </div>
                   </div>
                   <span className="portal-till__value">{stats?.settings_active ?? 0}</span>
@@ -1599,7 +1611,7 @@ export default function AdminConsoleApp() {
                     <span className="portal-till__dot" />
                     <div>
                       <p className="portal-till__name">Jewellery</p>
-                      <p className="portal-till__sub">{stats?.products_active ?? 0} active · {stats?.products_total ?? 0} total</p>
+                      <p className="portal-till__sub">{stats?.products_active ?? 0} active Ã‚Â· {stats?.products_total ?? 0} total</p>
                     </div>
                   </div>
                   <span className="portal-till__value">{stats?.products_active ?? 0}</span>
@@ -1608,9 +1620,9 @@ export default function AdminConsoleApp() {
             </section>
 
             <footer className="portal-foot">
-              <span>❖</span>
+              <span>Ã¢Ââ€“</span>
               <span>
-                This period: <b>{money(currentTotal, stats?.revenue_currency ?? 'USD')}</b> across {currentPeriodOrders.length} settled orders · {stats?.orders_pending ?? pendingOrders.length} awaiting payment · data as of just now
+                This period: <b>{money(currentTotal, stats?.revenue_currency ?? 'USD')}</b> across {currentPeriodOrders.length} settled orders Ã‚Â· {stats?.orders_pending ?? pendingOrders.length} awaiting payment Ã‚Â· data as of just now
               </span>
             </footer>
           </div>
@@ -1642,7 +1654,7 @@ export default function AdminConsoleApp() {
                   value={invSearch}
                   onChange={(event) => setInvSearch(event.target.value)}
                   onKeyDown={(event) => { if (event.key === 'Enter') void searchInventory(); }}
-                  placeholder="Search by name or reference…"
+                  placeholder="Search by name or referenceÃ¢â‚¬Â¦"
                   className="portal-input portal-input--search"
                 />
               </div>
@@ -1653,7 +1665,7 @@ export default function AdminConsoleApp() {
               <button type="button" onClick={() => void searchInventory()} className="portal-btn portal-btn--gold">Search</button>
             </div>
 
-            <div className="portal-card portal-table-wrap">
+            <div className="portal-card portal-table-wrap" tabIndex={0}>
               {selectedInventory.length > 0 ? (
                 <div className="portal-inline" style={{ padding: '12px 14px', borderBottom: '1px solid var(--p-line)' }}>
                   <span className="portal-badge portal-badge--pending">{selectedInventory.length} selected</span>
@@ -1666,7 +1678,7 @@ export default function AdminConsoleApp() {
               <table className="portal-table">
                 <thead>
                   <tr>
-                    <th>
+                    <th scope="col">
                       <input
                         type="checkbox"
                         className="portal-checkbox"
@@ -1675,7 +1687,7 @@ export default function AdminConsoleApp() {
                         onChange={(event) => setSelectedInventory(event.target.checked ? inventory.map((item) => item.ref) : [])}
                       />
                     </th>
-                    <th>Item</th><th>Reference</th><th>Vendor</th><th>Status</th><th className="num">Stock</th><th className="num">Price</th><th className="num">Actions</th>
+                    <th scope="col" data-sticky>Item</th><th scope="col">Reference</th><th scope="col">Vendor</th><th scope="col">Status</th><th scope="col" className="num">Stock</th><th scope="col" className="num">Price</th><th scope="col" className="num">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1690,9 +1702,9 @@ export default function AdminConsoleApp() {
                           onChange={() => toggleInventorySelection(item.ref)}
                         />
                       </td>
-                      <td>
+                      <td data-sticky>
                         <span className="strong">{item.name}</span>
-                        <span className="dim">{item.variety} · {item.kind}</span>
+                        <span className="dim">{item.variety} Ã‚Â· {item.kind}</span>
                       </td>
                       <td className="mono">{item.ref}</td>
                       <td>{item.vendor_name ?? 'House'}</td>
@@ -1709,9 +1721,9 @@ export default function AdminConsoleApp() {
                             }}
                             className="portal-input portal-input--sm" style={{ width: 72, textAlign: 'right' }}
                           />
-                        ) : '—'}
+                        ) : 'Ã¢â‚¬â€'}
                       </td>
-                      <td className="num">{item.price_amount ? money(item.price_amount, item.currency) : '—'}</td>
+                      <td className="num">{item.price_amount ? money(item.price_amount, item.currency) : 'Ã¢â‚¬â€'}</td>
                       <td className="num">
                         <div className="flex gap-1.5 justify-end">
                           {item.status === 'ACTIVE' ? (
@@ -1734,11 +1746,9 @@ export default function AdminConsoleApp() {
                 </div>
               ) : null}
               {inventory.length === 0 ? (
-                <div className="portal-empty">
-                  <div className="portal-empty__mark"><PackageSearch /></div>
-                  <p className="portal-empty__title">No items match</p>
-                  <p className="portal-empty__sub">Try a different search or status filter.</p>
-                </div>
+                <EmptyState title="No items match">
+                    <p>Try a different search or status filter.</p>
+                  </EmptyState>
               ) : null}
             </div>
           </div>
@@ -1788,7 +1798,7 @@ export default function AdminConsoleApp() {
                       <div className="space-y-2">
                         {orderDetail.items.map((item, index) => (
                           <div key={index} className="flex justify-between gap-3" style={{ fontSize: 'var(--p-fs-md)' }}>
-                            <span>{item.quantity}× {item.description}</span>
+                            <span>{item.quantity}Ãƒâ€” {item.description}</span>
                             <span className="mono" style={{ color: 'var(--p-text)' }}>{item.line_total}</span>
                           </div>
                         ))}
@@ -1819,7 +1829,7 @@ export default function AdminConsoleApp() {
                       <div style={{ marginTop: 16 }}>
                         <p className="portal-label">Shipments</p>
                         {orderDetail.fulfilments.map((fulfilment) => (
-                          <p key={fulfilment.id} className="portal-mono" style={{ margin: '3px 0' }}>{fulfilment.carrier} · {fulfilment.tracking_number} · {fulfilment.state}</p>
+                          <p key={fulfilment.id} className="portal-mono" style={{ margin: '3px 0' }}>{fulfilment.carrier} Ã‚Â· {fulfilment.tracking_number} Ã‚Â· {fulfilment.state}</p>
                         ))}
                       </div>
                     ) : null}
@@ -1828,7 +1838,7 @@ export default function AdminConsoleApp() {
                       <div style={{ marginTop: 16 }}>
                         <p className="portal-label">Refunds</p>
                         {orderDetail.refunds.map((refund) => (
-                          <p key={refund.id} className="portal-mono" style={{ margin: '3px 0' }}>{refund.amount} · {refund.state} · {refund.reason}</p>
+                          <p key={refund.id} className="portal-mono" style={{ margin: '3px 0' }}>{refund.amount} Ã‚Â· {refund.state} Ã‚Â· {refund.reason}</p>
                         ))}
                       </div>
                     ) : null}
@@ -1872,13 +1882,13 @@ export default function AdminConsoleApp() {
                 </div>
               </div>
             ) : (
-              <div className="portal-card portal-table-wrap">
+              <div className="portal-card portal-table-wrap" tabIndex={0}>
                 <table className="portal-table">
-                  <thead><tr><th>Order</th><th>Email</th><th>Status</th><th className="num">Total</th><th className="num">Placed</th></tr></thead>
+                  <thead><tr><th scope="col" data-sticky>Order</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col" className="num">Total</th><th scope="col" className="num">Placed</th></tr></thead>
                   <tbody>
                     {orders.map((order) => (
                       <tr key={order.order_number} className="is-clickable" onClick={() => void openOrder(order.order_number)}>
-                        <td className="mono">{order.order_number}</td>
+                        <td data-sticky className="mono">{order.order_number}</td>
                         <td>{order.email}</td>
                         <td><span className={badgeClass(order.status)}>{statusLabel(order.status)}</span></td>
                         <td className="num strong">{order.currency} {Number(order.grand_total).toLocaleString()}</td>
@@ -1893,11 +1903,9 @@ export default function AdminConsoleApp() {
                   </div>
                 ) : null}
                 {orders.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><ShoppingCart /></div>
-                    <p className="portal-empty__title">No orders yet</p>
-                    <p className="portal-empty__sub">Orders placed on the storefront appear here.</p>
-                  </div>
+                  <EmptyState title="No orders yet">
+                      <p>Orders placed on the storefront appear here.</p>
+                    </EmptyState>
                 ) : null}
               </div>
             )}
@@ -1935,11 +1943,11 @@ export default function AdminConsoleApp() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="cv-name" className="portal-label">Trading name</label>
-                    <input id="cv-name" required minLength={2} value={createForm.name} onChange={(event) => setCreateForm((form) => ({ ...form, name: event.target.value }))} className="portal-input" placeholder="Atelier Lumière" />
+                    <input id="cv-name" required minLength={2} value={createForm.name} onChange={(event) => setCreateForm((form) => ({ ...form, name: event.target.value }))} className="portal-input" placeholder="Atelier LumiÃƒÂ¨re" />
                   </div>
                   <div>
                     <label htmlFor="cv-legal" className="portal-label">Legal name</label>
-                    <input id="cv-legal" required minLength={2} value={createForm.legal_name} onChange={(event) => setCreateForm((form) => ({ ...form, legal_name: event.target.value }))} className="portal-input" placeholder="Atelier Lumière SARL" />
+                    <input id="cv-legal" required minLength={2} value={createForm.legal_name} onChange={(event) => setCreateForm((form) => ({ ...form, legal_name: event.target.value }))} className="portal-input" placeholder="Atelier LumiÃƒÂ¨re SARL" />
                   </div>
                   <div>
                     <label htmlFor="cv-contact" className="portal-label">Contact name</label>
@@ -1955,13 +1963,13 @@ export default function AdminConsoleApp() {
                   </div>
                   <div>
                     <label htmlFor="cv-phone" className="portal-label">Phone <span style={{ fontWeight: 400, textTransform: 'none' }}>optional</span></label>
-                    <input id="cv-phone" value={createForm.phone} onChange={(event) => setCreateForm((form) => ({ ...form, phone: event.target.value }))} className="portal-input" placeholder="+971 …" />
+                    <input id="cv-phone" value={createForm.phone} onChange={(event) => setCreateForm((form) => ({ ...form, phone: event.target.value }))} className="portal-input" placeholder="+971 Ã¢â‚¬Â¦" />
                   </div>
                 </div>
                 {actionError ? <p className="portal-notice">{actionError}</p> : null}
                 <div className="flex justify-end">
                   <button type="submit" disabled={createBusy} className="portal-btn portal-btn--gold">
-                    {createBusy ? 'Creating…' : 'Create partner'}
+                    {createBusy ? 'CreatingÃ¢â‚¬Â¦' : 'Create partner'}
                   </button>
                 </div>
               </form>
@@ -1972,7 +1980,7 @@ export default function AdminConsoleApp() {
                 {issuedKey && issuedKey.code === selectedVendor.code ? (
                   <div className="portal-card portal-card--pad" style={{ borderColor: 'var(--p-accent)' }}>
                     <p className="portal-kicker">One-time credential</p>
-                    <p style={{ margin: '8px 0 0', fontSize: 'var(--p-fs-md)' }}>API key for <span className="portal-mono">{issuedKey.code}</span> — shown once. Send it to the partner for first-time password setup.</p>
+                    <p style={{ margin: '8px 0 0', fontSize: 'var(--p-fs-md)' }}>API key for <span className="portal-mono">{issuedKey.code}</span> Ã¢â‚¬â€ shown once. Send it to the partner for first-time password setup.</p>
                     <code className="mt-3 block break-all rounded-md border px-3 py-2 font-mono text-[11px]" style={{ borderColor: 'var(--p-line)', background: 'var(--p-well)', color: 'var(--p-text)' }}>{issuedKey.key}</code>
                     <button type="button" onClick={() => void navigator.clipboard?.writeText(issuedKey.key)} className="portal-btn portal-btn--ghost portal-btn--sm mt-3">Copy key</button>
                   </div>
@@ -1983,25 +1991,25 @@ export default function AdminConsoleApp() {
                     <div>
                       <p className="portal-mono">{selectedVendor.code}</p>
                       <h2 style={{ margin: '4px 0 0', fontSize: 'var(--p-fs-2xl)', fontWeight: 700 }}>{selectedVendor.name}</h2>
-                      <p className="portal-card__sub">{selectedVendor.contact_name} · {selectedVendor.email}</p>
+                      <p className="portal-card__sub">{selectedVendor.contact_name} Ã‚Â· {selectedVendor.email}</p>
                       <div className="portal-inline" style={{ marginTop: 8 }}>
                         <span className={badgeClass(selectedVendor.status)}>{statusLabel(selectedVendor.status)}</span>
                         <span className="portal-badge portal-badge--draft">{statusLabel(selectedVendor.onboarding_status)}</span>
-                        <span className="portal-badge portal-badge--draft">{selectedVendor.country ?? '—'}</span>
+                        <span className="portal-badge portal-badge--draft">{selectedVendor.country ?? 'Ã¢â‚¬â€'}</span>
                       </div>
                       <div className="portal-inline" style={{ marginTop: 14 }}>
                         {selectedVendor.onboarding_status !== 'APPROVED' || selectedVendor.status !== 'ACTIVE' ? (
                           <>
                             <button type="button" onClick={() => void vendorOnboarding(selectedVendor, 'approve')} disabled={vendorAction !== null} className="portal-btn portal-btn--gold portal-btn--sm">
-                              {vendorAction === 'approve' ? 'Approving…' : 'Approve partner'}
+                              {vendorAction === 'approve' ? 'ApprovingÃ¢â‚¬Â¦' : 'Approve partner'}
                             </button>
                             <button type="button" onClick={() => void vendorOnboarding(selectedVendor, 'reject')} disabled={vendorAction !== null} className="portal-btn portal-btn--ghost portal-btn--sm">
-                              {vendorAction === 'reject' ? 'Rejecting…' : 'Reject'}
+                              {vendorAction === 'reject' ? 'RejectingÃ¢â‚¬Â¦' : 'Reject'}
                             </button>
                           </>
                         ) : (
                           <button type="button" onClick={() => void vendorOnboarding(selectedVendor, 'suspend')} disabled={vendorAction !== null} className="portal-btn portal-btn--danger portal-btn--sm">
-                            {vendorAction === 'suspend' ? 'Suspending…' : 'Suspend partner'}
+                            {vendorAction === 'suspend' ? 'SuspendingÃ¢â‚¬Â¦' : 'Suspend partner'}
                           </button>
                         )}
                       </div>
@@ -2019,22 +2027,22 @@ export default function AdminConsoleApp() {
                   <div className="portal-card portal-stat"><p className="portal-stat__label">Submissions</p><p className="portal-stat__value">{selectedVendor.total_submissions}</p></div>
                   <div className="portal-card portal-stat"><p className="portal-stat__label">Inventory value</p><p className="portal-stat__value">{money(selectedVendor.inventory_value, stats?.revenue_currency ?? 'USD')}</p></div>
                   <div className="portal-card portal-stat"><p className="portal-stat__label">Revenue</p><p className="portal-stat__value">{money(selectedVendor.revenue, stats?.revenue_currency ?? 'USD')}</p></div>
-                  <div className="portal-card portal-stat"><p className="portal-stat__label">Country</p><p className="portal-stat__value" style={{ fontSize: 'var(--p-fs-2xl)' }}>{selectedVendor.country ?? '—'}</p></div>
+                  <div className="portal-card portal-stat"><p className="portal-stat__label">Country</p><p className="portal-stat__value" style={{ fontSize: 'var(--p-fs-2xl)' }}>{selectedVendor.country ?? 'Ã¢â‚¬â€'}</p></div>
                 </div>
               </div>
             ) : (
-              <div className="portal-card portal-table-wrap">
+              <div className="portal-card portal-table-wrap" tabIndex={0}>
                 <table className="portal-table">
-                  <thead><tr><th>Code</th><th>Partner</th><th>Country</th><th>Status</th><th className="num">Live</th><th className="num">Value</th><th className="num">Revenue</th></tr></thead>
+                  <thead><tr><th scope="col" data-sticky>Code</th><th scope="col">Partner</th><th scope="col">Country</th><th scope="col">Status</th><th scope="col" className="num">Live</th><th scope="col" className="num">Value</th><th scope="col" className="num">Revenue</th></tr></thead>
                   <tbody>
                     {vendors.map((vendor) => (
                       <tr key={vendor.code} className="is-clickable" onClick={() => setSelectedVendor(vendor)}>
-                        <td className="mono">{vendor.code}</td>
+                        <td data-sticky className="mono">{vendor.code}</td>
                         <td>
                           <span className="strong">{vendor.name}</span>
-                          <span className="dim">{vendor.contact_name} · {vendor.email}</span>
+                          <span className="dim">{vendor.contact_name} Ã‚Â· {vendor.email}</span>
                         </td>
-                        <td>{vendor.country ?? '—'}</td>
+                        <td>{vendor.country ?? 'Ã¢â‚¬â€'}</td>
                         <td><span className={badgeClass(vendor.status)}>{statusLabel(vendor.status)}</span></td>
                         <td className="num">{vendor.live_gems}</td>
                         <td className="num strong">{money(vendor.inventory_value, stats?.revenue_currency ?? 'USD')}</td>
@@ -2044,11 +2052,9 @@ export default function AdminConsoleApp() {
                   </tbody>
                 </table>
                 {vendors.length === 0 ? (
-                  <div className="portal-empty">
-                    <div className="portal-empty__mark"><Building2 /></div>
-                    <p className="portal-empty__title">No vendors yet</p>
-                    <p className="portal-empty__sub">Partner onboarding appears here.</p>
-                  </div>
+                  <EmptyState title="No vendors yet">
+                      <p>Partner onboarding appears here.</p>
+                    </EmptyState>
                 ) : null}
               </div>
             )}
@@ -2082,13 +2088,13 @@ export default function AdminConsoleApp() {
 
             {actionError ? <p className="portal-notice">{actionError}</p> : null}
 
-            <div className="portal-card portal-table-wrap">
+            <div className="portal-card portal-table-wrap" tabIndex={0}>
               <table className="portal-table">
-                <thead><tr><th>ID</th><th>Partner</th><th>Kind</th><th>Payload</th><th>Status</th><th className="num">Actions</th></tr></thead>
+                <thead><tr><th scope="col" data-sticky>ID</th><th scope="col">Partner</th><th scope="col">Kind</th><th scope="col">Payload</th><th scope="col">Status</th><th scope="col" className="num">Actions</th></tr></thead>
                 <tbody>
                   {submissions.filter((submission) => !subFilter || submission.status === subFilter).map((submission) => (
                     <tr key={submission.id}>
-                      <td className="mono">{submission.id}</td>
+                      <td data-sticky className="mono">{submission.id}</td>
                       <td>
                         <span className="strong">{submission.vendor_name}</span>
                         <span className="dim">{submission.vendor_code}</span>
@@ -2129,11 +2135,9 @@ export default function AdminConsoleApp() {
                 </div>
               ) : null}
               {submissions.length === 0 ? (
-                <div className="portal-empty">
-                  <div className="portal-empty__mark"><ClipboardCheck /></div>
-                  <p className="portal-empty__title">No submissions</p>
-                  <p className="portal-empty__sub">Partner submissions appear here for moderation.</p>
-                </div>
+                <EmptyState title="No submissions">
+                    <p>Partner submissions appear here for moderation.</p>
+                  </EmptyState>
               ) : null}
             </div>
           </div>
@@ -2163,18 +2167,18 @@ export default function AdminConsoleApp() {
               {actionError ? <p className="portal-notice" style={{ marginTop: 12 }}>{actionError}</p> : null}
             </form>
 
-            <div className="portal-card portal-table-wrap">
+            <div className="portal-card portal-table-wrap" tabIndex={0}>
               <table className="portal-table">
-                <thead><tr><th>Code</th><th>Kind</th><th className="num">Value</th><th className="num">Min</th><th className="num">Used</th><th>Window</th><th>Status</th><th className="num"> </th></tr></thead>
+                <thead><tr><th scope="col" data-sticky>Code</th><th scope="col">Kind</th><th scope="col" className="num">Value</th><th scope="col" className="num">Min</th><th scope="col" className="num">Used</th><th scope="col">Window</th><th scope="col">Status</th><th scope="col" className="num"> </th></tr></thead>
                 <tbody>
                   {discounts.map((discount) => (
                     <tr key={discount.id}>
-                      <td className="mono">{discount.code}</td>
+                      <td data-sticky className="mono">{discount.code}</td>
                       <td style={{ textTransform: 'uppercase', fontSize: 'var(--p-fs-2xs)' }}>{discount.kind}</td>
                       <td className="num">{discount.kind === 'PERCENT' ? `${Number(discount.value)}%` : money(Number(discount.value), stats?.revenue_currency ?? 'USD')}</td>
-                      <td className="num">{discount.min_subtotal ? money(Number(discount.min_subtotal), stats?.revenue_currency ?? 'USD') : '—'}</td>
+                      <td className="num">{discount.min_subtotal ? money(Number(discount.min_subtotal), stats?.revenue_currency ?? 'USD') : 'Ã¢â‚¬â€'}</td>
                       <td className="num">{discount.used_count}{discount.usage_limit ? ` / ${discount.usage_limit}` : ''}</td>
-                      <td style={{ fontSize: 'var(--p-fs-2xs)' }}>{discount.starts_at ? new Date(discount.starts_at).toLocaleDateString('en-GB') : '—'} → {discount.ends_at ? new Date(discount.ends_at).toLocaleDateString('en-GB') : '—'}</td>
+                      <td style={{ fontSize: 'var(--p-fs-2xs)' }}>{discount.starts_at ? new Date(discount.starts_at).toLocaleDateString('en-GB') : 'Ã¢â‚¬â€'} Ã¢â€ â€™ {discount.ends_at ? new Date(discount.ends_at).toLocaleDateString('en-GB') : 'Ã¢â‚¬â€'}</td>
                       <td><span className={discount.active ? 'portal-badge portal-badge--active' : 'portal-badge portal-badge--draft'}>{discount.active ? 'Active' : 'Paused'}</span></td>
                       <td className="num">
                         <div className="portal-inline" style={{ justifyContent: 'flex-end' }}>
@@ -2209,11 +2213,9 @@ export default function AdminConsoleApp() {
                 </tbody>
               </table>
               {discounts.length === 0 ? (
-                <div className="portal-empty">
-                  <div className="portal-empty__mark"><BadgePercent /></div>
-                  <p className="portal-empty__title">No discount codes</p>
-                  <p className="portal-empty__sub">Create the first invitation code above.</p>
-                </div>
+                <EmptyState title="No discount codes">
+                    <p>Create the first invitation code above.</p>
+                  </EmptyState>
               ) : null}
             </div>
           </div>
@@ -2229,22 +2231,22 @@ export default function AdminConsoleApp() {
               </div>
             </div>
             {actionError ? <p className="portal-notice">{actionError}</p> : null}
-            <div className="portal-card portal-table-wrap">
+            <div className="portal-card portal-table-wrap" tabIndex={0}>
               <table className="portal-table">
-                <thead><tr><th>Stone</th><th>Vendor</th><th>Agency / Report</th><th>Issued</th><th>Status</th><th className="num">Actions</th></tr></thead>
+                <thead><tr><th scope="col" data-sticky>Stone</th><th scope="col">Vendor</th><th scope="col">Agency / Report</th><th scope="col">Issued</th><th scope="col">Status</th><th scope="col" className="num">Actions</th></tr></thead>
                 <tbody>
                   {certs.map((cert) => (
                     <tr key={cert.id}>
-                      <td>
-                        <span className="strong">{cert.gemstone_name ?? '—'}</span>
-                        <span className="block mono">{cert.gemstone_ref ?? '—'}</span>
+                      <td data-sticky>
+                        <span className="strong">{cert.gemstone_name ?? 'Ã¢â‚¬â€'}</span>
+                        <span className="block mono">{cert.gemstone_ref ?? 'Ã¢â‚¬â€'}</span>
                       </td>
-                      <td>{cert.vendor_name ?? '—'}<span className="block mono">{cert.vendor_code ?? ''}</span></td>
+                      <td>{cert.vendor_name ?? 'Ã¢â‚¬â€'}<span className="block mono">{cert.vendor_code ?? ''}</span></td>
                       <td>
-                        {cert.agency} · {cert.cert_no}
+                        {cert.agency} Ã‚Â· {cert.cert_no}
                         {cert.url ? <a href={cert.url} target="_blank" rel="noreferrer" className="portal-link" style={{ display: 'block' }}>report</a> : null}
                       </td>
-                      <td>{cert.issued_at ? new Date(cert.issued_at).toLocaleDateString('en-GB') : '—'}</td>
+                      <td>{cert.issued_at ? new Date(cert.issued_at).toLocaleDateString('en-GB') : 'Ã¢â‚¬â€'}</td>
                       <td><span className={cert.verified === 'VERIFIED' ? 'portal-badge portal-badge--active' : cert.verified === 'FLAGGED' ? 'portal-badge portal-badge--rejected' : 'portal-badge portal-badge--pending'}>{cert.verified}</span></td>
                       <td>
                         <div className="portal-inline" style={{ justifyContent: 'flex-end' }}>
@@ -2258,11 +2260,9 @@ export default function AdminConsoleApp() {
                 </tbody>
               </table>
               {certs.length === 0 ? (
-                <div className="portal-empty">
-                  <div className="portal-empty__mark"><ShieldCheck /></div>
-                  <p className="portal-empty__title">No certificates submitted</p>
-                  <p className="portal-empty__sub">Vendor uploads appear here for verification.</p>
-                </div>
+                <EmptyState title="No certificates submitted">
+                    <p>Vendor uploads appear here for verification.</p>
+                  </EmptyState>
               ) : null}
             </div>
           </div>
@@ -2280,18 +2280,16 @@ export default function AdminConsoleApp() {
             </div>
 
             {leads.length === 0 ? (
-              <div className="portal-card portal-empty">
-                <div className="portal-empty__mark"><Mail /></div>
-                <p className="portal-empty__title">No leads yet</p>
-                <p className="portal-empty__sub">Newsletter and viewing requests will appear here.</p>
-              </div>
+              <EmptyState title="No leads yet">
+                  <p>Newsletter and viewing requests will appear here.</p>
+                </EmptyState>
             ) : (
               <div className="space-y-3">
                 {leads.map((lead) => (
                   <div key={lead.id} className="portal-card portal-card--pad flex items-start justify-between gap-4" style={{ padding: 16 }}>
                     <div>
                       <p className="strong" style={{ margin: 0 }}>{lead.email}</p>
-                      <p className="portal-card__sub">{lead.name ?? '—'} · {lead.source} · {new Date(lead.created_at).toLocaleDateString('en-GB')}</p>
+                      <p className="portal-card__sub">{lead.name ?? 'Ã¢â‚¬â€'} Ã‚Â· {lead.source} Ã‚Â· {new Date(lead.created_at).toLocaleDateString('en-GB')}</p>
                     </div>
                     <div className="portal-inline">
                       <span className={badgeClass(lead.status)}>{statusLabel(lead.status)}</span>
@@ -2343,7 +2341,7 @@ export default function AdminConsoleApp() {
             <div className="portal-card portal-card--pad space-y-2">
               <p className="portal-label">Account</p>
               <p style={{ margin: 0, fontSize: 'var(--p-fs-md)', color: 'var(--p-text)' }}>{adminEmail}</p>
-              <p className="portal-mono" style={{ margin: 0 }}>Administrator · full platform</p>
+              <p className="portal-mono" style={{ margin: 0 }}>Administrator Ã‚Â· full platform</p>
               <button type="button" onClick={() => void logout()} className="portal-btn portal-btn--ghost portal-btn--sm" style={{ marginTop: 8 }}>
                 <LogOut /> Sign out
               </button>
@@ -2415,8 +2413,8 @@ export default function AdminConsoleApp() {
               <p className="portal-label">Two-factor authentication</p>
               <p className="portal-card__sub">
                 {twoFactor?.enabled
-                  ? 'Enabled — sign-in requires a 6-digit authenticator code.'
-                  : 'Not enabled — protect the console with an authenticator app.'}
+                  ? 'Enabled Ã¢â‚¬â€ sign-in requires a 6-digit authenticator code.'
+                  : 'Not enabled Ã¢â‚¬â€ protect the console with an authenticator app.'}
               </p>
               {twoFactor?.enabled ? (
                 <div className="portal-inline">
@@ -2444,8 +2442,8 @@ export default function AdminConsoleApp() {
                   <p className="portal-label">Email outbox</p>
                   <p className="portal-card__sub">
                     {outbox
-                      ? `${outbox.summary.queued} queued · ${outbox.summary.sent} sent · ${outbox.summary.failed} failed · ${outbox.summary.provider_configured ? 'provider configured' : 'dev transport (no provider)'}`
-                      : 'Loading…'}
+                      ? `${outbox.summary.queued} queued Ã‚Â· ${outbox.summary.sent} sent Ã‚Â· ${outbox.summary.failed} failed Ã‚Â· ${outbox.summary.provider_configured ? 'provider configured' : 'dev transport (no provider)'}`
+                      : 'LoadingÃ¢â‚¬Â¦'}
                   </p>
                 </div>
                 <button type="button" onClick={() => void dispatchEmails()} disabled={busy} className="portal-btn portal-btn--gold portal-btn--sm">Dispatch queued</button>
@@ -2454,7 +2452,7 @@ export default function AdminConsoleApp() {
                 <div className="space-y-1.5">
                   {outbox.items.map((item) => (
                     <p key={item.id} className="portal-mono" style={{ margin: 0 }}>
-                      {item.state} · {item.to_email} · {item.subject}{item.attempts > 0 ? ` · attempts ${item.attempts}` : ''}
+                      {item.state} Ã‚Â· {item.to_email} Ã‚Â· {item.subject}{item.attempts > 0 ? ` Ã‚Â· attempts ${item.attempts}` : ''}
                     </p>
                   ))}
                 </div>
@@ -2462,13 +2460,13 @@ export default function AdminConsoleApp() {
               {actionError ? <p className="portal-notice">{actionError}</p> : null}
             </div>
 
-            <div className="portal-card portal-table-wrap">
+            <div className="portal-card portal-table-wrap" tabIndex={0}>
               <table className="portal-table">
-                <thead><tr><th>Action</th><th>Actor</th><th>Entity</th><th className="num">When</th></tr></thead>
+                <thead><tr><th scope="col" data-sticky>Action</th><th scope="col">Actor</th><th scope="col">Entity</th><th scope="col" className="num">When</th></tr></thead>
                 <tbody>
                   {audit.map((entry) => (
                     <tr key={entry.id}>
-                      <td className="mono">{entry.action}</td>
+                      <td data-sticky className="mono">{entry.action}</td>
                       <td>{entry.actor_kind}</td>
                       <td>{entry.entity_kind}{entry.entity_id ? ` #${entry.entity_id}` : ''}</td>
                       <td className="num">{new Date(entry.created_at).toLocaleString('en-GB')}</td>
@@ -2477,11 +2475,9 @@ export default function AdminConsoleApp() {
                 </tbody>
               </table>
               {audit.length === 0 ? (
-                <div className="portal-empty">
-                  <div className="portal-empty__mark"><Activity /></div>
-                  <p className="portal-empty__title">No privileged actions yet</p>
-                  <p className="portal-empty__sub">The ledger begins with the first operator action.</p>
-                </div>
+                <EmptyState title="No privileged actions yet">
+                    <p>The ledger begins with the first operator action.</p>
+                  </EmptyState>
               ) : null}
             </div>
           </div>
@@ -2497,14 +2493,14 @@ export default function AdminConsoleApp() {
                 autoFocus
                 value={paletteQuery}
                 onChange={(event) => setPaletteQuery(event.target.value)}
-                placeholder="Search orders, gems, partners, pages…"
+                placeholder="Search orders, gems, partners, pagesÃ¢â‚¬Â¦"
                 aria-label="Search"
               />
               <kbd>ESC</kbd>
             </div>
             <div className="portal-palette__list">
               {visiblePalette.length === 0 ? (
-                <p className="portal-palette__empty">Nothing matches “{paletteQuery}”.</p>
+                <p className="portal-palette__empty">Nothing matches Ã¢â‚¬Å“{paletteQuery}Ã¢â‚¬Â.</p>
               ) : (
                 visiblePalette.map((entry, index) => {
                   const previous = visiblePalette[index - 1];
