@@ -1,60 +1,95 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+
+import { EditorialShell } from '@/components/system/EditorialShell';
+import { SectionHeader } from '@/components/system/SectionHeader';
 import { SITE_URL } from '@/lib/mgh/site-url';
 
-// M6 editorial migration: static client-approved marketing copy, ported
-// verbatim from the reference applet (no CMS seam for this page in the repo;
-// the order add-on seam is commerce-side and unchanged).
-const LEDE =
-  'Comprehensive atelier care covering annual claw tension inspection, ultrasonic bath or gentle solvent cleaning, and repolishing of minor facet abrasions.';
+/**
+ * The three care items are the client-approved marketing copy the route
+ * already carried (ported verbatim from the reference applet). No service
+ * interval, exclusion or guarantee was added.
+ */
+const CARE = [
+  {
+    name: 'Annual prong and bezel seat check',
+    body: 'Microscopic inspection of claw tips and under-gallery seats at our Geneva, New York, or London salons.',
+  },
+  {
+    name: 'Mineral-safe cleaning protocol',
+    body: 'Untreated corundum and spinel undergo calibrated steam and ultrasonic cleaning; oiled emeralds and cleavage-sensitive tanzanites are cleaned strictly by hand with non-solvent botanical solutions.',
+  },
+  {
+    name: 'Complimentary first ring sizing',
+    body: 'Within 90 days of delivery on all solitaire, bezel, and trilogy ring settings.',
+  },
+] as const;
 
 export const metadata: Metadata = {
-  title: 'Maison Lifetime Protection & Lapidary Care Plan',
-  description: LEDE,
+  title: 'The Maison care plan | Maihan Gems',
+  description:
+    'An annual seat check, mineral-safe cleaning and the first resizing, on every mounted piece the house makes.',
   alternates: { canonical: `${SITE_URL}/protection-plan` },
 };
 
 export default function ProtectionPlanPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      <nav aria-label="Breadcrumb" className="text-xs text-[#52504C]">
-        <ol className="flex items-center gap-2">
-          <li><Link href="/" className="hover:text-[#141413]">Home</Link></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-medium text-[#141413]">Protection Plan</li>
+    <EditorialShell
+      crumbs={[{ label: 'Home', href: '/' }, { label: 'Protection plan' }]}
+      eyebrow="Stewardship"
+      title="The Maison care plan."
+      description="What every mounted piece includes after it leaves the bench: an annual seat check, cleaning that suits the stone, and the first resizing."
+      measure="wide"
+      aside={
+        <aside className="mp-aside" aria-labelledby="care-glance">
+          <h2 className="mp-panel__title" id="care-glance">
+            At a glance
+          </h2>
+
+          <dl className="mp-deflist">
+            <div>
+              <dt>Who it is for</dt>
+              <dd>Every mounted piece the house makes.</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>Geneva, New York and London salons.</dd>
+            </div>
+            <div>
+              <dt>How to arrange it</dt>
+              <dd>Write to the house. A service visit is confirmed by email.</dd>
+            </div>
+          </dl>
+
+          <div className="mp-aside__action">
+            <Link className="mp-action mp-action--primary" href="/contact">
+              Arrange a service visit
+            </Link>
+          </div>
+        </aside>
+      }
+    >
+      <section aria-labelledby="care-items">
+        <SectionHeader
+          id="care-items"
+          title="What every mounted piece includes."
+          line="Care follows the piece after it is collected."
+        />
+
+        <ol className="mp-ledger mp-ledger--plain">
+          {CARE.map((item) => (
+            <li className="mp-ledger__row" key={item.name}>
+              <h3 className="mp-ledger__name">{item.name}</h3>
+              <p className="mp-ledger__body">{item.body}</p>
+            </li>
+          ))}
         </ol>
-      </nav>
 
-      <div className="border-b border-[#E2DFD7] pb-6 space-y-2">
-        <p className="text-xs font-[family-name:var(--font-mono)] text-[#78756F]">
-          STEWARDSHIP &amp; ATELIER MAINTENANCE
+        <p className="mp-note">
+          This plan applies to mounted pieces. Loose stones are governed by the{' '}
+          <Link href="/policy/shipping-and-returns">delivery and returns policy</Link>.
         </p>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold text-[#141413]">
-          Maison Protection &amp; Lapidary Care Plan
-        </h1>
-        <p className="text-base text-[#52504C] leading-relaxed">{LEDE}</p>
-      </div>
-
-      <div className="rounded border border-[#E2DFD7] bg-white p-6 space-y-4 text-sm text-[#52504C]">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[#141413]">
-          What Is Included With Every Mounted Piece
-        </h2>
-        <ul className="list-disc pl-5 space-y-2 text-xs leading-relaxed">
-          <li>
-            <strong>Annual Prong &amp; Bezel Seat Check:</strong> Microscopic inspection of claw tips
-            and under-gallery seats at our Geneva, New York, or London salons.
-          </li>
-          <li>
-            <strong>Mineral-Safe Cleaning Protocol:</strong> Untreated corundum and spinel undergo
-            calibrated steam and ultrasonic cleaning; oiled emeralds and cleavage-sensitive
-            tanzanites are cleaned strictly by hand with non-solvent botanical solutions.
-          </li>
-          <li>
-            <strong>Complimentary First Ring Sizing:</strong> Within 90 days of delivery on all
-            solitaire, bezel, and trilogy ring settings.
-          </li>
-        </ul>
-      </div>
-    </div>
+      </section>
+    </EditorialShell>
   );
 }

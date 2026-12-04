@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MapPin } from 'lucide-react';
 
-import { ContactViewingFormClient } from '@/components/mgh/content/ContactViewingFormClient';
+import { ContactForm } from '@/components/editorial/ContactForm';
+import { EditorialShell } from '@/components/system/EditorialShell';
+import { ORGANIZATION_EVIDENCE } from '@/lib/jsonld';
 import { SITE_URL } from '@/lib/mgh/site-url';
 
-const LEDE =
-  'Reserve a private viewing in Geneva, New York, or London.';
+const identity = ORGANIZATION_EVIDENCE;
+const dialable = identity.telephone.replace(/[^+\d]/g, '');
 
 export const metadata: Metadata = {
-  title: 'Private Viewing Concierge — Maihan Gems',
-  description: LEDE,
+  title: 'Contact the house | Maihan Gems',
+  description: 'Private viewings, commissions and questions about a stone. The house replies by email.',
   alternates: { canonical: `${SITE_URL}/contact` },
 };
 
@@ -20,54 +21,50 @@ export default async function ContactPage({
   searchParams: Promise<{ salon?: string; sku?: string }>;
 }) {
   const sp = await searchParams;
-  // Private viewings are arranged personally — showrooms list returns with
-  // the Sanity content increment (ADR-036). Honest single card meanwhile. 
 
   return (
-    <div className="golden-cloud-gallery text-[#181613] font-[family-name:var(--font-eb-garamond)] min-h-[82vh]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-        <nav aria-label="Breadcrumb" className="text-xs uppercase tracking-[0.22em] text-[#7A7060]">
-          <ol className="flex items-center gap-2">
-            <li><Link href="/" className="hover:text-[#181613]">Home</Link></li>
-            <li aria-hidden="true">·</li>
-            <li aria-current="page" className="text-[#8B6B23] font-semibold">Private Viewing</li>
-          </ol>
-        </nav>
+    <EditorialShell
+      crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+      eyebrow="Private client services"
+      title="Contact the house."
+      description="Viewings, commissions and questions about a stone. The house replies by email."
+      measure="wide"
+      aside={
+        <aside className="mp-aside" aria-labelledby="contact-house">
+          <h2 className="mp-panel__title" id="contact-house">
+            The house
+          </h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-3">
-              <p className="text-xs uppercase tracking-[0.28em] text-[#9A7B2C] font-semibold">
-                SALON CONCIERGE
-              </p>
-              <div className="w-10 h-[1.5px] bg-[#C5A059]" />
-              <h1 className="text-4xl sm:text-5xl font-normal text-[#181613] tracking-tight">
-                Private Viewing
-              </h1>
-              <p className="text-base text-[#5C5346] leading-relaxed">{LEDE}</p>
-            </div>
+          <address className="mp-note">
+            {identity.streetAddress}
+            <br />
+            {identity.addressLocality}, {identity.addressRegion} {identity.postalCode}
+            <br />
+            <a href={`tel:${dialable}`}>{identity.telephone}</a>
+          </address>
 
-            <div className="space-y-4">
-              <div
-                className="rounded-[22px] border border-[#E5D4B3] bg-white/95 p-6 shadow-[0_10px_28px_rgba(185,150,75,0.08)] space-y-1.5"
-              >
-                <p className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.22em] text-[#8B6B23] font-semibold">
-                  <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
-                  <span>By appointment</span>
-                </p>
-                <p className="text-xl text-[#181613] font-medium">Private Viewing</p>
-                <p className="text-sm text-[#5C5346]">
-                  Viewings are arranged personally with the house. Our gemmologist confirms a time after your request.
-                </p>
-              </div>
-            </div>
+          <p className="mp-note">
+            Viewings are by appointment, in Geneva, New York or London. The house confirms a time by
+            email.
+          </p>
+
+          <div className="mp-aside__action">
+            <Link className="mp-action" href="/showrooms">
+              See the three salons
+            </Link>
           </div>
-
-          <div className="lg:col-span-7">
-            <ContactViewingFormClient initialSalon={sp.salon} initialSku={sp.sku} />
-          </div>
-        </div>
+        </aside>
+      }
+    >
+      <div className="mp-panel mp-panel--form">
+        <h2 className="mp-panel__title">Send a request</h2>
+        <ContactForm initialSalon={sp.salon} initialSku={sp.sku} />
       </div>
-    </div>
+
+      <p className="mp-note">
+        For an order already placed, <Link href="/account">your account</Link> holds its status and
+        the quickest route to the house.
+      </p>
+    </EditorialShell>
   );
 }

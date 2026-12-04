@@ -1,65 +1,100 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+
+import { EditorialShell } from '@/components/system/EditorialShell';
+import { SectionHeader } from '@/components/system/SectionHeader';
 import { SITE_URL } from '@/lib/mgh/site-url';
 
-// M6 editorial migration: static client-approved marketing copy, ported
-// verbatim from the reference applet (no CMS seam for this page in the repo).
-const LEDE =
-  'Transparent 3-, 6-, and 12-month vault acquisition schedules for loose gemstones and custom Geneva commissions, with zero early-settlement penalties.';
+/**
+ * The three terms are the client-approved marketing copy the route already
+ * carried (ported verbatim from the reference applet). Only their casing and
+ * their presentation changed: no rate, threshold, schedule or promise was
+ * added, and no example payment or calculator was introduced.
+ */
+const TERMS = [
+  {
+    label: 'Term 01 · Bespoke bench',
+    name: '50% / 50% commission split',
+    body: 'For Design Your Own commissions: 50% deposit upon loose stone reservation and CAD approval; 50% balance upon completed Geneva assay hallmarking prior to dispatch.',
+  },
+  {
+    label: 'Term 02 · Three-month vault hold',
+    name: '0% APR three-tranche schedule',
+    body: 'Three equal monthly wire tranches while the specimen remains insured in our Geneva vault. Dispatched immediately upon final tranche reconciliation.',
+  },
+  {
+    label: 'Term 03 · Institutional memo',
+    name: 'Private collector credit line',
+    body: 'Available by application through our Geneva, New York, or London salons for acquisitions exceeding $15,000 USD.',
+  },
+] as const;
 
 export const metadata: Metadata = {
-  title: 'Private Vault Financing & Staged Settlement',
-  description: LEDE,
+  title: 'Vault financing and staged settlement | Maihan Gems',
+  description:
+    'An agreed schedule for a loose stone or a Geneva commission, settled in more than one payment.',
   alternates: { canonical: `${SITE_URL}/financing` },
 };
 
 export default function FinancingPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      <nav aria-label="Breadcrumb" className="text-xs text-[#52504C]">
-        <ol className="flex items-center gap-2">
-          <li><Link href="/" className="hover:text-[#141413]">Home</Link></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-medium text-[#141413]">Vault Financing</li>
+    <EditorialShell
+      crumbs={[{ label: 'Home', href: '/' }, { label: 'Financing' }]}
+      eyebrow="Client treasury"
+      title="Vault financing and staged settlement."
+      description="An agreed schedule for a loose stone or a Geneva commission, settled in more than one payment."
+      measure="wide"
+      aside={
+        <aside className="mp-aside" aria-labelledby="financing-glance">
+          <h2 className="mp-panel__title" id="financing-glance">
+            At a glance
+          </h2>
+
+          <dl className="mp-deflist">
+            <div>
+              <dt>What this is</dt>
+              <dd>A written schedule that settles one acquisition in more than one payment.</dd>
+            </div>
+            <div>
+              <dt>Who it is for</dt>
+              <dd>Clients acquiring a loose stone or commissioning a setting in Geneva.</dd>
+            </div>
+            <div>
+              <dt>How it starts</dt>
+              <dd>By application through the house.</dd>
+            </div>
+          </dl>
+
+          <div className="mp-aside__action">
+            <Link className="mp-action mp-action--primary" href="/contact">
+              Arrange a conversation
+            </Link>
+          </div>
+        </aside>
+      }
+    >
+      <section aria-labelledby="financing-terms">
+        <SectionHeader
+          id="financing-terms"
+          title="Three ways to settle."
+          line="A commission split, a three-month hold, or a credit line by application."
+        />
+
+        <ol className="mp-ledger">
+          {TERMS.map((term) => (
+            <li className="mp-ledger__row" key={term.label}>
+              <p className="mp-ledger__label">{term.label}</p>
+              <h3 className="mp-ledger__name">{term.name}</h3>
+              <p className="mp-ledger__body">{term.body}</p>
+            </li>
+          ))}
         </ol>
-      </nav>
 
-      <div className="border-b border-[#E2DFD7] pb-6 space-y-2">
-        <p className="text-xs font-[family-name:var(--font-mono)] text-[#78756F]">
-          CLIENT TREASURY SERVICES
+        <p className="mp-note">
+          Schedules are agreed case by case. Nothing on this page is a quote. The{' '}
+          <Link href="/policy/terms-of-service">terms of sale</Link> govern the contract.
         </p>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold text-[#141413]">
-          Private Vault Financing &amp; Staged Settlement
-        </h1>
-        <p className="text-base text-[#52504C] leading-relaxed">{LEDE}</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
-        <div className="rounded border border-[#E2DFD7] bg-white p-6 space-y-2">
-          <p className="font-[family-name:var(--font-mono)] text-[#78756F]">TERM 01 · BESPOKE BENCH</p>
-          <h2 className="text-lg font-semibold text-[#141413]">50% / 50% Commission Split</h2>
-          <p className="text-[#52504C] leading-relaxed">
-            For Design Your Own commissions: 50% deposit upon loose stone reservation and CAD
-            approval; 50% balance upon completed Geneva assay hallmarking prior to dispatch.
-          </p>
-        </div>
-        <div className="rounded border border-[#E2DFD7] bg-white p-6 space-y-2">
-          <p className="font-[family-name:var(--font-mono)] text-[#78756F]">TERM 02 · 3-MONTH VAULT HOLD</p>
-          <h2 className="text-lg font-semibold text-[#141413]">0% APR 3-Tranche Schedule</h2>
-          <p className="text-[#52504C] leading-relaxed">
-            Three equal monthly wire tranches while the specimen remains insured in our Geneva
-            vault. Dispatched immediately upon final tranche reconciliation.
-          </p>
-        </div>
-        <div className="rounded border border-[#E2DFD7] bg-white p-6 space-y-2">
-          <p className="font-[family-name:var(--font-mono)] text-[#78756F]">TERM 03 · INSTITUTIONAL MEMO</p>
-          <h2 className="text-lg font-semibold text-[#141413]">Private Collector Credit Line</h2>
-          <p className="text-[#52504C] leading-relaxed">
-            Available by application through our Geneva, New York, or London salons for acquisitions
-            exceeding $15,000 USD.
-          </p>
-        </div>
-      </div>
-    </div>
+      </section>
+    </EditorialShell>
   );
 }
