@@ -1861,5 +1861,17 @@ converted library is now served from Cloudflare:
   public launch, attach a custom media domain or ImageKit and rerun the cutover
   with the new base.
 
-Next: configure ImageKit/custom delivery domain, upload private certificates,
-and add an honest placeholder for `T-TOU-TRM-TH002-00009` (no source media).
+**2026-12-04 PRODUCTION MEDIA DOMAIN — PENDING DNS.** The domain
+`maihangems.com` is registered at GoDaddy (`ns75/ns76.domaincontrol.com`) and
+was not in Cloudflare. A full Cloudflare zone was created
+(`5b27ca40c86756524b01f32e10eed053`, status `pending`) and assigned:
+`luciana.ns.cloudflare.com`, `salvador.ns.cloudflare.com`.
+The domain has no MX or TXT records, so the nameserver change will not break
+email. Once the zone is active, attach `media.maihangems.com` to
+`maihan-gems-public`, then rerun `media:r2-cutover` with
+`https://media.maihangems.com` and verify again. No ImageKit credentials exist
+in the environment, so the custom domain is the zero-cost delivery path.
+
+Next: complete the GoDaddy nameserver change, attach the media subdomain, upload
+private certificates, and add an honest placeholder for
+`T-TOU-TRM-TH002-00009` (no source media).
