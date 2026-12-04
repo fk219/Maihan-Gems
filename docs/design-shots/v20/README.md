@@ -109,10 +109,10 @@ two-class scope was applied to `.mp-next__title` and `.mp-ledger__name`.
 | `/policy` | wide | masthead + count | `SectionHeader` + 5 `EditorialCard` | — |
 | `/policy/[policySlug]` | prose | masthead, kicker eyebrow | `Prose` + `ArticleSections` | `NextReading` |
 | `/showrooms` | wide | masthead + count | `SectionHeader` + 3 `EditorialCard` | `SectionHeader` + one action |
-| `/showrooms/[showroomSlug]` | wide + aside | masthead | `Prose` (description, capabilities, protocol) | aside address + `NextReading` |
-| `/contact` | wide + aside | masthead | form panel | observed address panel + note |
-| `/financing` | wide + aside | masthead | term sheet (3 rows) | "At a glance" + one action |
-| `/protection-plan` | wide + aside | masthead | care schedule (3 rows) | "At a glance" + one action |
+| `/showrooms/[showroomSlug]` | wide + aside | masthead | `Prose` (description, capabilities, protocol) | companion address/hours + `NextReading` |
+| `/contact` | wide + aside | masthead | form panel; companion column: the observed address | — |
+| `/financing` | wide + aside | masthead | term sheet (3 rows); companion column: "At a glance" + one action | — |
+| `/protection-plan` | wide + aside | masthead | care schedule (3 rows); companion column: "At a glance" + one action | — |
 | `/unsubscribe` | narrow | masthead | one panel | the confirmation replaces the form |
 
 ### Theme conformance
@@ -136,12 +136,12 @@ two-class scope was applied to `.mp-next__title` and `.mp-ledger__name`.
 
 ### The editorial tile
 
-Same geometry as `RecordCard` (20 px tray, 4 px mount, 16 px band radius, the
+Same geometry as `RecordCard` (20 px tray, 4 px mount, a 16 px band radius, the
 masked gold hairline, the 2 px dark-gold focus ring, one anchor, one tab stop),
-same body order (kind → name → facts → action), same hover (a 2 px lift, never a
-scale). It carries **no media**: a written entry has no photograph, and filling
-the 4:5 window with a stone would claim an image the piece does not have. The
-band holds the entry's own kind and date.
+same body order (kind → name → line of text → action), same hover (a 2 px lift,
+never a scale). It carries **no media**: a written entry has no photograph, and
+filling a media window with a stone would claim an image the piece does not
+have. The band holds the entry's own kind and date.
 
 ---
 
@@ -157,8 +157,8 @@ it) and one action.
 
 Neither page adds a rate, a term or a guarantee. The three financing terms and
 the three care items are the client-approved copy the routes already carried,
-reproduced verbatim apart from sentence casing. Two claims were **not** carried
-forward:
+reproduced verbatim apart from sentence casing. One claim was not carried
+forward, and nothing was added:
 
 - the old financing lede promised "3-, 6-, and 12-month schedules" while its
   three terms describe a 50/50 commission split, a three-month tranche schedule
@@ -208,12 +208,12 @@ offers the way back to the pages that exist. Nothing is written to fill the gap.
 | `/policy/<unknown>` | "No policy at this address." | no `POLICY_PAGES` record, including the accessor's alias map (`privacy`, `terms`, `returns`, `treatment`, `ethics`) |
 | `/showrooms/<unknown>` | "No salon at this address." | no `SHOWROOMS` record for the slug |
 | `/education/<unknown path>` | "No note at this address." | no `EDUCATION_ARTICLES` record for the path or its last segment |
-| `/about` if the content module is empty | "No house page at this address." | the index content is the page; the guard renders the same state |
 
-Each route also has a list-level guard (`EmptyState`) for an empty content set on
-`/blog`, `/policy`, `/showrooms` and `/education`. Those five guards are **not
-reachable** in this build because every list has records, so they are not
-measured; the reachable six are.
+The about index has the same guard for a missing index record, and the four
+indexes (`/blog`, `/policy`, `/showrooms`, `/education`) guard an empty list.
+Those five guards are **not reachable** in this build because every content set
+has records, so they are not measured. The five measured empty states are the
+five leaf routes above.
 
 The content itself is the repo's existing fixture layer
 (`lib/mgh/fixtures/content.ts`), the same layer the catalogue renders. The
@@ -309,8 +309,8 @@ What that is, and what it is not:
    lowest ~110 px of a phone screen. It is a required, pre-existing notice; the
    full-page captures pin it to the end of the document.
 8. **The index-level empty guards are unmeasured.** Every content list has
-   records in this build, so the five list-level `EmptyState` guards cannot be
-   reached without emptying the fixture module. The six reachable empty states
+   records in this build, so the five index `EmptyState` guards cannot be
+   reached without emptying the fixture module. The five reachable empty states
    are measured at all four widths.
 
 ---

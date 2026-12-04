@@ -28,12 +28,13 @@
   with an "At a glance" column (what it is / who it is for) and one action; the
   existing terms are reproduced verbatim and no rate, threshold or guarantee was
   added. `/unsubscribe` is one field, one button and one confirmation.
-- **Honest empty.** Six reachable states (`about`, `blog`, `policy`, `showrooms`
-  and `education` leaves with an unknown slug, plus the empty about index) render
-  an H1 "Not yet published." and a specific "No ... at this address." block with
-  the way back. Nothing is written to fill the gap. Content is the repo's
-  existing fixture layer, disclosed by the unchanged site-wide demo badge; the
-  source archive extracted no content (`[OBSERVED][DEFECT D5]`).
+- **Honest empty.** Five reachable states (the five leaf routes with an unknown
+  slug) render an H1 "Not yet published." and a specific "No ... at this
+  address." block with the way back. Nothing is written to fill the gap. Content
+  is the repo's existing fixture layer, disclosed by the unchanged site-wide
+  demo badge; the source archive extracted no content (`[OBSERVED][DEFECT D5]`).
+  The about index guard and the four list-level index guards are unreachable in
+  this build and are not measured.
 - **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` empty;
   tests 618 passed / 21 skipped; slop clean; token scan clean (0 raw colour,
   radius, shadow, duration or font size in the phase5 block or new components);
@@ -55,8 +56,8 @@
   the lede is the article's opening paragraph. The showroom leaf is a split
   (address/hours beside the prose). Per-salon telephone numbers are fixture
   values and are not printed. The fixture's own em dashes are preserved; no new
-  sentence uses one. The five list-level empty guards are unreachable in this
-  build (every list has records) and are not measured. `ComingSoon`,
+  sentence uses one. The five index empty guards are unreachable in this build
+  (every content set has records) and are not measured. `ComingSoon`,
   `ContactViewingFormClient` and `UnsubscribeForm` are deleted.
 
 ---
