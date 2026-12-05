@@ -1986,6 +1986,31 @@ return actual JSON-LD Product data and images:
 - Tests: fresh-api **58/58** (3 new slug/media regression tests), web
   **213 passed / 5 skipped**.
 
+**2026-12-06 DATABASE CONSOLIDATED TO ONE LIVE DATABASE.** The Neon branch now
+contains only `maihan_dev` plus Neon's internal `postgres` database.
+- Dropped `neondb` (8 legacy tables, 481 old products) and `maihan_verify`
+  (empty). Neither was used by the application.
+- Before dropping, both databases and the legacy `maihan_dev.public` schema
+  were exported to `var/backups/pre-consolidation-2026-12-06/`
+  (`neondb.json`, `maihan_dev.json`, `SCHEMA_COMPARISON.json`,
+  `MANIFEST.json` with SHA-256). `var/` is Git-ignored.
+- `maihan_dev.fresh` is the only schema the app uses: **56 tables, 471
+  columns, 56 foreign keys, 161 indexes, 25 applied migrations**.
+- Live counts after consolidation: **2 vendors, 7,759 gemstones, 285 products,
+  10,349 settings, 79,293 assets, 8,044 submissions, 0 rejected**.
+- Source scan found no application table reference outside `fresh`; the only
+  `public` objects used are `public.similarity` / `gin_trgm_ops` (pg_trgm for
+  search), so the legacy `public` tables remain archived in place and were not
+  dropped.
+- Schema comparison: all 8 `neondb` tables map to `fresh` equivalents; 35 of
+  85 legacy `maihan_dev.public` tables map to `fresh`; the remaining 50 are
+  from the earlier pre-fresh architecture and are unused by the current app.
+  No missing table or column required by the running application was found.
+- The application `.env` points at `maihan_dev`; API, storefront, admin and
+  vendor portal were re-verified after the drop (admin $32,870,879 / 8,044
+  submissions; Starlanka 5,303 lifetime / 5,272 live). fresh-api tests
+  **58/58** passed after consolidation.
+
 Next: complete the `maihangems.com` nameserver change for the production media
 domain, then continue storefront polish on the complete 8,044-row catalogue.
 Certificates remain deferred until a number or a private document is available.
