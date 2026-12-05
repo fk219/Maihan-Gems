@@ -141,6 +141,7 @@ in the source; the screenshot shows the state the build can actually produce.
 | Home page chunk | **3.796 KB → 3.796 KB (0.000)** |
 | Keyboard: first 14 tab stops on 5 routes | **14/14 with a visible focus indicator** |
 | Reduced motion, 5 routes | transitions **0.01 ms**, 0 hidden reveals, all text present |
+| Internal destinations on the 9 reachable converted routes | **83 checked, 0 failing** (200s; 0 hash misses) |
 
 ### The 0.1 KB, stated exactly
 
@@ -183,6 +184,7 @@ timeout is recorded here rather than hidden.
   console errors, H1, page height, screenshot path.
 - `layout-measurements.json` — the values in §1.
 - `initial-js-before.json`, `initial-js.json` — the JS gate.
+- `link-check.json` — 83 internal destinations and their status.
 
 The demo badge and the concierge launcher are fixed chrome. In a full-page
 capture they appear at their viewport position, which can fall over mid-page
@@ -221,4 +223,5 @@ node apps/web/scripts/v24-editorial-audit.mjs
 node apps/web/scripts/v24-layout-measure.mjs
 node apps/web/scripts/v24-initial-js.mjs
 node apps/web/scripts/v24-motion-focus.mjs
+node apps/web/scripts/v24-link-check.mjs
 ```

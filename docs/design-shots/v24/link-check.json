@@ -1,0 +1,670 @@
+{
+  "base": "http://localhost:3240",
+  "checked": 83,
+  "results": [
+    {
+      "path": "/",
+      "hash": "#main-content",
+      "from": "/",
+      "text": "Skip to main content",
+      "status": 200,
+      "hashOk": true
+    },
+    {
+      "path": "/contact",
+      "hash": "",
+      "from": "/",
+      "text": "Book a Visit →",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties",
+      "hash": "",
+      "from": "/",
+      "text": "Gemstones",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/jewellery",
+      "hash": "",
+      "from": "/",
+      "text": "Fine Jewelry",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/settings",
+      "hash": "",
+      "from": "/",
+      "text": "Settings",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own",
+      "hash": "",
+      "from": "/",
+      "text": "DYOJ",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/about",
+      "hash": "",
+      "from": "/",
+      "text": "About Us",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/concierge",
+      "hash": "",
+      "from": "/",
+      "text": "AI Gemologist",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/favorites",
+      "hash": "",
+      "from": "/",
+      "text": "",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/compare",
+      "hash": "",
+      "from": "/",
+      "text": "",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/tanzanite",
+      "hash": "",
+      "from": "/",
+      "text": "TanzaniteZoisite · 6.5-7.0 Mohs",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/sapphire",
+      "hash": "",
+      "from": "/",
+      "text": "SapphireCorundum · 9.0 Mohs",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/emerald",
+      "hash": "",
+      "from": "/",
+      "text": "EmeraldBeryl · 7.5-8.0 Mohs",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/ruby",
+      "hash": "",
+      "from": "/",
+      "text": "RubyCorundum · 9.0 Mohs",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/spinel",
+      "hash": "",
+      "from": "/",
+      "text": "SpinelMagnesium Aluminium Oxide · 8.0 Mohs",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/tourmaline",
+      "hash": "",
+      "from": "/",
+      "text": "TourmalineElbaite / Cuprian Tourmaline · 7.0-7.5 Mohs",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/gemstones",
+      "hash": "",
+      "from": "/",
+      "text": "Enter the vault",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/merelani-violetish-blue-tanzanite-1-31ct",
+      "hash": "",
+      "from": "/",
+      "text": "Loose stone1.31 ct Violetish Blue TanzaniteTanzanite · 1.31 ",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/ratnapura-cornflower-blue-sapphire-2-04ct",
+      "hash": "",
+      "from": "/",
+      "text": "Loose stone2.04 ct Cornflower Blue SapphireSapphire · 2.04 c",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/muzo-octagon-emerald-1-85ct",
+      "hash": "",
+      "from": "/",
+      "text": "Loose stone1.85 ct Muzo Green Octagonal EmeraldEmerald · 1.8",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/verdant-drop",
+      "hash": "",
+      "from": "/",
+      "text": "Verdant Drop4.32 ct · $18,500View the record",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/elysian-ring",
+      "hash": "",
+      "from": "/",
+      "text": "Elysian Ring2.15 ct · $12,800View the record",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/ar/webar-tz-0131",
+      "hash": "",
+      "from": "/",
+      "text": "Open the try-on studio",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/pairs",
+      "hash": "",
+      "from": "/",
+      "text": "Matched pairs",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/search",
+      "hash": "",
+      "from": "/",
+      "text": "Search the catalogue",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/about/atelier",
+      "hash": "",
+      "from": "/",
+      "text": "The atelier",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/about/provenance",
+      "hash": "",
+      "from": "/",
+      "text": "Provenance",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/blog",
+      "hash": "",
+      "from": "/",
+      "text": "The Journal",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/education",
+      "hash": "",
+      "from": "/",
+      "text": "Reading room",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/showrooms",
+      "hash": "",
+      "from": "/",
+      "text": "Salons",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/account",
+      "hash": "",
+      "from": "/",
+      "text": "Your account",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/cart",
+      "hash": "",
+      "from": "/",
+      "text": "Your bag",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/policy/shipping-and-returns",
+      "hash": "",
+      "from": "/",
+      "text": "Delivery & returns",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/policy/treatment-disclosure",
+      "hash": "",
+      "from": "/",
+      "text": "Treatment disclosure",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/policy",
+      "hash": "",
+      "from": "/",
+      "text": "Policies",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/policy/privacy",
+      "hash": "",
+      "from": "/",
+      "text": "Privacy",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/policy/terms",
+      "hash": "",
+      "from": "/",
+      "text": "Terms",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/browse",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Open the filter view",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/alexandrite",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Gemstone familyAlexandriteChrysoberyl · 1 stoneView the reco",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/tsavorite",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Gemstone familyTsavorite GarnetGrossular Garnet · 1 stoneVie",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/rings",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Gemstone familyFine RingsDiamond & Precious Corundum · 1 sto",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/varieties/necklaces",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Gemstone familyHigh Jewellery PendantsEmerald & Diamond · 1 ",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/colour/violet-blue",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Violetish Blue4 stones",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/colour/blue",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Royal & Cornflower Blue4 stones",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/colour/green",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Muzo & Tsavo Green6 stones",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/colour/red",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Crimson & Pigeon Blood2 stones",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/colour/pink-orange",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Padparadscha & Mahenge Pink2 stones",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/colour/teal",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Lagoon & Montana Teal2 stones",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/merelani-cushion-tanzanite-2-84ct",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Loose stone2.84 ct Deep Violet-Blue TanzaniteTanzanite · 2.8",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/merelani-octagon-tanzanite-4-12ct",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Loose stone4.12 ct Royal Indigo TanzaniteTanzanite · 4.12 ct",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/merelani-oval-tanzanite-1-95ct",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Loose stone1.95 ct Lavender-Blue TanzaniteTanzanite · 1.95 c",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/ilakaka-royal-blue-sapphire-3-18ct",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Loose stone3.18 ct Royal Blue SapphireSapphire · 3.18 ct · M",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/ceylon-padparadscha-sapphire-1-56ct",
+      "hash": "",
+      "from": "/gemstones",
+      "text": "Loose stone1.56 ct Lotus Padparadscha SapphireSapphire · 1.5",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/mahenge-pink-spinel-earring-pair-2-90ct",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "Matched pair2.90 ct tw Matched Mahenge Spinel PairSpinel · 2",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/merelani-round-tanzanite-earring-pair-2-64ct",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "Matched pair2.64 ct tw Matched Round Tanzanite PairTanzanite",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/ceylon-cornflower-sapphire-earring-pair-3-10ct",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "Matched pair3.10 ct tw Ceylon Cornflower Sapphire PairSapphi",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/muzo-octagon-emerald-earring-pair-2-20ct",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "Matched pair2.20 ct tw Muzo Step-Cut Emerald PairEmerald · 2",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/settings/SET-ARCH-SOL-01",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "SettingArchitectural Cathedral Solitaire RingRing · Low-Prof",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/settings/SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "SettingMonolith Flushed Bezel Signet RingRing · Protective A",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/settings/SET-TRILOGY-TAPER-03",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "SettingTapered Baguette Atelier RingRing · Three-Stone Archi",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/settings/SET-EAR-DROP-04",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "SettingArticulated Salon Drop Earring MountingsEarrings · Ma",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/settings/SET-EAR-STUD-05",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "SettingFour-Claw Low-Center Earring StudsEarrings · Matched ",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/settings/SET-PEND-SOL-06",
+      "hash": "",
+      "from": "/jewellery",
+      "text": "SettingCompass-Claw Architectural PendantPendant · Solitaire",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/tanzanite",
+      "hash": "#main-content",
+      "from": "/tanzanite",
+      "text": "Skip to main content",
+      "status": 200,
+      "hashOk": true
+    },
+    {
+      "path": "/tanzanite/merelani-violetish-blue-tanzanite-1-31ct",
+      "hash": "",
+      "from": "/tanzanite",
+      "text": "Loose stone1.31 ct Violetish Blue TanzaniteTanzanite · 1.31 ",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/tanzanite/merelani-cushion-tanzanite-2-84ct",
+      "hash": "",
+      "from": "/tanzanite",
+      "text": "Loose stone2.84 ct Deep Violet-Blue TanzaniteTanzanite · 2.8",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/tanzanite/merelani-octagon-tanzanite-4-12ct",
+      "hash": "",
+      "from": "/tanzanite",
+      "text": "Loose stone4.12 ct Royal Indigo TanzaniteTanzanite · 4.12 ct",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/tanzanite/merelani-oval-tanzanite-1-95ct",
+      "hash": "",
+      "from": "/tanzanite",
+      "text": "Loose stone1.95 ct Lavender-Blue TanzaniteTanzanite · 1.95 c",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/ceylon-asscher-blue-sapphire-2-45ct",
+      "hash": "",
+      "from": "/colour/blue",
+      "text": "Loose stone2.45 ct Asscher Cut Blue SapphireSapphire · 2.45 ",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/products/luc-yen-cobalt-blue-spinel-1-64ct",
+      "hash": "",
+      "from": "/colour/blue",
+      "text": "Loose stone1.64 ct Luc Yen Cobalt Blue SpinelSpinel · 1.64 c",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/search?q=tanzanite",
+      "hash": "#main-content",
+      "from": "/search?q=tanzanite",
+      "text": "Skip to main content",
+      "status": 200,
+      "hashOk": true
+    },
+    {
+      "path": "/contact?sku=MG-TZ-0284",
+      "hash": "",
+      "from": "/products/merelani-cushion-tanzanite-2-84ct",
+      "text": "Book a Consultation",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?stone=MG-TZ-0284",
+      "hash": "",
+      "from": "/products/merelani-cushion-tanzanite-2-84ct",
+      "text": "Pair with a Setting (DYO)",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/ar/webar-set-arch-01",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "3D / WebAR",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?setting=SET-BEZEL-SIGNET-02&metal=PT950&size=6.0",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Select This Setting",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/contact?setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Book a Consultation",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?stone=MG-TZ-0131&setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Select →",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?stone=MG-TZ-0284&setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Select →",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?stone=MG-TZ-0412&setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Select →",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?stone=MG-TZ-0195&setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Select →",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?stone=MG-SAP-0204&setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Select →",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?stone=MG-SAP-0318&setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Select →",
+      "status": 200,
+      "hashOk": null
+    },
+    {
+      "path": "/design-your-own?setting=SET-BEZEL-SIGNET-02",
+      "hash": "",
+      "from": "/settings/SET-BEZEL-SIGNET-02",
+      "text": "Start Designing",
+      "status": 200,
+      "hashOk": null
+    }
+  ]
+}
