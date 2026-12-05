@@ -201,6 +201,34 @@ configuration: the archived setting pages do not contain a shape-compatibility
 matrix, and none was invented. The storefront must treat an empty list as
 "ask the gemologist" rather than "all shapes".
 
+## Recover live gaps
+
+Three records rejected at first load were re-read from their live vendor pages
+on 2026-12-05. The live pages expose actual JSON-LD Product data and images:
+
+```bash
+pnpm --filter @maihan/fresh-api run recover:gaps -- --check
+pnpm --filter @maihan/fresh-api run recover:gaps -- --apply
+```
+
+| First-load ref | Recovered as | Status | Price | Images |
+|---|---|---|---:|---:|
+| `SL-PA1687` | `G-TOU-PRB-TH001-00527` Neon Blue Paraiba Tourmaline 1.96ct | ACTIVE | $3,023 | 6 |
+| `SL-ST2287` | `G-GAR-SPS-TH001-00247` Fanta Orange Spessartite 3.71ct | ACTIVE | $4,478 | 5 |
+| `GS-8304` | `P-QUA-CIT-TH002-00001` Yellow Citrine pair 35.31ct | SOLD | $1,059 | 4 |
+
+Also recovered: the three live images for
+`T-TOU-TRM-TH002-00009` (Gemstock tourmaline lot, SOLD). The 18 images are
+converted to WebP q80 and uploaded to `maihan-gems-public/media/images/`.
+
+Result: **all 8,044 source records now have catalogue rows and media; 0
+submissions remain rejected.** The original rejection reasons stay in
+`vendor_submissions.payload`; the recovery appends a `recovery` object with
+the live source URL, weight, price, availability and evidence label.
+
+Attributes come from the live page only. `SL-PA1687` has no stated origin and
+`SL-ST2287` has the stated colour Orange; no origin or colour was invented.
+
 ## Folder rules
 
 ```text
@@ -247,7 +275,7 @@ tools/vendor-import/
 |---|---|
 | Source records | 8,044 |
 | Importable rows | 8,041 |
-| Rejected records | 3 |
+| Rejected records | 3 at first load — all 3 recovered from live pages on 2026-12-05; current rejected: **0** |
 | Starlanka rows | 5,301 |
 | Gemstock rows | 2,740 |
 | Gemstones | 7,756 (6,893 singles, 863 pairs) |

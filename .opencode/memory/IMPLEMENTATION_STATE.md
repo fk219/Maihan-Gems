@@ -1921,7 +1921,32 @@ number**. The trust rule requires a number or a document before a certificate
 row is created, so 0 rows is the honest state; the claims stay in
 `vendor_submissions.payload`. No certificate number was invented.
 
+**2026-12-05 ALL 8,044 SOURCE RECORDS LOADED.** The three first-load rejects
+and the one no-media product were re-read from their live vendor pages, which
+return actual JSON-LD Product data and images:
+- `SL-PA1687` -> `G-TOU-PRB-TH001-00527` Neon Blue Paraiba Tourmaline 1.96ct,
+  ACTIVE, $3,023, oval, SI-2, 6 images.
+- `SL-ST2287` -> `G-GAR-SPS-TH001-00247` Fanta Orange Spessartite 3.71ct,
+  ACTIVE, $4,478, cushion, VS, Orange, Africa, 5 images.
+- `GS-8304` -> `P-QUA-CIT-TH002-00001` Yellow Citrine pair 35.31ct, SOLD,
+  $1,059, cushion, eye-clean, Africa, 4 images. The live Citrine breadcrumb
+  resolves the variety the first feed could not.
+- `T-TOU-TRM-TH002-00009` (Gemstock tourmaline lot) now has its 3 live images.
+- The 18 recovered images are WebP q80 on R2 `media/images`; the original
+  rejection reasons remain in `vendor_submissions.payload`, and each row has a
+  `recovery` object with source URL, weight, price, availability and evidence.
+- Catalogue: **7,759 gemstones** (6,895 singles, 864 pairs) + **285 products =
+  8,044 rows**; submissions **8,044 APPROVED, 0 REJECTED**.
+- Assets: **79,293** (72,691 images, 6,602 videos), **18,372 PRIMARY**, all on
+  R2; total library **8.01 GB**. Every catalogue item now has a primary image.
+- `recover:gaps` command added; fresh-api tests **55/55**, web **213/213**.
+- Remaining non-data gaps: 6,796 active settings have no observed shape
+  compatibility (the archive has no shape matrix and the live site computes it
+  client-side; not invented), `min_ct`/`max_ct` remain null (no source field),
+  certificates remain 0 (no certificate numbers), DNS is owner-gated, and
+  CMS/commerce data is runtime/owner-gated.
+
 Next: complete the `maihangems.com` nameserver change for the production media
 domain, then implement the remaining storefront surfaces on the complete
-catalogue. Certificates remain deferred until a number or a private document is
-available.
+8,044-row catalogue. Certificates remain deferred until a number or a private
+document is available.
