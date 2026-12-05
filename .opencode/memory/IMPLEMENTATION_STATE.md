@@ -1960,7 +1960,32 @@ return actual JSON-LD Product data and images:
 - Total vendor assets 39,766 + 39,527 settings = **79,293, all on R2**.
 - `vendor:login` command added.
 
+**2026-12-05 STOREFRONT, ADMIN AND VENDOR PORTAL WIRED TO THE LIVE DB.**
+- Storefront detail routes now accept slugs as well as refs:
+  `catalogue/gemstones/:slug`, `catalogue/products/:slug`,
+  `catalogue/settings/:slug`. `gemstoneDetail` was missing `g.id`, which had
+  silently emptied media/stones/treatments; `productDetail` now resolves by
+  ref or slug; setting detail returns the requested metal first and mirrors
+  the group as `items` so the storefront adapter no longer crashes.
+- Added the missing finished-jewellery surface: `/products` lists all **285
+  products** with their real R2 primary images (15 available, 270 sold and
+  visibly retained), and `/products/[slug]` renders a product PDP with real
+  price, status, media, linked gemstone/setting and set members.
+- `/jewellery`, the home page and the header now use real products instead of
+  the Elysian/Verdant fixture cards; dead `SET-*` menu links now point at the
+  real settings catalogue; matched pairs link to their real pair PDPs; the
+  setting gallery no longer borrows unrelated fixture photographs.
+- Admin console verified live: $32,870,879 inventory value, 6,371 active
+  stones, 8,044 submissions, both vendors, real inventory rows.
+- Vendor portal verified live for Starlanka: 5,272 live pieces, 5,303 in the
+  vault, **5,303 lifetime submissions** (analytics now carries submission
+  counts instead of the 100-row page length).
+- Verified defects fixed along the way: product/settings slug 404s, empty
+  gemstone media, wrong setting variant (slug resolved to 10K instead of the
+  requested Platinum), pair cards linking to non-existent `SET-*` refs.
+- Tests: fresh-api **58/58** (3 new slug/media regression tests), web
+  **213 passed / 5 skipped**.
+
 Next: complete the `maihangems.com` nameserver change for the production media
-domain, then implement the remaining storefront surfaces on the complete
-8,044-row catalogue. Certificates remain deferred until a number or a private
-document is available.
+domain, then continue storefront polish on the complete 8,044-row catalogue.
+Certificates remain deferred until a number or a private document is available.

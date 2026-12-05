@@ -74,7 +74,7 @@ export async function listGemstones(client: AnyClient, q: URLSearchParams) {
 
 export async function gemstoneDetail(client: AnyClient, ref: string) {
   const { rows } = await client.query(
-    `SELECT ${GEM_COLUMNS}, g.pieces, g.description, g.updated_at,
+    `SELECT g.id, ${GEM_COLUMNS}, g.pieces, g.description, g.updated_at,
       v.family_id IS NOT NULL AS has_family
      FROM fresh.gemstones g
      JOIN fresh.gemstone_varieties v ON v.id = g.variety_id
@@ -163,23 +163,23 @@ export async function productDetail(client: AnyClient, ref: string) {
      LEFT JOIN fresh.jewellery_types jt ON jt.id = p.jewellery_type_id
      LEFT JOIN fresh.settings s ON s.id = p.setting_id
      LEFT JOIN fresh.gemstones g ON g.id = p.gemstone_id
-     WHERE p.ref = $1 AND p.status IN ('ACTIVE','SOLD')`,
-    [ref.toUpperCase()],
+     WHERE (p.ref = upper($1) OR p.slug = lower($1)) AND p.status IN ('ACTIVE','SOLD')`,
+    [ref],
   );
   if (!rows[0]) return null;
   const p = rows[0];
   const media = await client.query(
-    `SELECT role, kind, url, position FROM fresh.assets WHERE owner_kind = 'product' AND owner_id = (SELECT id FROM fresh.products WHERE ref = $1) ORDER BY position`,
-    [ref.toUpperCase()],
+    `SELECT role, kind, url, position FROM fresh.assets WHERE owner_kind = 'product' AND owner_id = (SELECT id FROM fresh.products WHERE ref = upper($1) OR slug = lower($1) LIMIT 1) ORDER BY position`,
+    [ref],
   );
   const setMembers = await client.query(
     `SELECT m.position, m.gemstone_id, g.ref AS gemstone_ref, g.name AS gemstone_name,
             m.weight_ct, m.length_mm, m.width_mm, m.depth_mm, m.note
      FROM fresh.product_set_members m
      LEFT JOIN fresh.gemstones g ON g.id = m.gemstone_id
-     WHERE m.product_id = (SELECT id FROM fresh.products WHERE ref = $1)
+     WHERE m.product_id = (SELECT id FROM fresh.products WHERE ref = upper($1) OR slug = lower($1) LIMIT 1)
      ORDER BY m.position`,
-    [ref.toUpperCase()],
+    [ref],
   );
   return { ...p, media: media.rows, set_members: setMembers.rows };
 }
@@ -274,7 +274,8 @@ export async function listOrigins(client: AnyClient) {
 export async function settingsByDesign(client: AnyClient, design: string) {
   const { rows } = await client.query(
     `SELECT s.ref, s.sku, s.slug, s.name, s.design_code, s.price_amount, s.currency, s.status, s.min_ct, s.max_ct,
-      m.code AS metal, m.name AS metal_name, jt.code AS jewellery_type, st.slug AS style_slug, st.name AS style
+      m.code AS metal, m.name AS metal_name, jt.code AS jewellery_type, st.slug AS style_slug, st.name AS style,
+      (SELECT url FROM fresh.assets a WHERE a.owner_kind='setting' AND a.owner_id=s.id AND a.role='PRIMARY' ORDER BY position LIMIT 1) AS primary_image
      FROM fresh.settings s
      JOIN fresh.metals m ON m.id = s.metal_id
      JOIN fresh.jewellery_types jt ON jt.id = s.jewellery_type_id
@@ -296,14 +297,18 @@ export async function settingsByDesign(client: AnyClient, design: string) {
 
 export async function settingDetailByCode(client: AnyClient, key: string) {
   const head = await client.query(
-    `SELECT design_code FROM fresh.settings WHERE lower(ref) = lower($1) OR lower(slug) = lower($1) LIMIT 1`,
+    `SELECT design_code, ref FROM fresh.settings WHERE lower(ref) = lower($1) OR lower(slug) = lower($1) LIMIT 1`,
     [key.toLowerCase()],
   );
   if (!head.rows[0]) return null;
   const group = await settingsByDesign(client, String(head.rows[0].design_code));
   if (!group.items.length) return null;
-  const primary = group.items.find((r) => r.ref.toLowerCase() === key.toLowerCase()) ?? group.items[0]!;
-  return { ...primary, variants: group.items, compatible_shapes: group.compatible_shapes };
+  const hitRef = String(head.rows[0].ref).toLowerCase();
+  const primary = group.items.find((r) => r.ref.toLowerCase() === hitRef) ?? group.items[0]!;
+  // Requested variant first so price/SKU/canonical reflect the URL the client
+  // opened; `items` mirrors the storefront adapter's list shape.
+  const ordered = [primary, ...group.items.filter((r) => r.ref !== primary.ref)];
+  return { ...primary, variants: ordered, items: ordered, compatible_shapes: group.compatible_shapes };
 }
 
 export async function varietiesWithCounts(client: AnyClient) {

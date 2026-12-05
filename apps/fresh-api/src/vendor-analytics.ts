@@ -16,7 +16,7 @@ export async function vendorAnalytics(client: AnyClient, vendorId: number) {
       AND o.status IN ${PAID}
   `;
 
-  const [totals, series, topItems, payments] = await Promise.all([
+  const [totals, series, topItems, payments, counts] = await Promise.all([
     client.query(
       `SELECT COALESCE(sum(oi.line_total),0)::text AS revenue,
               COALESCE(sum(oi.quantity),0)::int AS units,
@@ -67,6 +67,15 @@ export async function vendorAnalytics(client: AnyClient, vendorId: number) {
        ORDER BY sum(pay.amount) DESC`,
       [vendorId],
     ),
+    client.query(
+      `SELECT count(*)::int AS total,
+              count(*) FILTER (WHERE status = 'APPROVED')::int AS approved,
+              count(*) FILTER (WHERE status = 'SUBMITTED')::int AS submitted,
+              count(*) FILTER (WHERE status = 'HOLD')::int AS hold,
+              count(*) FILTER (WHERE status = 'REJECTED')::int AS rejected
+         FROM fresh.vendor_submissions WHERE vendor_id = $1`,
+      [vendorId],
+    ),
   ]);
 
   return {
@@ -92,5 +101,12 @@ export async function vendorAnalytics(client: AnyClient, vendorId: number) {
       count: Number(row.count ?? 0),
       amount: num(row.amount),
     })),
+    counts: {
+      submissions_total: Number(counts.rows[0]?.total ?? 0),
+      submissions_approved: Number(counts.rows[0]?.approved ?? 0),
+      submissions_submitted: Number(counts.rows[0]?.submitted ?? 0),
+      submissions_hold: Number(counts.rows[0]?.hold ?? 0),
+      submissions_rejected: Number(counts.rows[0]?.rejected ?? 0),
+    },
   };
 }

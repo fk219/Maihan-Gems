@@ -82,7 +82,7 @@ export function ShopKindTabs({
                 carat={`${pair.totalCarat.toFixed(2)} CT`}
                 price={pair.price}
                 image={pair.images[0]}
-                href="/settings/SET-EAR-DROP-04"
+                href={`/product/${pair.slug}`}
               />
             ))}
           </div>

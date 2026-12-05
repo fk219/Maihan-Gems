@@ -30,14 +30,14 @@ import { FormattedPrice } from '@/components/mgh/ui/FormattedPrice';
 const QUICK_RING_SIZES = ['4', '5', '6', '7', '8', '9'] as const;
 
 export function SettingDetailGallery({ setting }: { setting: SettingItem }) {
-  const baseImage = setting.images[0] || '/mgh/images/gems/setting-ring.jpg';
-  const galleryViews = [
-    { src: baseImage, label: 'Crown & Prong Architecture' },
-    { src: '/mgh/images/elysian-ring.jpg', label: 'Cathedral Profile View' },
-    { src: '/mgh/images/verdant-drop.jpg', label: 'On-Hand Scale Perspective' },
-    { src: baseImage, label: 'Geneva Goldsmith Bench' },
-    { src: '/mgh/images/elysian-ring.jpg', label: 'Gallery Seat Geometry' },
-  ];
+  // Only the setting's own media is shown. No borrowed ring/pendant fixture
+  // photographs are presented as views of this setting.
+  const galleryViews = setting.images.length
+    ? setting.images.map((src, index) => ({
+        src,
+        label: index === 0 ? 'Setting photograph' : `View ${index + 1}`,
+      }))
+    : [{ src: '', label: 'No photograph' }];
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -53,7 +53,7 @@ export function SettingDetailGallery({ setting }: { setting: SettingItem }) {
           aria-label="Setting photography views"
           className="flex sm:flex-col gap-3 w-full sm:w-24 shrink-0 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0"
         >
-          {galleryViews.map((view, idx) => {
+          {galleryViews.filter((view) => view.src).map((view, idx) => {
             const isSelected = activeIdx === idx;
             return (
               <button
@@ -82,35 +82,45 @@ export function SettingDetailGallery({ setting }: { setting: SettingItem }) {
 
         {/* Main Rounded Stage Image */}
         <div className="relative flex-1 w-full aspect-[4/3.5] overflow-hidden rounded-[24px] border border-[#E5D4B3] bg-[#12100D] shadow-[0_24px_60px_rgba(20,16,12,0.16)]">
-          <img
-            src={currentView.src}
-            alt={`${setting.name} — ${currentView.label}`}
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover transition-transform duration-500"
-          />
+          {currentView.src ? (
+            <img
+              src={currentView.src}
+              alt={`${setting.name} — ${currentView.label}`}
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover transition-transform duration-500"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center px-8 text-center text-sm text-[#C8C3B8]">
+              No photograph is recorded for this setting.
+            </div>
+          )}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
 
           {/* Prev / Next Arrows */}
-          <button
-            type="button"
-            onClick={() =>
-              setActiveIdx((prev) => (prev === 0 ? galleryViews.length - 1 : prev - 1))
-            }
-            aria-label="Previous setting image"
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              setActiveIdx((prev) => (prev === galleryViews.length - 1 ? 0 : prev + 1))
-            }
-            aria-label="Next setting image"
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+          {galleryViews.length > 1 ? (
+            <button
+              type="button"
+              onClick={() =>
+                setActiveIdx((prev) => (prev === 0 ? galleryViews.length - 1 : prev - 1))
+              }
+              aria-label="Previous setting image"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+          ) : null}
+          {galleryViews.length > 1 ? (
+            <button
+              type="button"
+              onClick={() =>
+                setActiveIdx((prev) => (prev === galleryViews.length - 1 ? 0 : prev + 1))
+              }
+              aria-label="Next setting image"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          ) : null}
 
           {/* Bottom-Left 3D WebAR Link if available */}
           {setting.webarAssetId && (
@@ -124,6 +134,7 @@ export function SettingDetailGallery({ setting }: { setting: SettingItem }) {
           )}
 
           {/* Bottom-Right Fullscreen Expand */}
+          {currentView.src ? (
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
@@ -132,10 +143,11 @@ export function SettingDetailGallery({ setting }: { setting: SettingItem }) {
           >
             <Maximize2 className="h-4 w-4" />
           </button>
+          ) : null}
         </div>
       </div>
 
-      {lightboxOpen && (
+      {lightboxOpen && currentView.src && (
         <div
           role="dialog"
           aria-modal="true"
@@ -591,22 +603,19 @@ export function SettingDetailBelowFoldSections({ setting }: { setting: SettingIt
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="aspect-[4/3] rounded-[18px] overflow-hidden border border-[#E5D4B3] bg-[#14100C] shadow-md">
-              <img
-                src="/mgh/images/elysian-ring.jpg"
-                alt="Side gallery architecture"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="aspect-[4/3] rounded-[18px] overflow-hidden border border-[#E5D4B3] bg-[#14100C] shadow-md">
-              <img
-                src="/mgh/images/verdant-drop.jpg"
-                alt="Hand-polished shank"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
-            </div>
+            {setting.images.slice(1, 3).map((src, index) => (
+              <div
+                key={src}
+                className="aspect-[4/3] rounded-[18px] overflow-hidden border border-[#E5D4B3] bg-[#14100C] shadow-md"
+              >
+                <img
+                  src={src}
+                  alt={`${setting.name} view ${index + 2}`}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

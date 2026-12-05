@@ -404,18 +404,18 @@ const routes: Array<{ method: string; pattern: RegExp; handler: Handler }> = [
     ok(await catalogueExists(pool, ctx.query.get('kind') ?? '', ctx.query.get('key') ?? '')) },
   { method: 'GET', pattern: /^\/api\/v1\/catalogue\/families$/, handler: async () => ok(await familiesWithCounts(pool)) },
   { method: 'GET', pattern: /^\/api\/v1\/catalogue\/gemstones$/, handler: async (ctx) => ok(await listGemstones(pool, ctx.query)) },
-  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/gemstones\/(?<ref>[GP]-[A-Z0-9-]+)$/, handler: async (_ctx, p) => {
+  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/gemstones\/(?<ref>[^/]+)$/, handler: async (_ctx, p) => {
     const d = await gemstoneDetail(pool, p.ref!);
     return d ? ok(d) : notFound(`gemstone ${p.ref}`);
   } },
   { method: 'GET', pattern: /^\/api\/v1\/catalogue\/products$/, handler: async (ctx) => ok(await listProducts(pool, ctx.query)) },
-  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/products\/(?<ref>(?:J|T)-[A-Z0-9-]+)$/, handler: async (_ctx, p) => {
+  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/products\/(?<ref>[^/]+)$/, handler: async (_ctx, p) => {
     const d = await productDetail(pool, p.ref!);
     return d ? ok(d) : notFound(`product ${p.ref}`);
   } },
   { method: 'GET', pattern: /^\/api\/v1\/catalogue\/settings$/, handler: async (ctx) => ok(await listSettings(pool, ctx.query)) },
   { method: 'GET', pattern: /^\/api\/v1\/catalogue\/settings\/design\/(?<design>[A-Za-z0-9-]+)$/, handler: async (_ctx, p) => ok(await settingsByDesign(pool, p.design!)) },
-  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/settings\/(?<key>S-[A-Za-z0-9-]+)$/, handler: async (_ctx, p) => {
+  { method: 'GET', pattern: /^\/api\/v1\/catalogue\/settings\/(?<key>[^/]+)$/, handler: async (_ctx, p) => {
     const d = await settingDetailByCode(pool, p.key!);
     return d ? ok(d) : notFound(`setting ${p.key}`);
   } },

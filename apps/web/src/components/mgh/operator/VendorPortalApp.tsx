@@ -41,6 +41,13 @@ interface VendorAnalytics {
   series: Array<{ day: string; revenue: number; units: number; orders: number }>;
   top_items: Array<{ name: string; ref: string; revenue: number; units: number }>;
   payments: Array<{ provider: string; count: number; amount: number }>;
+  counts?: {
+    submissions_total: number;
+    submissions_approved: number;
+    submissions_submitted: number;
+    submissions_hold: number;
+    submissions_rejected: number;
+  };
 }
 interface VarietyRow { code: string; slug: string; name: string }
 interface CertificateRow {
@@ -598,20 +605,33 @@ export default function VendorPortalApp() {
     for (const submission of submissions) {
       map.set(submission.status, (map.get(submission.status) ?? 0) + 1);
     }
-    return SUBMISSION_STATUSES.filter((status) => map.has(status)).map((status) => ({
-      status,
-      count: map.get(status) ?? 0,
-      color: statusColor(status),
-      spark: sparkPath(
-        buildChartSeries(
-          submissions.filter((submission) => submission.status === status),
-          (submission) => new Date(submission.created_at),
-          () => 1,
-          range,
-        ).map((point) => point.current),
-      ),
-    }));
-  }, [submissions, range]);
+    const live = analytics?.counts;
+    const liveCount = (status: string): number | undefined =>
+      live == null
+        ? undefined
+        : status === 'APPROVED'
+          ? live.submissions_approved
+          : status === 'SUBMITTED'
+            ? live.submissions_submitted
+            : status === 'HOLD'
+              ? live.submissions_hold
+              : live.submissions_rejected;
+    return SUBMISSION_STATUSES
+      .map((status) => ({
+        status,
+        count: liveCount(status) ?? map.get(status) ?? 0,
+        color: statusColor(status),
+        spark: sparkPath(
+          buildChartSeries(
+            submissions.filter((submission) => submission.status === status),
+            (submission) => new Date(submission.created_at),
+            () => 1,
+            range,
+          ).map((point) => point.current),
+        ),
+      }))
+      .filter((item) => item.count > 0);
+  }, [submissions, range, analytics]);
   const agedInventory = useMemo(
     () => [...inventory]
       .filter((item) => item.status !== 'SOLD')
@@ -1059,7 +1079,7 @@ export default function VendorPortalApp() {
                   <span>
                     <span className="portal-tile__title">Awaiting review</span>
                     <span className="portal-tile__value">{pendingReview}</span>
-                    <span className="portal-tile__sub">{submissions.length} lifetime submissions</span>
+                    <span className="portal-tile__sub">{analytics?.counts?.submissions_total ?? submissions.length} lifetime submissions</span>
                   </span>
                 </button>
 
@@ -1094,7 +1114,7 @@ export default function VendorPortalApp() {
                 <header className="portal-card__head">
                   <div>
                     <h2 className="portal-card__title">Submission timeline</h2>
-                    <p className="portal-card__sub">{pendingReview} awaiting the house · {submissions.length} lifetime</p>
+                    <p className="portal-card__sub">{pendingReview} awaiting the house · {analytics?.counts?.submissions_total ?? submissions.length} lifetime</p>
                   </div>
                   <div className="portal-card__actions">
                     <button type="button" className="portal-btn portal-btn--ghost portal-btn--sm" onClick={() => setTab('submissions')}>
@@ -1471,7 +1491,15 @@ export default function VendorPortalApp() {
             <div className="portal-seg">
               {(['all', 'APPROVED', 'SUBMITTED', 'HOLD', 'REJECTED'] as SubTab[]).map((value) => (
                 <button key={value} type="button" onClick={() => setSubTab(value)} className={`portal-seg__item ${subTab === value ? 'is-active' : ''}`}>
-                  {value === 'all' ? 'All' : statusLabel(value)} ({value === 'all' ? submissions.length : submissions.filter((submission) => submission.status === value).length})
+                  {value === 'all' ? 'All' : statusLabel(value)} ({value === 'all'
+                    ? analytics?.counts?.submissions_total ?? submissions.length
+                    : value === 'APPROVED'
+                      ? analytics?.counts?.submissions_approved ?? submissions.filter((submission) => submission.status === value).length
+                      : value === 'SUBMITTED'
+                        ? analytics?.counts?.submissions_submitted ?? submissions.filter((submission) => submission.status === value).length
+                        : value === 'HOLD'
+                          ? analytics?.counts?.submissions_hold ?? submissions.filter((submission) => submission.status === value).length
+                          : analytics?.counts?.submissions_rejected ?? submissions.filter((submission) => submission.status === value).length})
                 </button>
               ))}
             </div>

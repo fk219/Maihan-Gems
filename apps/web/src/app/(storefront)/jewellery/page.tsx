@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
 import { ProductCard } from '@/components/mgh/ProductCard';
+import { ProductCatalogueCard } from '@/components/mgh/catalog/ProductCatalogueCard';
 import { HeroBackgroundVideo } from '@/components/mgh/catalog/HeroBackgroundVideo';
 import {
   getFixtureSettingsCatalog,
   getMatchedPairCatalog,
 } from '@/lib/mgh/adapters/catalog';
+import { getAllFreshProducts } from '@/lib/mgh/adapters/products';
 import { SITE_URL } from '@/lib/mgh/site-url';
 
 export const dynamic = 'force-dynamic';
@@ -27,9 +29,9 @@ const JEWELRY_SUBCATEGORIES = [
     name: 'Rings',
     material: 'Platinum 950 & 18k Gold',
     carat: 'Engagement · Solitaire · Signet',
-    price: 12800,
+    price: 0,
     image: '/mgh/images/elysian-ring.jpg',
-    href: '/products/elysian-ring',
+    href: '/products',
   },
   {
     id: 'necklaces',
@@ -37,9 +39,9 @@ const JEWELRY_SUBCATEGORIES = [
     name: 'Necklaces & Pendants',
     material: '18k Yellow, Rose & White Gold',
     carat: 'Gemstone Drops · Solitaire Bails',
-    price: 18500,
+    price: 0,
     image: '/mgh/images/verdant-drop.jpg',
-    href: '/products/verdant-drop',
+    href: '/products',
   },
   {
     id: 'earrings',
@@ -47,7 +49,7 @@ const JEWELRY_SUBCATEGORIES = [
     name: 'Earrings',
     material: 'Platinum & 18k Gold Mounts',
     carat: 'Martini Studs · Drop Earrings',
-    price: 3800,
+    price: 0,
     image: '/mgh/images/gems/earrings-pair.jpg',
     href: '/pairs',
   },
@@ -57,7 +59,7 @@ const JEWELRY_SUBCATEGORIES = [
     name: 'Matched Gemstone Pairs',
     material: 'Calibrated Natural Pairs',
     carat: 'Sapphire · Spinel · Emerald Pairs',
-    price: 5400,
+    price: 0,
     image: '/mgh/images/gems/spinel-gem.jpg',
     href: '/pairs',
   },
@@ -69,6 +71,20 @@ export default async function JewelleryIndexPage() {
   // adapters/catalog.ts and /settings).
   const pairs = await getMatchedPairCatalog(24);
   const settings = await getFixtureSettingsCatalog();
+  const products = await getAllFreshProducts();
+  const exchanged = new Set(['SOLD', 'ARCHIVED', 'DRAFT']);
+  const availableProducts = products.filter((p) => !exchanged.has(p.status));
+
+  // Category tiles use a real photograph when the vault has one for that
+  // jewellery type; otherwise they keep the editorial fallback image.
+  const typeImage = (types: string[]): string | undefined =>
+    products.find((p) => p.jewellery_type != null && types.includes(p.jewellery_type) && p.primary_image)
+      ?.primary_image ?? undefined;
+  const categoryImages: Record<string, string | undefined> = {
+    rings: typeImage(['RING']),
+    necklaces: typeImage(['NECKLACE', 'PENDANT']),
+    earrings: typeImage(['EARRING']),
+  };
 
   return (
     <div className="golden-cloud-gallery text-[#181613]">
@@ -227,8 +243,9 @@ export default async function JewelleryIndexPage() {
                 material={sub.material}
                 carat={sub.carat}
                 price={sub.price}
-                image={sub.image}
+                image={categoryImages[sub.id] ?? sub.image}
                 href={sub.href}
+                disableAcquire
               />
             </div>
           ))}
@@ -252,34 +269,26 @@ export default async function JewelleryIndexPage() {
               Shop All Fine Jewelry
             </h2>
           </div>
-          <div className="flex items-center gap-2 text-sm font-[family-name:var(--font-eb-garamond)] text-[#5C5346]">
-            <ShieldCheck className="h-4 w-4 text-[#9A7B2C]" />
-            <span>Solid 950 Platinum &amp; 18k Gold · Free Insured Shipping</span>
+          <div className="flex flex-col items-start gap-2 text-sm font-[family-name:var(--font-eb-garamond)] text-[#5C5346]">
+            <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-[#9A7B2C]" />
+              <span>Solid 950 Platinum &amp; 18k Gold · Free Insured Shipping</span>
+            </span>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7B2C] hover:text-[#1A1612]"
+            >
+              View all {products.length.toLocaleString('en-US')} ready-made pieces
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <ProductCard
-            compareId="JWL-ELYSIAN-RING"
-            category="Rings"
-            name="Elysian Ring"
-            material="Natural Diamond"
-            carat="2.15 CT"
-            price={12800}
-            image="/mgh/images/elysian-ring.jpg"
-            href="/products/elysian-ring"
-          />
-          <ProductCard
-            compareId="JWL-VERDANT-DROP"
-            category="Necklaces"
-            name="Verdant Drop"
-            material="Natural Emerald"
-            carat="4.32 CT"
-            price={18500}
-            image="/mgh/images/verdant-drop.jpg"
-            href="/products/verdant-drop"
-          />
-          {pairs.map((pair) => (
+          {availableProducts.slice(0, 9).map((product) => (
+            <ProductCatalogueCard key={product.ref} product={product} />
+          ))}
+          {pairs.slice(0, 6).map((pair) => (
             <ProductCard
               key={pair.id}
               compareId={pair.id}
@@ -292,7 +301,7 @@ export default async function JewelleryIndexPage() {
               href="/pairs"
             />
           ))}
-          {settings.map((setting) => (
+          {settings.slice(0, 9).map((setting) => (
             <ProductCard
               key={setting.sku}
               compareId={setting.sku}

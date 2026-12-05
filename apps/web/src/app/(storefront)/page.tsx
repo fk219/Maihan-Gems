@@ -19,6 +19,8 @@ import {
   getHomeCatalogMatchedPairs,
   getFreshVarietyLinks,
 } from '@/lib/mgh/adapters/catalog';
+import { getAllFreshProducts } from '@/lib/mgh/adapters/products';
+import { ProductCatalogueCard } from '@/components/mgh/catalog/ProductCatalogueCard';
 import { ProductCard } from '@/components/mgh/catalog/ProductCard';
 import { HeroAiSearch } from '@/components/mgh/catalog/HeroAiSearch';
 import { HeroBackgroundVideo } from '@/components/mgh/catalog/HeroBackgroundVideo';
@@ -57,7 +59,7 @@ const JEWELRY_FOUR_WAYS = [
     href: '/jewellery',
     tags: [
       { label: 'ENGAGEMENT', href: '/design-your-own?step=setting' },
-      { label: 'SOLITAIRE', href: '/products/elysian-ring' },
+      { label: 'READY-MADE RINGS', href: '/products' },
       { label: 'RING SETTINGS', href: '/settings' },
     ],
   },
@@ -70,7 +72,7 @@ const JEWELRY_FOUR_WAYS = [
     image: '/mgh/images/verdant-drop.jpg',
     href: '/jewellery',
     tags: [
-      { label: 'PENDANTS', href: '/products/verdant-drop' },
+      { label: 'READY-MADE PENDANTS', href: '/products' },
       { label: 'EMERALD DROPS', href: '/varieties/emerald' },
       { label: 'NECKLACE SETTINGS', href: '/settings' },
     ],
@@ -84,9 +86,9 @@ const JEWELRY_FOUR_WAYS = [
     image: '/mgh/images/gems/earrings-pair.jpg',
     href: '/pairs',
     tags: [
-      { label: 'STUDS', href: '/settings/SET-EAR-STUD-05' },
+      { label: 'EARRING SETTINGS', href: '/settings#earring-settings' },
       { label: 'MATCHED PAIRS', href: '/pairs' },
-      { label: 'DROPS', href: '/settings/SET-EAR-DROP-04' },
+      { label: 'ALL SETTINGS', href: '/settings' },
     ],
   },
   {
@@ -134,6 +136,9 @@ export default async function HomePage() {
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
   const varieties = await getFreshVarietyLinks();
   const pairs = (await getHomeCatalogMatchedPairs()).slice(0, 1);
+  const featuredProducts = (await getAllFreshProducts())
+    .filter((product) => product.status !== 'SOLD')
+    .slice(0, 2);
 
   const marqueeVarieties = varieties.map((v) => ({
     slug: v.slug,
@@ -409,24 +414,9 @@ export default async function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <ProductCard
-                category="Rings"
-                name="Elysian Ring"
-                material="Natural Diamond"
-                carat="2.15 CT"
-                price="$12,800"
-                image="/mgh/images/elysian-ring.jpg"
-                href="/products/elysian-ring"
-              />
-              <ProductCard
-                category="Necklaces"
-                name="Verdant Drop"
-                material="Natural Emerald"
-                carat="4.32 CT"
-                price="$18,500"
-                image="/mgh/images/verdant-drop.jpg"
-                href="/products/verdant-drop"
-              />
+              {featuredProducts.map((product) => (
+                <ProductCatalogueCard key={product.ref} product={product} />
+              ))}
               {pairs[0] && (
                 <ProductCard
                   category="Earring Pair"

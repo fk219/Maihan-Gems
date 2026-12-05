@@ -20,6 +20,8 @@ export interface ProductCardProps {
   stone?: GemstoneItem;
   compareId?: string;
   varietyScoped?: boolean;
+  /** Editorial/navigation tiles are not purchasable; hide the bag action. */
+  disableAcquire?: boolean;
   className?: string;
 }
 
@@ -34,6 +36,7 @@ export function ProductCard({
   stone,
   compareId,
   varietyScoped = false,
+  disableAcquire = false,
   className = '',
 }: ProductCardProps) {
   const {
@@ -272,15 +275,17 @@ export function ProductCard({
             )}
           </span>
 
-          <button
-            type="button"
-            onClick={handleAcquire}
-            aria-label={`Add ${displayName} to bag`}
-            title="Add to Bag"
-            className="pointer-events-auto w-12 h-12 rounded-full border border-[#C5A059] bg-white/90 hover:bg-[#D4AF37] hover:border-[#D4AF37] text-[#181613] hover:text-white backdrop-blur-md flex items-center justify-center transition-all duration-300 active:scale-90 shadow-[0_6px_18px_rgba(185,150,75,0.2)] group/btn shrink-0 cursor-pointer"
-          >
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
-          </button>
+          {disableAcquire ? null : (
+            <button
+              type="button"
+              onClick={handleAcquire}
+              aria-label={`Add ${displayName} to bag`}
+              title="Add to Bag"
+              className="pointer-events-auto w-12 h-12 rounded-full border border-[#C5A059] bg-white/90 hover:bg-[#D4AF37] hover:border-[#D4AF37] text-[#181613] hover:text-white backdrop-blur-md flex items-center justify-center transition-all duration-300 active:scale-90 shadow-[0_6px_18px_rgba(185,150,75,0.2)] group/btn shrink-0 cursor-pointer"
+            >
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+            </button>
+          )}
         </div>
       </div>
     </article>

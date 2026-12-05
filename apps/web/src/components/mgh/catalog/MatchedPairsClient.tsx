@@ -18,7 +18,7 @@ export function MatchedPairsClient({
         <div className="flex items-center gap-3">
           <ShieldAlert className="h-4 w-4 text-[#D4AF37] shrink-0" />
           <p className="text-sm font-[family-name:var(--font-eb-garamond)] text-[#C8C3B8]">
-            <strong className="text-[#E6C97A]">Note:</strong> Matched stone pairs are made for earrings (`SET-EAR-DROP-04` or `SET-EAR-STUD-05`) so both stones stay together.
+            <strong className="text-[#E6C97A]">Note:</strong> Matched stone pairs are made for earrings, so both stones always stay together.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -28,7 +28,7 @@ export function MatchedPairsClient({
               href={`/settings/${es.sku}`}
               className="px-3.5 py-1.5 text-xs font-[family-name:var(--font-eb-garamond)] uppercase tracking-wider border border-white/20 text-white rounded-full hover:border-[#D4AF37] hover:text-[#E6C97A] transition-colors"
             >
-              {es.sku === 'SET-EAR-DROP-04' ? 'Drop Earring Setting' : 'Stud Earring Setting'}
+              {es.name}
             </Link>
           ))}
         </div>
@@ -44,7 +44,7 @@ export function MatchedPairsClient({
             carat={`${pair.totalCarat.toFixed(2)} CT`}
             price={pair.price}
             image={pair.images[0]}
-            href={`/settings/SET-EAR-DROP-04`}
+            href={`/product/${pair.slug}`}
           />
         ))}
       </div>
