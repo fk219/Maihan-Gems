@@ -17,6 +17,7 @@ import { Pagination } from '../../../components/design-system/Pagination.js';
 import { EmptyState } from '@/components/system/EmptyState';
 import { PageMasthead } from '@/components/system/PageMasthead';
 import { PageShell } from '@/components/system/PageShell';
+import { EditorialBand } from '@/components/system/editorial/EditorialBand';
 import { RecordCard } from '@/components/system/RecordCard';
 import { productSummaryRecord } from '@/components/system/record-view';
 
@@ -56,7 +57,7 @@ export default async function VarietyRingsIndexPage({ params, searchParams }: Pa
   const items = productItems(result);
 
   return (
-    <PageShell>
+    <PageShell editorial>
       <PageMasthead
         crumbs={[
           { label: 'Home', href: '/' },
@@ -76,6 +77,26 @@ export default async function VarietyRingsIndexPage({ params, searchParams }: Pa
             </>
           )
         }
+      />
+
+      <EditorialBand
+        bleed
+        id="ed-rings-band"
+        kicker="Ready-made"
+        title="A ring is two decisions, made once."
+        text={
+          <p>
+            A stone and a mounting, already fitted and recorded as one piece. Metal, weight and
+            price appear only where the record carries them.
+          </p>
+        }
+        note="Illustrative photograph."
+        image={{
+          src: '/media/setting-ring.jpg',
+          alt: 'A gold ring setting photographed on a light ground, an illustrative photograph',
+          width: 1152,
+          height: 864,
+        }}
       />
 
       {items.length === 0 ? (

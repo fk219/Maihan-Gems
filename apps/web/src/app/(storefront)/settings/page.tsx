@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { EmptyState } from '@/components/system/EmptyState';
 import { PageMasthead } from '@/components/system/PageMasthead';
 import { PageShell } from '@/components/system/PageShell';
+import { EditorialStrip } from '@/components/system/editorial/EditorialStrip';
 import { RecordCard } from '@/components/system/RecordCard';
 import { SectionHeader } from '@/components/system/SectionHeader';
 import { settingRecord } from '@/components/system/record-view';
@@ -35,6 +36,17 @@ interface SettingRoom {
   readonly name: string;
   readonly meta: string;
 }
+
+/**
+ * The strip's three photographs. Each is a catalogued mounting style, and each
+ * plate opens the matching room anchor further down the page. They are
+ * illustrative: no photograph is the record of a specific SKU.
+ */
+const SETTING_STRIP_IMAGES: Readonly<Record<string, string>> = {
+  'ring-settings': '/media/setting-ring.jpg',
+  'necklace-settings': '/media/setting-pendant.jpg',
+  'earring-settings': '/media/setting-earrings.jpg',
+};
 
 export default async function SettingsIndexPage() {
   const settings = await getFixtureSettingsCatalog();
@@ -73,7 +85,7 @@ export default async function SettingsIndexPage() {
   ];
 
   return (
-    <PageShell overlayHeader>
+    <PageShell overlayHeader editorial>
       <PageMasthead
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Settings' }]}
         eyebrow="The mountings atelier"
@@ -108,16 +120,23 @@ export default async function SettingsIndexPage() {
           line="Counts derived from the records below. A type carries no price of its own; the price belongs to the record."
         />
 
-        <ul className="mp-taxon-list mp-taxon-list--rooms" role="list">
-          {rooms.map((room) => (
-            <li key={room.id} id={room.id}>
-              <div className="mp-taxon mp-taxon--static">
-                <span className="mp-taxon__name">{room.name}</span>
-                <span className="mp-taxon__meta">{room.meta}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <EditorialStrip
+          labelledBy="mp-setting-types-title"
+          layout="three"
+          note="Illustrative photographs of the mounting style, not of a specific SKU."
+          items={rooms
+            .filter((room) => SETTING_STRIP_IMAGES[room.id] !== undefined)
+            .map((room) => ({
+              id: room.id,
+              href: `#${room.id}`,
+              name: room.name,
+              meta: room.meta,
+              image: {
+                src: SETTING_STRIP_IMAGES[room.id]!,
+                alt: `An illustrative photograph of a ${room.name.toLowerCase()} style`,
+              },
+            }))}
+        />
       </section>
 
       <section id="settings-all" aria-labelledby="mp-all-settings-title">

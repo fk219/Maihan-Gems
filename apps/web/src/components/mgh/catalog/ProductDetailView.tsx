@@ -15,7 +15,7 @@ import { getCatalogRelatedGemstones } from '@/lib/mgh/adapters/catalog';
 
 export function ProductDetailSkeleton() {
   return (
-    <PageShell>
+    <PageShell editorial>
       <div data-testid="product-detail-skeleton" aria-busy="true" aria-live="polite">
         <span className="visually-hidden text-[11px]">Loading product</span>
         <div className="mp-hero">
@@ -113,7 +113,7 @@ export async function ProductDetailView({
   ];
 
   return (
-    <PageShell>
+    <PageShell editorial>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

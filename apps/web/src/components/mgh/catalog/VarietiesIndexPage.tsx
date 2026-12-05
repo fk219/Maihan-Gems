@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CollectionExplorer } from '@/components/mgh/catalog/CollectionExplorer';
 import { PageMasthead } from '@/components/system/PageMasthead';
 import { PageShell } from '@/components/system/PageShell';
+import { EditorialBand } from '@/components/system/editorial/EditorialBand';
 import { RecordCard } from '@/components/system/RecordCard';
 import { SectionHeader } from '@/components/system/SectionHeader';
 import {
@@ -65,7 +66,7 @@ export default async function VarietiesIndexPage({
   }));
 
   return (
-    <PageShell overlayHeader={overlayHeader}>
+    <PageShell overlayHeader={overlayHeader} editorial>
       <PageMasthead
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Gemstones' }]}
         eyebrow="Natural gemstone vault"
@@ -86,6 +87,36 @@ export default async function VarietiesIndexPage({
             </span>
           </>
         }
+      />
+
+      <EditorialBand
+        bleed
+        id="ed-gemstones-band"
+        kicker="The vault"
+        title="A family first, then the stones."
+        text={
+          <p>
+            Each family page carries the properties the catalogue records for it, before any
+            record is shown. The filter view is for the stone that is already in mind.
+          </p>
+        }
+        actions={
+          <>
+            <Link className="ed-action" href="/browse">
+              Open the filter view
+            </Link>
+            <Link className="ed-link" href="#mp-colours-title">
+              The colour collections
+            </Link>
+          </>
+        }
+        note="Illustrative photograph."
+        image={{
+          src: '/media/stone-emerald.jpg',
+          alt: 'A cut green emerald on a dark ground, an illustrative photograph',
+          width: 1152,
+          height: 864,
+        }}
       />
 
       <section aria-labelledby="mp-families-title">

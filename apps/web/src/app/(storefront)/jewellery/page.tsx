@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 import { PageMasthead } from '@/components/system/PageMasthead';
 import { PageShell } from '@/components/system/PageShell';
+import { EditorialBand } from '@/components/system/editorial/EditorialBand';
+import { EditorialPair } from '@/components/system/editorial/EditorialPair';
 import { RecordCard } from '@/components/system/RecordCard';
 import { SectionHeader } from '@/components/system/SectionHeader';
 import { pairRecord, settingRecord } from '@/components/system/record-view';
@@ -20,12 +22,29 @@ export const metadata: Metadata = {
   },
 };
 
-/** The four rooms. A room is a destination, not a record: no price is shown. */
-const JEWELRY_ROOMS = [
-  { id: 'rings', name: 'Rings', href: '/settings', meta: 'Mountings' },
-  { id: 'necklaces', name: 'Necklaces and pendants', href: '/settings', meta: 'Mountings' },
-  { id: 'earrings', name: 'Earrings', href: '/pairs', meta: 'Pairs' },
-  { id: 'matched-pairs', name: 'Matched gemstone pairs', href: '/pairs', meta: 'Pairs' },
+/** The four rooms, as two editorial pairs. A room is a destination, not a
+ *  record: no price is shown, and the photograph is illustrative. */
+const JEWELRY_PAIR = [
+  {
+    href: '/settings',
+    title: 'Rings and necklaces',
+    line: 'Mountings catalogued for a single stone, in every metal the ledger records.',
+    cta: 'Open the mountings',
+    image: {
+      src: '/media/jew-emerald-necklace.jpg',
+      alt: 'An emerald pendant necklace on a dark ground, an illustrative photograph',
+    },
+  },
+  {
+    href: '/pairs',
+    title: 'Earrings and matched pairs',
+    line: 'Two stones recorded as one matched set, or a pair already set as earrings.',
+    cta: 'See the matched pairs',
+    image: {
+      src: '/media/setting-earrings.jpg',
+      alt: 'A pair of earring mountings photographed on a light ground, an illustrative photograph',
+    },
+  },
 ] as const;
 
 export default async function JewelleryIndexPage() {
@@ -36,7 +55,7 @@ export default async function JewelleryIndexPage() {
   const settings = await getFixtureSettingsCatalog();
 
   return (
-    <PageShell overlayHeader>
+    <PageShell overlayHeader editorial>
       <PageMasthead
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Fine jewellery' }]}
         eyebrow="The atelier"
@@ -59,24 +78,44 @@ export default async function JewelleryIndexPage() {
         }
       />
 
-      <section aria-labelledby="mp-rooms-title">
-        <SectionHeader
-          id="mp-rooms-title"
-          title="The four rooms"
-          line="Each room opens the records filed under it. No room carries a price of its own."
-        />
+      <EditorialPair
+        id="mp-rooms"
+        bleed
+        kicker="The four rooms"
+        title="Where a piece starts."
+        line="A mounting, or a matched pair. Each room opens the records filed under it, and no room carries a price of its own."
+        items={JEWELRY_PAIR}
+      />
 
-        <ul className="mp-taxon-list mp-taxon-list--rooms" role="list">
-          {JEWELRY_ROOMS.map((room) => (
-            <li key={room.id} id={room.id}>
-              <Link href={room.href} className="mp-taxon">
-                <span className="mp-taxon__name">{room.name}</span>
-                <span className="mp-taxon__meta">{room.meta}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <EditorialBand
+        bleed
+        id="ed-jewellery-band"
+        kicker="The bench"
+        title="The stone decides the mounting."
+        text={
+          <p>
+            A setting is calibrated to the stone it will hold, so the studio fits the mount to the
+            stone&rsquo;s shape and carat rather than the other way round.
+          </p>
+        }
+        actions={
+          <>
+            <Link className="ed-action" href="/settings">
+              Browse the settings
+            </Link>
+            <Link className="ed-link" href="/design-your-own">
+              Open the configurator
+            </Link>
+          </>
+        }
+        note="Illustrative photograph."
+        image={{
+          src: '/media/jew-ruby-ring.jpg',
+          alt: 'A ruby ring photographed on a dark ground, an illustrative photograph',
+          width: 1152,
+          height: 864,
+        }}
+      />
 
       {pairs.length === 0 ? null : (
         <section aria-labelledby="mp-pairs-title">
@@ -91,7 +130,7 @@ export default async function JewelleryIndexPage() {
             }
           />
 
-          <ul className="mp-grid" role="list">
+          <ul className="mp-grid mp-grid--two" role="list">
             {pairs.map((pair) => (
               <li key={pair.id}>
                 <RecordCard {...pairRecord(pair)} />

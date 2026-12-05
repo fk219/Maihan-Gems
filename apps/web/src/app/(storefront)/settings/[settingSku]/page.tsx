@@ -79,7 +79,7 @@ export default async function SettingDetailPage({
   ];
 
   return (
-    <PageShell>
+    <PageShell editorial>
       <RecordHero
         kind="setting"
         name={setting.name}

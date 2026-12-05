@@ -6,7 +6,6 @@
  * the Phase 3 port's `kind` filter. No per-variety page exists.
  */
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { catalogServer } from '../../../lib/catalog-server.js';
@@ -15,6 +14,7 @@ import { Pagination } from '../../../components/design-system/Pagination.js';
 import { EmptyState } from '@/components/system/EmptyState';
 import { PageMasthead } from '@/components/system/PageMasthead';
 import { PageShell } from '@/components/system/PageShell';
+import { EditorialBand } from '@/components/system/editorial/EditorialBand';
 import { RecordCard } from '@/components/system/RecordCard';
 import { productSummaryRecord } from '@/components/system/record-view';
 
@@ -54,7 +54,7 @@ export default async function VarietyPairsIndexPage({ params, searchParams }: Pa
   const items = productItems(result);
 
   return (
-    <PageShell>
+    <PageShell editorial>
       <PageMasthead
         crumbs={[
           { label: 'Home', href: '/' },
@@ -76,14 +76,29 @@ export default async function VarietyPairsIndexPage({ params, searchParams }: Pa
         }
       />
 
+      <EditorialBand
+        bleed
+        id="ed-pairs-band"
+        kicker="The pair"
+        title="Two stones, one recorded set."
+        text={
+          <p>
+            A pair is a record of its own: two stones catalogued together, with the weight the set
+            carries. The page never claims a balance the record does not state.
+          </p>
+        }
+        note="Illustrative photograph."
+        image={{
+          src: '/media/stone-sapphire-pair.jpg',
+          alt: 'A matched pair of blue sapphires on a dark ground, an illustrative photograph',
+          width: 2505,
+          height: 1409,
+        }}
+      />
+
       {items.length === 0 ? (
         <EmptyState
           title={`No ${variety.display_name} pairs are currently listed.`}
-          action={
-            <Link href={`/${varietySlug}`} className="mp-action">
-              Browse all {variety.display_name}
-            </Link>
-          }
         >
           Pairs appear here when a matched set has been recorded.
         </EmptyState>

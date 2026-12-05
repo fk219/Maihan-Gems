@@ -5,6 +5,7 @@ import { Search } from 'lucide-react';
 import { EmptyState } from '@/components/system/EmptyState';
 import { PageMasthead } from '@/components/system/PageMasthead';
 import { PageShell } from '@/components/system/PageShell';
+import { EditorialBand } from '@/components/system/editorial/EditorialBand';
 import { RecordCard } from '@/components/system/RecordCard';
 import { gemstoneRecord } from '@/components/system/record-view';
 import { searchCatalogGemstones } from '@/lib/mgh/adapters/catalog';
@@ -37,7 +38,7 @@ export default async function SearchPage({
   const stones = query ? await searchCatalogGemstones(query, 24) : [];
 
   return (
-    <PageShell>
+    <PageShell editorial>
       <div className="mp-pagehead">
         <PageMasthead
           crumbs={[{ label: 'Home', href: '/' }, { label: 'Search' }]}
@@ -69,22 +70,35 @@ export default async function SearchPage({
       </div>
 
       {!query ? (
-        <EmptyState
-          title="Start with a stone, a colour, an origin or a cut."
-          action={
+        <EditorialBand
+          bleed
+          id="ed-search-band"
+          kicker="Start here"
+          title="Search by the stone, not the slogan."
+          text={
+            <p>
+              A search returns the records the catalogue matches: a reference, a variety, an
+              origin or the shape of the cut. A miss does not mean the vault is empty.
+            </p>
+          }
+          actions={
             <>
-              <Link href="/gemstones" className="mp-action mp-action--primary">
+              <Link className="ed-action" href="/gemstones">
                 Browse the vault
               </Link>
-              <Link href="/concierge" className="mp-action">
+              <Link className="ed-link" href="/concierge">
                 Ask the concierge
               </Link>
             </>
           }
-        >
-          A search returns the records the catalogue matches. It is not a browse of the whole vault,
-          so a miss does not mean the vault is empty.
-        </EmptyState>
+          note="Illustrative photograph."
+          image={{
+            src: '/media/stone-tanzanite.jpg',
+            alt: 'A cut violet-blue tanzanite on dark velvet, an illustrative photograph',
+            width: 1152,
+            height: 864,
+          }}
+        />
       ) : stones.length === 0 ? (
         <EmptyState
           title={`No records in the vault match “${query}”.`}

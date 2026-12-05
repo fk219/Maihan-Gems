@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 
 import { CollectionExplorer } from '@/components/mgh/catalog/CollectionExplorer';
 import { PageMasthead } from '@/components/system/PageMasthead';
 import { PageShell } from '@/components/system/PageShell';
+import { EditorialBand } from '@/components/system/editorial/EditorialBand';
+import { VARIETY_PLATE, COLOUR_PLATE } from '@/lib/mgh/illustrative';
 import {
   getCatalogColourCollection,
   getCatalogGemstoneBySlugOrId,
@@ -58,8 +61,11 @@ export default async function RootVarietyCatchAllPage({
 
   const variety = await getCatalogVarietyCollection(varietySlug);
   if (variety) {
+    const plate =
+      VARIETY_PLATE[variety.meta.slug] ??
+      variety.stones.find((stone) => stone.images.length > 0)?.images[0];
     return (
-      <PageShell>
+      <PageShell editorial>
         <PageMasthead
           crumbs={[
             { label: 'Home', href: '/' },
@@ -81,6 +87,31 @@ export default async function RootVarietyCatchAllPage({
           }
         />
 
+        {plate === undefined ? null : (
+          <EditorialBand
+            bleed
+            id="ed-variety-band"
+            kicker="The family"
+            title={`${variety.meta.name}, as the catalogue records it.`}
+            text={
+              <p>
+                The family page carries the properties the catalogue holds before it shows a
+                single record. Every plate below opens the record it pictures.
+              </p>
+            }
+            actions={
+              <Link className="ed-link" href="/gemstones">
+                All gemstone families
+              </Link>
+            }
+            note="Illustrative photograph of the variety."
+            image={{
+              src: plate,
+              alt: `An illustrative photograph of ${variety.meta.name}`,
+            }}
+          />
+        )}
+
         <CollectionExplorer initialItems={variety.stones} lockedVarietySlug={variety.meta.slug} />
       </PageShell>
     );
@@ -88,8 +119,11 @@ export default async function RootVarietyCatchAllPage({
 
   const colour = await getCatalogColourCollection(varietySlug);
   if (colour) {
+    const plate =
+      COLOUR_PLATE[colour.meta.slug] ??
+      colour.stones.find((stone) => stone.images.length > 0)?.images[0];
     return (
-      <PageShell>
+      <PageShell editorial>
         <PageMasthead
           crumbs={[{ label: 'Home', href: '/' }, { label: colour.meta.name }]}
           eyebrow="Spectral hue"
@@ -114,6 +148,26 @@ export default async function RootVarietyCatchAllPage({
             </>
           }
         />
+
+        {plate === undefined ? null : (
+          <EditorialBand
+            bleed
+            id="ed-colour-band"
+            kicker="The hue"
+            title={`${colour.meta.name} stones, photographed.`}
+            text={
+              <p>
+                A hue is a record field, not a marketing category. The list below is the stones
+                whose recorded hue the catalogue carries.
+              </p>
+            }
+            note="Illustrative photograph."
+            image={{
+              src: plate,
+              alt: `An illustrative photograph of a ${colour.meta.name} stone`,
+            }}
+          />
+        )}
 
         <CollectionExplorer initialItems={colour.stones} lockedColourSlug={colour.meta.slug} />
       </PageShell>
