@@ -224,7 +224,13 @@ export function VendorStatementScreen(): React.JSX.Element {
                 {entries.map((entry) => {
                   const amount = decimal(entry.amount);
                   const balance = decimal(entry.running_balance);
-                  const reference = entry.reference ?? (entry.order_id === null ? null : `Order ${entry.order_id.slice(0, 8)}`);
+                  const stored = entry.reference?.trim() ?? '';
+                  const reference =
+                    stored.length > 0
+                      ? stored
+                      : entry.order_id === null
+                        ? null
+                        : `Order ${entry.order_id.slice(0, 8)}`;
                   return (
                     <tr key={entry.id}>
                       <td data-sticky>{dateOf(entry.created_at)}</td>
