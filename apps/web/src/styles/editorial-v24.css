@@ -1,0 +1,1353 @@
+/* =============================================================================
+ * editorial-v24.css — the editorial layout system, measured from the reference
+ * =============================================================================
+ * docs/REFERENCE_TIFFANY.md holds the measurements this file translates. The
+ * rule of the layer: the reference governs LAYOUT and PROPORTION; the brand
+ * governs colour, type and material.
+ *
+ * What lives here:
+ *   tokens            --ed-*, the measured proportions, one place
+ *   .ed-wrap/.ed-wide the two widths the reference uses (1200 text, 1390 media)
+ *   .ed-band          the split editorial band (16:15 media + text panel)
+ *   .ed-pair          the two-up (7:5 media, centred head)
+ *   .ed-strip         the category strip (6 / 4 / 3 / 2 columns)
+ *   .ed-close         the closing invitation band
+ *   .mp-page--ed      the same page frame, re-cut to the editorial grid
+ *
+ * Why the frame is a grid: an image band must be able to reach both viewport
+ * edges without a 100vw trick, which would add the scrollbar width to the page
+ * and trip the overflow gate. The plate becomes a three-track grid; children
+ * sit in the centre track and `.ed-bleed` spans all three.
+ *
+ * Tokens only: this file is in the v21 token-scan scope, so every colour,
+ * font size, radius, shadow and duration is a custom-property read.
+ * ========================================================================== */
+
+:root {
+  /* ── ground ───────────────────────────────────────────────────────────── */
+  --ed-paper: #fbf8f2;
+  --ed-surface: #fffdf8;
+  --ed-surface-soft: #f6f1e6;
+  --ed-ink: #0d1b2a;
+  --ed-ink-night: #08121e;
+  --ed-ink-soft: #334155;
+  --ed-muted: #526071;
+
+  /* The reference's square badge ground, re-used for a status chip. */
+  --ed-chip: #f4f0ea;
+
+  /* ── metal ────────────────────────────────────────────────────────────── */
+  --ed-gold: #c9a84c;
+  --ed-gold-ink: #6f5310;
+  --ed-gold-pale: #f1dc9b;
+  --ed-rule-gold: rgba(139, 105, 20, 0.28);
+  --ed-rule-gold-soft: rgba(139, 105, 20, 0.16);
+  --ed-gold-rule: linear-gradient(
+    90deg,
+    rgba(201, 168, 76, 0) 0%,
+    rgba(201, 168, 76, 0.72) 18%,
+    rgba(139, 105, 20, 0.4) 70%,
+    rgba(201, 168, 76, 0.12) 100%
+  );
+
+  /* ── lines ────────────────────────────────────────────────────────────── */
+  --ed-rule: rgba(13, 27, 42, 0.16);
+  --ed-rule-soft: rgba(13, 27, 42, 0.08);
+
+  /* ── media ────────────────────────────────────────────────────────────── */
+  --ed-media-ground: #0a1320;
+  /* The caption bar. Solid enough that 11 px paper text clears AA on a white
+     photograph as well as a black one; a gradient alone cannot promise that. */
+  --ed-caption-ground: rgba(8, 18, 30, 0.9);
+
+  /* ── type ─────────────────────────────────────────────────────────────── */
+  --ed-display: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --ed-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --ed-fs-display: clamp(34px, 4.6vw, 58px);
+  --ed-fs-h2: clamp(24px, 2.6vw, 34px);
+  --ed-fs-h3: clamp(18px, 1.6vw, 21px);
+  --ed-fs-lede: clamp(15px, 1.15vw, 17px);
+  --ed-fs-body: clamp(14px, 1vw, 15px);
+  --ed-fs-fact: 13.5px;
+  --ed-fs-meta: 12.5px;
+  --ed-fs-label: 11px;
+  --ed-fs-card-name: clamp(14.5px, 1.05vw, 16px);
+  --ed-fs-card-fact: 13.5px;
+  --ed-fs-price: 14.5px;
+  --ed-fs-price-hero: clamp(26px, 2.8vw, 34px);
+  --ed-fs-micro: 10px;
+
+  --ed-track-display: -0.04em;
+  --ed-track-label: 0.14em;
+  --ed-track-meta: 0.02em;
+
+  /* ── measure and rhythm ───────────────────────────────────────────────── */
+  --ed-max: 1200px;
+  --ed-wide-max: 1390px;
+  --ed-margin: clamp(16px, 1.7vw, 25px);
+  --ed-gutter: clamp(8px, 1.7vw, 24px);
+  --ed-band: clamp(56px, 7.8vw, 112px);
+  --ed-block: clamp(40px, 4.6vw, 64px);
+  --ed-tight: 24px;
+  --ed-rule-gap: clamp(24px, 3.4vw, 48px);
+
+  /* ── shape ────────────────────────────────────────────────────────────── */
+  /* The editorial language is square. A radius token is still declared, so a
+     surface that must round never writes a raw value. */
+  --ed-r-square: 0px;
+
+  /* ── motion ───────────────────────────────────────────────────────────── */
+  --ed-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ed-dur-state: 220ms;
+  --ed-dur-band: 420ms;
+
+  /* ── ratio ────────────────────────────────────────────────────────────── */
+  /* 720 x 675 measured on the reference's split band. */
+  --ed-ratio-band: 16 / 15;
+  /* 554 x 396 measured on the reference's two-up. */
+  --ed-ratio-pair: 7 / 5;
+  --ed-ratio-tile: 1 / 1;
+}
+
+/* ── the two widths ─────────────────────────────────────────────────────── */
+
+.ed-wrap,
+.ed-wide {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--ed-margin);
+}
+
+.ed-wrap {
+  max-width: calc(var(--ed-max) + var(--ed-margin) * 2);
+}
+
+.ed-wide {
+  max-width: calc(var(--ed-wide-max) + var(--ed-margin) * 2);
+}
+
+/* One hairline, drawn with the brand's metal, used where a section needs an
+   edge rather than a box. */
+.ed-rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background-image: var(--ed-gold-rule);
+}
+
+/* ── section head ───────────────────────────────────────────────────────── */
+
+.ed-head {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-bottom: var(--ed-rule-gap);
+}
+
+.ed-head--centre {
+  justify-items: center;
+  text-align: center;
+}
+
+.ed-kicker {
+  margin: 0;
+  color: var(--ed-gold-ink);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: var(--ed-track-label);
+  text-transform: uppercase;
+}
+
+.ed-title {
+  margin: 0;
+  max-width: 22ch;
+  color: inherit;
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-h2);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ed-head--centre .ed-title {
+  max-width: 26ch;
+}
+
+.ed-lede {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-body);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.ed-head--centre .ed-lede {
+  margin-inline: auto;
+}
+
+/* ── actions (the editorial cut of the brand's action) ──────────────────── */
+
+.ed-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--ed-ink);
+  border-radius: var(--ed-r-square);
+  background: transparent;
+  color: var(--ed-ink);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: var(--ed-track-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ed-dur-state) var(--ed-ease),
+    color var(--ed-dur-state) var(--ed-ease),
+    border-color var(--ed-dur-state) var(--ed-ease);
+}
+
+.ed-action:hover {
+  background: var(--ed-ink);
+  color: var(--ed-paper);
+  border-color: var(--ed-ink);
+}
+
+.ed-action--gold {
+  border-color: transparent;
+  background-color: var(--ed-gold-ink);
+  background-image: var(--mi-gold-cta);
+  color: var(--ed-paper);
+}
+
+.ed-action--gold:hover {
+  border-color: transparent;
+  background-color: var(--ed-gold-ink);
+  background-image: var(--mi-gold-cta);
+  color: var(--ed-paper);
+  filter: brightness(1.06);
+}
+
+.ed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+/* A quiet text link with the reference's underline behaviour: the rule is
+   drawn at rest and thickens on hover, so it survives without colour. */
+.ed-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ed-ink);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--ed-track-label);
+  text-transform: uppercase;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--ed-rule-gold);
+  transition: text-decoration-color var(--ed-dur-state) var(--ed-ease);
+}
+
+.ed-link:hover {
+  text-decoration-color: var(--ed-ink);
+}
+
+/* ── the split editorial band ───────────────────────────────────────────────
+   50 / 50, media 16:15, text panel on paper. This is the reference's 720/675
+   half measured at 1440. The band is full-bleed by default (it is a direct
+   child of the page); inside `.mp-flow` it carries `.ed-bleed`. */
+
+.ed-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: var(--ed-surface);
+}
+
+.ed-band__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: var(--ed-ratio-band);
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ed-media-ground);
+}
+
+.ed-band__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ed-band__caption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 10px 16px;
+  background-color: var(--ed-caption-ground);
+  color: var(--ed-paper);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: var(--ed-track-label);
+  text-transform: uppercase;
+}
+
+.ed-band__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(28px, 4.4vw, 64px) clamp(24px, 6vw, 88px);
+}
+
+.ed-band--reverse .ed-band__media {
+  order: 2;
+}
+
+.ed-band--reverse .ed-band__body {
+  order: 1;
+}
+
+.ed-band__title {
+  margin: 0;
+  max-width: 18ch;
+  color: inherit;
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-h2);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.ed-band__text {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-body);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.ed-band__text p {
+  margin: 0;
+}
+
+.ed-band__text p + p {
+  margin-top: 14px;
+}
+
+.ed-band__note {
+  margin: 0;
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-meta);
+  line-height: 1.55;
+}
+
+.ed-band__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--ed-rule-soft);
+}
+
+.ed-band__fact {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ed-band__fact dt {
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--ed-track-label);
+  text-transform: uppercase;
+}
+
+.ed-band__fact dd {
+  margin: 0;
+  color: var(--ed-ink);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-fact);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-wrap: anywhere;
+}
+
+/* The ink band: the brand's navy, used once per page at most, for the band
+   that carries the strongest editorial statement. */
+.ed-band--ink {
+  background: var(--ed-ink);
+  color: var(--ed-paper);
+}
+
+.ed-band--ink .ed-band__text {
+  color: var(--ed-paper);
+  opacity: 0.82;
+}
+
+.ed-band--ink .ed-kicker {
+  color: var(--ed-gold-pale);
+}
+
+.ed-band--ink .ed-band__note {
+  color: var(--ed-gold-pale);
+}
+
+.ed-band--ink .ed-band__fact dt {
+  color: var(--ed-gold-pale);
+}
+
+.ed-band--ink .ed-band__fact dd {
+  color: var(--ed-paper);
+}
+
+.ed-band--ink .ed-band__facts {
+  border-top-color: var(--ed-rule-gold-soft);
+}
+
+.ed-band--ink .ed-action {
+  border-color: var(--ed-paper);
+  color: var(--ed-paper);
+}
+
+.ed-band--ink .ed-action:hover {
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+}
+
+.ed-band--ink .ed-action--gold {
+  border-color: transparent;
+  background-color: var(--ed-gold-ink);
+  background-image: var(--mi-gold-cta);
+  color: var(--ed-paper);
+}
+
+.ed-band--ink .ed-link {
+  color: var(--ed-paper);
+  text-decoration-color: var(--ed-rule-gold);
+}
+
+/* ── the two-up ─────────────────────────────────────────────────────────── */
+
+.ed-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ed-gutter);
+}
+
+.ed-pair__item {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ed-pair__media {
+  display: block;
+  position: relative;
+  margin: 0;
+  aspect-ratio: var(--ed-ratio-pair);
+  overflow: hidden;
+  background: var(--ed-media-ground);
+}
+
+.ed-pair__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--ed-dur-state) var(--ed-ease);
+}
+
+.ed-pair__item:hover .ed-pair__media img {
+  opacity: 0.94;
+}
+
+.ed-pair__body {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding-top: 22px;
+  text-align: center;
+}
+
+.ed-pair__title {
+  margin: 0;
+  color: inherit;
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-h3);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ed-pair__line {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-body);
+  line-height: 1.7;
+}
+
+.ed-pair__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--ed-ink);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--ed-track-label);
+  text-transform: uppercase;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--ed-rule-gold);
+}
+
+.ed-pair__item:hover .ed-pair__cta {
+  text-decoration-color: var(--ed-ink);
+}
+
+/* ── the category strip ─────────────────────────────────────────────────────
+   Six squares at 1440 (208 px each), four at the tablet width, three mid,
+   two on a phone. The reference's 6-up band. */
+
+.ed-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--ed-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-strip--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ed-strip__item {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ed-strip__media {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--ed-ratio-tile);
+  overflow: hidden;
+  background: var(--ed-media-ground);
+}
+
+.ed-strip__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--ed-dur-state) var(--ed-ease);
+}
+
+.ed-strip__item:hover .ed-strip__media img {
+  opacity: 0.94;
+}
+
+.ed-strip__label {
+  display: block;
+  color: var(--ed-ink);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: var(--ed-track-label);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.ed-strip__meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--ed-muted);
+  font-size: var(--ed-fs-meta);
+  font-weight: 500;
+  letter-spacing: var(--ed-track-meta);
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-strip__item:hover .ed-strip__label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* The one honesty line a photographic block carries. It is a note, not a
+   caption per plate, so it never becomes texture. */
+.ed-note {
+  margin: 18px 0 0;
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-meta);
+  line-height: 1.55;
+  letter-spacing: var(--ed-track-meta);
+}
+
+.ed-strip-shell {
+  display: block;
+}
+
+/* ── the three-stage list ───────────────────────────────────────────────── */
+
+.ed-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ed-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.ed-step {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ed-rule);
+}
+
+.ed-step__index {
+  color: var(--ed-gold-ink);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-label);
+  font-weight: 700;
+  letter-spacing: var(--ed-track-label);
+}
+
+.ed-step__title {
+  margin: 0;
+  color: inherit;
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-h3);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ed-step__line {
+  margin: 0;
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-body);
+  line-height: 1.7;
+}
+
+/* ── the closing band ───────────────────────────────────────────────────── */
+
+.ed-close {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding-block: 0 var(--ed-band);
+  text-align: center;
+  background: var(--ed-paper);
+}
+
+.ed-close .ed-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.ed-close .ed-rule {
+  width: min(320px, 60%);
+  margin-bottom: 8px;
+}
+
+.ed-close__title {
+  margin: 0;
+  max-width: 24ch;
+  color: var(--ed-ink);
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-h2);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ed-close__line {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--ed-muted);
+  font-family: var(--ed-sans);
+  font-size: var(--ed-fs-body);
+  line-height: 1.75;
+}
+
+/* ── the homepage's editorial rhythm ────────────────────────────────────── */
+
+.ed-home {
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  font-family: var(--ed-sans);
+}
+
+.ed-home > section {
+  margin: 0;
+}
+
+/* One section owns one interval above and below. Two adjacent bands close up
+   to the reference's 24 px tight pairing; everything else breathes at the
+   measured 112 px. */
+.ed-section {
+  padding-block: var(--ed-band);
+}
+
+.ed-section--flush {
+  padding-block: 0;
+}
+
+.ed-home > .ed-band + .ed-band {
+  margin-top: var(--ed-tight);
+}
+
+.ed-home > .ed-section + .ed-band,
+.ed-home > .ed-band + .ed-section {
+  margin-top: 0;
+}
+
+.ed-band + .ed-section,
+.ed-section + .ed-band {
+  margin-top: 0;
+}
+
+html body .mh15-home .ed-home :is(h1, h2, h3) {
+  font-weight: 500;
+}
+
+/* ── the page frame, re-cut to the editorial grid ───────────────────────── */
+
+.mp-page--ed {
+  --focus-ring-ink: var(--ed-gold-ink);
+
+  padding-block: 24px 0;
+  background-color: var(--ed-paper);
+  background-image: none;
+  color: var(--ed-ink);
+  font-family: var(--ed-sans);
+}
+
+.mp-page--ed .mp-shell {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.mp-page--ed .mp-plate {
+  padding: 0;
+  border-radius: var(--ed-r-square);
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.mp-page--ed .mp-plate::after {
+  display: none;
+}
+
+/* The three-track grid: centre track is the 1200 text column, side tracks are
+   the auto margins. `.ed-bleed` spans all three, so a band reaches both edges
+   without a 100vw width. */
+.mp-page--ed .mp-flow {
+  display: grid;
+  grid-template-columns:
+    minmax(var(--ed-margin), 1fr)
+    minmax(0, var(--ed-max))
+    minmax(var(--ed-margin), 1fr);
+}
+
+.mp-page--ed .mp-flow > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.mp-page--ed .mp-flow > .ed-bleed {
+  grid-column: 1 / -1;
+}
+
+.mp-page--ed .mp-flow > .ed-bleed + .ed-bleed {
+  margin-block-start: var(--ed-tight);
+}
+
+.mp-page--ed .mp-flow > :not(script) + :not(script) {
+  margin-block-start: var(--ed-block);
+}
+
+.mp-page--ed .mp-flow > .ed-band,
+.mp-page--ed .mp-flow > .ed-pair,
+.mp-page--ed .mp-flow > .ed-close {
+  margin-block-start: var(--ed-band);
+}
+
+/* On a route, the interval belongs to the flow, not to the section: a pair
+   inside the page frame does not add its own 112 px twice. */
+.mp-page--ed .mp-flow > .ed-section {
+  margin-block-start: var(--ed-band);
+  padding-block: 0;
+}
+
+.mp-page--ed .mp-flow > .ed-band + .ed-bleed,
+.mp-page--ed .mp-flow > .ed-pair + .ed-bleed {
+  margin-block-start: var(--ed-block);
+}
+
+/* Overlay shelf: the untouched storefront header keeps its own height and its
+   own dark ground. The header's type is white, so the shelf must stay dark:
+   an editorial paper shelf would erase the navigation. */
+
+/* ── masthead ───────────────────────────────────────────────────────────── */
+
+.mp-page--ed .mp-masthead {
+  gap: 16px;
+  padding-bottom: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.mp-page--ed .mp-crumbs {
+  font-size: var(--ed-fs-meta);
+  letter-spacing: var(--ed-track-meta);
+  color: var(--ed-muted);
+}
+
+.mp-page--ed .mp-crumbs a {
+  min-height: 36px;
+}
+
+.mp-page--ed .mp-eyebrow {
+  margin-bottom: 12px;
+  color: var(--ed-gold-ink);
+  font-size: var(--ed-fs-label);
+  letter-spacing: var(--ed-track-label);
+}
+
+.mp-page--ed .mp-page .mp-h1,
+.mp-page--ed .mp-h1 {
+  max-width: 18ch;
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-display);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: var(--ed-track-display);
+  color: var(--ed-ink);
+}
+
+.mp-page--ed .mp-lede {
+  margin-top: 18px;
+  max-width: 56ch;
+  color: var(--ed-muted);
+  font-size: var(--ed-fs-lede);
+  line-height: 1.7;
+}
+
+.mp-page--ed .mp-masthead__meta {
+  gap: 8px 24px;
+  padding-top: 18px;
+  margin-top: 4px;
+  border-top: 1px solid var(--ed-rule-soft);
+  color: var(--ed-muted);
+  font-size: var(--ed-fs-meta);
+  line-height: 1.6;
+  letter-spacing: var(--ed-track-meta);
+}
+
+.mp-page--ed .mp-masthead__meta strong {
+  color: var(--ed-ink);
+  font-weight: 700;
+}
+
+/* ── section head ───────────────────────────────────────────────────────── */
+
+.mp-page--ed .mp-section {
+  gap: 14px;
+  margin-bottom: var(--ed-rule-gap);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ed-rule-soft);
+}
+
+.mp-page--ed .mp-h2 {
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-h2);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.mp-page--ed .mp-section__line {
+  margin-top: 10px;
+  max-width: 58ch;
+  color: var(--ed-muted);
+  font-size: var(--ed-fs-body);
+  line-height: 1.7;
+}
+
+/* ── actions ────────────────────────────────────────────────────────────── */
+
+.mp-page--ed .mp-action {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--ed-ink);
+  border-radius: var(--ed-r-square);
+  color: var(--ed-ink);
+  font-size: var(--ed-fs-label);
+  letter-spacing: var(--ed-track-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  transition:
+    background-color var(--ed-dur-state) var(--ed-ease),
+    color var(--ed-dur-state) var(--ed-ease),
+    border-color var(--ed-dur-state) var(--ed-ease);
+}
+
+.mp-page--ed .mp-action:hover {
+  transform: none;
+  border-color: var(--ed-ink);
+  background: var(--ed-ink);
+  color: var(--ed-paper);
+  box-shadow: none;
+}
+
+.mp-page--ed .mp-action--primary {
+  border-color: transparent;
+  background-color: var(--ed-gold-ink);
+  background-image: var(--mi-gold-cta);
+  color: var(--ed-paper);
+  box-shadow: none;
+}
+
+.mp-page--ed .mp-action--primary:hover {
+  border-color: transparent;
+  background-color: var(--ed-gold-ink);
+  background-image: var(--mi-gold-cta);
+  color: var(--ed-paper);
+  box-shadow: none;
+  filter: brightness(1.06);
+}
+
+/* ── listings ───────────────────────────────────────────────────────────── */
+
+:is(.mp-page--ed, .ed-home) .mp-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3.2vw, 44px) var(--ed-gutter);
+}
+
+@media (min-width: 1000px) {
+  :is(.mp-page--ed, .ed-home) .mp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :is(.mp-page--ed, .ed-home) .mp-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The magazine card: one image, one kind line, one name, one fact line, one
+   price. No box. The photograph is the card. */
+:is(.mp-page--ed, .ed-home) .mp-card {
+  border-radius: var(--ed-r-square);
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card:hover {
+  transform: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__link {
+  padding: 0;
+  border-radius: var(--ed-r-square);
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__media {
+  aspect-ratio: var(--ed-ratio-tile);
+  border-radius: var(--ed-r-square);
+  background: var(--ed-media-ground);
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__media img {
+  transition: opacity var(--ed-dur-state) var(--ed-ease);
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card:hover .mp-card__media img {
+  opacity: 0.94;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__body {
+  gap: 5px;
+  padding: 14px 0 0;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__kind {
+  color: var(--ed-gold-ink);
+  font-size: var(--ed-fs-label);
+  line-height: 1.4;
+  letter-spacing: var(--ed-track-label);
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card .mp-card__name {
+  -webkit-line-clamp: 2;
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-card-name);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card:hover .mp-card__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__facts {
+  -webkit-line-clamp: 1;
+  color: var(--ed-muted);
+  font-size: var(--ed-fs-card-fact);
+  line-height: 1.5;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__foot {
+  justify-content: flex-start;
+  padding-top: 6px;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__price {
+  font-size: var(--ed-fs-price);
+  font-weight: 700;
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__evidence {
+  border-radius: var(--ed-r-square);
+  border-color: var(--ed-rule-gold-soft);
+  background: var(--ed-chip);
+  color: var(--ed-gold-ink);
+  font-size: var(--ed-fs-micro);
+  letter-spacing: var(--ed-track-label);
+}
+
+:is(.mp-page--ed, .ed-home) .mp-card__action {
+  display: none;
+}
+
+/* A card with no photograph still gets a square plate: the honest caption is
+   the card's own, never a borrowed image. */
+:is(.mp-page--ed, .ed-home) .mp-card__noimage {
+  color: var(--ed-paper);
+  font-size: var(--ed-fs-micro);
+  letter-spacing: var(--ed-track-label);
+}
+
+/* ── the record hero (product, setting) ─────────────────────────────────── */
+
+.mp-page--ed .mp-hero-scope {
+  gap: 20px;
+}
+
+.mp-page--ed .mp-hero {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(24px, 3.4vw, 56px);
+  border-radius: var(--ed-r-square);
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.mp-page--ed .mp-hero__media {
+  border-radius: var(--ed-r-square);
+  aspect-ratio: var(--ed-ratio-tile);
+  background: var(--ed-media-ground);
+}
+
+.mp-page--ed .mp-hero__media[data-media="custom"] {
+  aspect-ratio: auto;
+}
+
+.mp-page--ed .mp-hero__body {
+  gap: 18px;
+  padding: clamp(4px, 1vw, 12px) 0 0;
+}
+
+.mp-page--ed .mp-hero__body .mp-h1 {
+  max-width: 22ch;
+}
+
+.mp-page--ed .mp-hero__facts {
+  gap: 16px 24px;
+  padding-top: 20px;
+  border-top-color: var(--ed-rule-soft);
+}
+
+.mp-page--ed .mp-hero__fact dt {
+  color: var(--ed-muted);
+  font-size: var(--ed-fs-label);
+  letter-spacing: var(--ed-track-label);
+}
+
+.mp-page--ed .mp-hero__fact dd {
+  font-size: var(--ed-fs-fact);
+}
+
+.mp-page--ed .mp-hero__price-value {
+  font-family: var(--ed-display);
+  font-size: var(--ed-fs-price-hero);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.mp-page--ed .mp-hero__actions {
+  margin-top: 4px;
+}
+
+@media (max-width: 899px) {
+  .mp-page--ed .mp-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── the filter bar, re-cut ─────────────────────────────────────────────────
+   The explorer is a client component written before this layer; the layout
+   passes over it here rather than rewriting its behaviour. */
+
+.mp-page--ed .mh-explorer {
+  margin-top: 0;
+}
+
+.mp-page--ed .mh-explorer__filters {
+  padding: 20px 0;
+  border: 0;
+  border-top: 1px solid var(--ed-rule);
+  border-bottom: 1px solid var(--ed-rule);
+  border-radius: var(--ed-r-square);
+  background: transparent;
+  box-shadow: none;
+}
+
+.mp-page--ed .mh-explorer__filters > div + div {
+  border-top-color: var(--ed-rule-soft);
+}
+
+.mp-page--ed .mh-explorer__filters label {
+  color: var(--ed-muted);
+  font-size: var(--ed-fs-micro);
+  letter-spacing: var(--ed-track-label);
+}
+
+.mp-page--ed .mh-explorer__filters select {
+  min-height: 44px;
+  border-radius: var(--ed-r-square);
+  border-color: var(--ed-rule);
+  background-color: var(--ed-surface);
+  font-size: var(--ed-fs-fact);
+}
+
+.mp-page--ed .mh-explorer__filters input[type="range"] {
+  border-radius: var(--ed-r-square);
+}
+
+.mp-page--ed .mh-explorer > nav button {
+  border-radius: var(--ed-r-square);
+}
+
+/* ── the search field, re-cut ───────────────────────────────────────────── */
+
+.mp-page--ed .mp-search {
+  max-width: 720px;
+  margin-top: 22px;
+  padding: 0 0 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--ed-ink);
+  border-radius: var(--ed-r-square);
+  background: transparent;
+}
+
+.mp-page--ed .mp-search:focus-within {
+  border-color: var(--ed-ink);
+  box-shadow: none;
+  outline: 2px solid var(--ed-gold-ink);
+  outline-offset: 4px;
+}
+
+.mp-page--ed .mp-search__input {
+  padding-block: 14px;
+  font-size: var(--ed-fs-body);
+}
+
+.mp-page--ed .mp-search__submit {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--ed-r-square);
+  font-size: var(--ed-fs-label);
+  letter-spacing: var(--ed-track-label);
+}
+
+/* ── responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1099px) {
+  .ed-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ed-strip--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .ed-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ed-band__media {
+    aspect-ratio: var(--ed-ratio-tile);
+  }
+
+  .ed-band--reverse .ed-band__media {
+    order: 0;
+  }
+
+  .ed-band--reverse .ed-band__body {
+    order: 1;
+  }
+
+  .ed-band__body {
+    padding: clamp(28px, 6vw, 44px) var(--ed-margin);
+  }
+
+  .ed-band--ink .ed-band__body {
+    background: var(--ed-ink);
+  }
+
+  .ed-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ed-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ed-tight);
+  }
+
+  .mp-page--ed .mp-plate {
+    padding: 0;
+  }
+
+  .mp-page--ed .mp-flow {
+    grid-template-columns:
+      minmax(var(--ed-margin), 1fr)
+      minmax(0, var(--ed-max))
+      minmax(var(--ed-margin), 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .ed-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ed-block);
+  }
+
+  .ed-pair__body {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .ed-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+
+  .ed-strip--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ed-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ed-tight);
+  }
+
+  :is(.mp-page--ed, .ed-home) .mp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 8px;
+  }
+
+  :is(.mp-page--ed, .ed-home) .mp-card .mp-card__name {
+    -webkit-line-clamp: 3;
+    font-size: var(--ed-fs-fact);
+  }
+
+  :is(.mp-page--ed, .ed-home) .mp-card__body {
+    padding-top: 10px;
+  }
+
+  .mp-page--ed .mp-masthead {
+    padding-bottom: 24px;
+  }
+
+  .mp-page--ed .mp-flow > :not(script) + :not(script) {
+    margin-block-start: var(--ed-block);
+  }
+
+  .ed-head {
+    margin-bottom: var(--ed-tight);
+  }
+}
+
+/* ── reduced motion ─────────────────────────────────────────────────────────
+   Every state change survives; only the travel goes. */
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-action,
+  .ed-link,
+  .ed-pair__media img,
+  .ed-pair__cta,
+  .ed-strip__media img,
+  :is(.mp-page--ed, .ed-home) .mp-card__media img,
+  :is(.mp-page--ed, .ed-home) .mp-card__name {
+    transition: none;
+  }
+}

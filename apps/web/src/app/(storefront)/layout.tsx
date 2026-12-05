@@ -17,6 +17,7 @@ import '../storefront-craft.css';
 import '../../styles/home-hero.css';
 import '../../styles/home-v15.css';
 import '../../styles/maihan-pages.css';
+import '../../styles/editorial-v24.css';
 import { Toaster } from '../../components/system/Toaster.js';
 
 import { AiConciergeLauncher } from '../../components/ai/AiConciergeLauncher.js';

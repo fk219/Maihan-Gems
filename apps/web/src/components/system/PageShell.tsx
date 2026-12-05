@@ -26,6 +26,12 @@ export interface PageShellProps {
    * to give its white chrome a dark ground to sit on.
    */
   readonly overlayHeader?: boolean;
+  /**
+   * The v24 editorial frame: flat paper, a 1200 text column and a grid that
+   * lets a band reach both edges without a 100vw width. See
+   * styles/editorial-v24.css and docs/REFERENCE_TIFFANY.md.
+   */
+  readonly editorial?: boolean;
 }
 
 export function PageShell({
@@ -34,9 +40,11 @@ export function PageShell({
   flow = true,
   id,
   overlayHeader = false,
+  editorial = false,
 }: PageShellProps): React.JSX.Element {
   const classes = [
     'mp-page',
+    editorial ? 'mp-page--ed' : '',
     overlayHeader ? 'mp-page--overlay' : '',
     className ?? '',
   ]

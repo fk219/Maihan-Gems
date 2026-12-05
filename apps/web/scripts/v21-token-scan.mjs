@@ -29,6 +29,7 @@ const repoRoot = join(webRoot, '..', '..');
 const CSS_FILES = [
   { path: join(webRoot, 'src/styles/console-v21.css'), range: null },
   { path: join(webRoot, 'src/styles/console-v22.css'), range: null },
+  { path: join(webRoot, 'src/styles/editorial-v24.css'), range: null },
   {
     path: join(webRoot, 'src/styles/maihan-system.css'),
     range: ['/* phase6:primitives:start */', '/* phase6:primitives:end */'],
