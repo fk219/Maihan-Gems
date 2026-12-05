@@ -27,7 +27,7 @@
  */
 import Link from 'next/link';
 
-export type RecordKind = 'gemstone' | 'pair' | 'setting' | 'product';
+export type RecordKind = 'gemstone' | 'pair' | 'setting' | 'product' | 'family';
 
 export interface RecordImage {
   readonly src: string;
@@ -65,6 +65,7 @@ const KIND_LABEL: Record<RecordKind, string> = {
   pair: 'Matched pair',
   setting: 'Setting',
   product: 'Piece',
+  family: 'Gemstone family',
 };
 
 export function RecordCard({

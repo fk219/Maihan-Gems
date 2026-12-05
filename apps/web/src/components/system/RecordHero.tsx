@@ -30,6 +30,7 @@ const KIND_LABEL: Record<RecordKind, string> = {
   pair: 'Matched pair',
   setting: 'Setting',
   product: 'Piece',
+  family: 'Gemstone family',
 };
 
 export interface RecordFact {

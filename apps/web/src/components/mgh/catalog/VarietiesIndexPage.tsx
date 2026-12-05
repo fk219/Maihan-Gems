@@ -13,6 +13,7 @@ import {
   getBrowseCatalogGemstones,
   type FreshVarietyLink,
 } from '@/lib/mgh/adapters/catalog';
+import { VARIETY_PLATE } from '@/lib/mgh/illustrative';
 import { SITE_URL } from '@/lib/mgh/site-url';
 
 export const metadata: Metadata = {
@@ -129,12 +130,12 @@ export default async function VarietiesIndexPage({
         <ul className="mp-grid" role="list">
           {varieties.map((variety) => {
             const representative = allStones.find((stone) => stone.varietySlug === variety.slug);
-            const photograph = representative?.images[0];
+            const photograph = VARIETY_PLATE[variety.slug] ?? representative?.images[0];
 
             return (
               <li key={variety.slug}>
                 <RecordCard
-                  kind="gemstone"
+                  kind="family"
                   href={`/varieties/${variety.slug}`}
                   name={variety.name}
                   facts={[variety.mineralSpecies, `${variety.count} ${variety.count === 1 ? 'stone' : 'stones'}`]}
