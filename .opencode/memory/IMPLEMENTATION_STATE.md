@@ -1,3 +1,48 @@
+# VENDOR SETTLEMENT + CMS SUBMIT FIX v23 (2026-12-05)
+
+- **Scope.** `api/admin/cms-handlers.ts` (the one defect fix),
+  `components/mgh/operator/{vendor-nav.ts,vendor-format.ts}`,
+  `screens/{VendorOrdersScreen,VendorStatementScreen}.tsx`,
+  `VendorPortalApp.tsx`, `ConsoleStateSheet.tsx`, `screens/CmsScreen.tsx`,
+  `admin-api.ts`, `app/vendor/[[...vendorPath]]/page.tsx`,
+  `app/console-preview/vendor/page.tsx`, `scripts/v23-console-audit.mjs`,
+  the token-scan scope, and `docs/design-shots/v23/`. `packages/` untouched;
+  no new dependency; no authorisation gate or business rule changed.
+- **Submit fixed.** `POST /api/v1/admin/cms/pages/{pageId}/submit` now reads
+  `pageId`, loads the revision ledger and submits the head revision when it is
+  PENDING or REJECTED. IN_REVIEW → 409 ALREADY_IN_REVIEW; APPROVED / no
+  revision → 409 NOTHING_TO_SUBMIT; unknown page → 404. The route table is
+  unchanged; a revision-id route would let a client submit a non-head revision
+  that publish then ignores. `PENDING → IN_REVIEW → decide → publish` is
+  reachable through the API again, and the CMS screen renders the submit control.
+- **Vendor screens.** Orders (`GET /api/v1/vendor/orders`) and Statement
+  (`GET /api/v1/vendor/statement`) inside the existing vendor chrome. Orders
+  prints "Not recorded" for item count: an allocation has no line items and there
+  is no per-allocation detail endpoint. Statement shows date, entry, signed
+  amount, running balance and reference, with Total earned (Σ SALE), Total paid
+  (Σ PAYOUT, debit), Balance (last running_balance) and Net movement (API
+  `meta.total`). No payout is initiated, scheduled or estimated.
+- **One nav model.** `VENDOR_NAV` (new Settlement group: Orders, Statement) is
+  read by the portal, the palette and the state sheet, matching `admin-nav.ts`.
+  `console-v22.css` is now loaded by the vendor route/sheet so the shared
+  EmptyState resolves to the console plate.
+- **Missing, reported not invented.** No `/api/fresh/vendors/{code}/orders` or
+  `/statement`; no `GET /api/v1/vendor/orders/{id}`; no line-item count on an
+  allocation; no vendor payout route (by design).
+- **Measured gates.** typecheck 0; build exit 0 with `DATABASE_URL` unset; tests
+  645 passed / 21 skipped (635 baseline + 10: 6 submit, 3 nav, 1 transport);
+  slop clean; token scan clean; axe 0 nodes across 2 sheets × 4 widths; overflow
+  0 px; console errors 0; `/admin` → `/admin/login`, `/vendor` → `/vendor/login`;
+  chrome unchanged (22/44/56-64/8.5/26/44).
+- **Evidence.** `docs/design-shots/v23/README.md`, `audit.json`,
+  `console-{admin,vendor}-{390,1440}.png`.
+- **Remaining unreachable.** Live-session screens (no DB in this environment),
+  the block editor that creates a revision (API exists, no UI), multi-currency
+  statement totals (not combined; the screen says so), and the vendor/orders
+  fresh-compat routes that were never built.
+
+---
+
 # ADMIN CONSOLE v22 — FOUR GOVERNANCE SCREENS MOUNTED (2026-12-05)
 
 - **Scope.** The admin console only: `components/mgh/operator/admin-nav.ts`,

@@ -1,0 +1,828 @@
+{
+  "base": "http://localhost:3231",
+  "generatedAt": "2026-12-05T16:26:29.211Z",
+  "states": [
+    {
+      "name": "admin",
+      "path": "/console-preview",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "navLabels": [
+        "Overview",
+        "Inventory",
+        "Orders",
+        "Submissions",
+        "Vendors",
+        "Discounts",
+        "Certificates",
+        "Leads",
+        "Pages",
+        "Governance",
+        "Migration",
+        "Certificate review",
+        "Settings",
+        "Help",
+        "Audit log"
+      ],
+      "sectionTitles": [
+        "Conflicts",
+        "Derived identities",
+        "Pages",
+        "Certificate review",
+        "Migration"
+      ],
+      "controls": [
+        "Use side A",
+        "Use side B",
+        "Resolve once",
+        "Read both sides",
+        "Read decision",
+        "Approve identity",
+        "Reject identity",
+        "New page",
+        "Open",
+        "Open",
+        "Open",
+        "Submit revision 3 for review",
+        "Publish approved revision",
+        "Archive page",
+        "Open conflicts"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    },
+    {
+      "name": "admin",
+      "path": "/console-preview",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "navLabels": [
+        "Overview",
+        "Inventory",
+        "Orders",
+        "Submissions",
+        "Vendors",
+        "Discounts",
+        "Certificates",
+        "Leads",
+        "Pages",
+        "Governance",
+        "Migration",
+        "Certificate review",
+        "Settings",
+        "Help",
+        "Audit log"
+      ],
+      "sectionTitles": [
+        "Conflicts",
+        "Derived identities",
+        "Pages",
+        "Certificate review",
+        "Migration"
+      ],
+      "controls": [
+        "Use side A",
+        "Use side B",
+        "Resolve once",
+        "Read both sides",
+        "Read decision",
+        "Approve identity",
+        "Reject identity",
+        "New page",
+        "Open",
+        "Open",
+        "Open",
+        "Submit revision 3 for review",
+        "Publish approved revision",
+        "Archive page",
+        "Open conflicts"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    },
+    {
+      "name": "admin",
+      "path": "/console-preview",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -77
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "navLabels": [
+        "Overview",
+        "Inventory",
+        "Orders",
+        "Submissions",
+        "Vendors",
+        "Discounts",
+        "Certificates",
+        "Leads",
+        "Pages",
+        "Governance",
+        "Migration",
+        "Certificate review",
+        "Settings",
+        "Help",
+        "Audit log"
+      ],
+      "sectionTitles": [
+        "Conflicts",
+        "Derived identities",
+        "Pages",
+        "Certificate review",
+        "Migration"
+      ],
+      "controls": [
+        "Use side A",
+        "Use side B",
+        "Resolve once",
+        "Read both sides",
+        "Read decision",
+        "Approve identity",
+        "Reject identity",
+        "New page",
+        "Open",
+        "Open",
+        "Open",
+        "Submit revision 3 for review",
+        "Publish approved revision",
+        "Archive page",
+        "Open conflicts"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    },
+    {
+      "name": "admin",
+      "path": "/console-preview",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "navLabels": [
+        "Overview",
+        "Inventory",
+        "Orders",
+        "Submissions",
+        "Vendors",
+        "Discounts",
+        "Certificates",
+        "Leads",
+        "Pages",
+        "Governance",
+        "Migration",
+        "Certificate review",
+        "Settings",
+        "Help",
+        "Audit log"
+      ],
+      "sectionTitles": [
+        "Conflicts",
+        "Derived identities",
+        "Pages",
+        "Certificate review",
+        "Migration"
+      ],
+      "controls": [
+        "Use side A",
+        "Use side B",
+        "Resolve once",
+        "Read both sides",
+        "Read decision",
+        "Approve identity",
+        "Reject identity",
+        "New page",
+        "Open",
+        "Open",
+        "Open",
+        "Submit revision 3 for review",
+        "Publish approved revision",
+        "Archive page",
+        "Open conflicts"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    },
+    {
+      "name": "vendor",
+      "path": "/console-preview/vendor",
+      "width": 320,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "navLabels": [
+        "Overview",
+        "Sales",
+        "My Submissions",
+        "Live Inventory",
+        "Add Product",
+        "Orders",
+        "Statement",
+        "Settings"
+      ],
+      "sectionTitles": [
+        "Orders",
+        "Statement"
+      ],
+      "controls": [
+        "Refresh"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    },
+    {
+      "name": "vendor",
+      "path": "/console-preview/vendor",
+      "width": 390,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "navLabels": [
+        "Overview",
+        "Sales",
+        "My Submissions",
+        "Live Inventory",
+        "Add Product",
+        "Orders",
+        "Statement",
+        "Settings"
+      ],
+      "sectionTitles": [
+        "Orders",
+        "Statement"
+      ],
+      "controls": [
+        "Refresh"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 56,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    },
+    {
+      "name": "vendor",
+      "path": "/console-preview/vendor",
+      "width": 768,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [
+        {
+          "tag": "div",
+          "className": "portal-brand",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__logo",
+          "left": -245,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__mark",
+          "left": -245,
+          "right": -207
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__text",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__name",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "span",
+          "className": "portal-brand__eyebrow",
+          "left": -195,
+          "right": -69
+        },
+        {
+          "tag": "nav",
+          "className": "portal-nav",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "div",
+          "className": "",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "p",
+          "className": "portal-nav__head",
+          "left": -249,
+          "right": -27
+        },
+        {
+          "tag": "span",
+          "className": "portal-nav__item is-active",
+          "left": -249,
+          "right": -27
+        }
+      ],
+      "navLabels": [
+        "Overview",
+        "Sales",
+        "My Submissions",
+        "Live Inventory",
+        "Add Product",
+        "Orders",
+        "Statement",
+        "Settings"
+      ],
+      "sectionTitles": [
+        "Orders",
+        "Statement"
+      ],
+      "controls": [
+        "Refresh"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    },
+    {
+      "name": "vendor",
+      "path": "/console-preview/vendor",
+      "width": 1440,
+      "status": 200,
+      "consoleErrors": [],
+      "overflow": {
+        "document": 0,
+        "body": 0
+      },
+      "offenders": [],
+      "navLabels": [
+        "Overview",
+        "Sales",
+        "My Submissions",
+        "Live Inventory",
+        "Add Product",
+        "Orders",
+        "Statement",
+        "Settings"
+      ],
+      "sectionTitles": [
+        "Orders",
+        "Statement"
+      ],
+      "controls": [
+        "Refresh"
+      ],
+      "chrome": {
+        "sidebarRadius": 22,
+        "navRowHeight": 44,
+        "headerHeight": 64,
+        "tableHeadSize": 8.5,
+        "kpiValueSize": 26,
+        "fieldHeight": 44
+      },
+      "emptyState": {
+        "radius": 20,
+        "border": "1px",
+        "display": "grid"
+      },
+      "axe": []
+    }
+  ],
+  "gated": [
+    {
+      "name": "admin-gated",
+      "requested": "/admin",
+      "status": 200,
+      "finalPath": "/admin/login",
+      "expected": "/admin/login"
+    },
+    {
+      "name": "vendor-gated",
+      "requested": "/vendor",
+      "status": 200,
+      "finalPath": "/vendor/login",
+      "expected": "/vendor/login"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # v22 console: the governance screens
 
+> **Superseded in part.** The CMS submit defect recorded in §5 is fixed in
+> v23 (`docs/design-shots/v23/README.md`). Everything else here still describes
+> the admin suite as built.
+
 Four operator screens that already had repositories, API routes and (in three
 cases) unmounted panels — but no route that mounted them — are now inside the
 Phase 6 admin console. No second chrome: the rail, capsule header, frame,
