@@ -120,7 +120,7 @@ export function EditorialHome({
   return (
     <div className="ed-home">
       {strip.length === 0 ? null : (
-        <section className="ed-section" aria-labelledby="ed-varieties-title">
+        <section className="ed-section ed-section--lead" aria-labelledby="ed-varieties-title">
           <div className="ed-wide">
             <div className="ed-head ed-head--centre">
               <p className="ed-kicker">The vault</p>

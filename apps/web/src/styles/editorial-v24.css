@@ -64,7 +64,7 @@
   --ed-display: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --ed-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  --ed-fs-display: clamp(34px, 4.6vw, 58px);
+  --ed-fs-display: clamp(34px, 3.7vw, 52px);
   --ed-fs-h2: clamp(24px, 2.6vw, 34px);
   --ed-fs-h3: clamp(18px, 1.6vw, 21px);
   --ed-fs-lede: clamp(15px, 1.15vw, 17px);
@@ -741,6 +741,12 @@
   padding-block: 0;
 }
 
+/* The reference pairs a picture band with the next full-bleed band at 24 px,
+   then opens to 112 px after the band. This is that tight lead. */
+.ed-section--lead {
+  padding-block: var(--ed-band) var(--ed-tight);
+}
+
 .ed-home > .ed-band + .ed-band {
   margin-top: var(--ed-tight);
 }
@@ -870,7 +876,7 @@ html body .mh15-home .ed-home :is(h1, h2, h3) {
   max-width: 18ch;
   font-family: var(--ed-display);
   font-size: var(--ed-fs-display);
-  line-height: 1.02;
+  line-height: 1.08;
   font-weight: 500;
   letter-spacing: var(--ed-track-display);
   color: var(--ed-ink);
@@ -969,6 +975,21 @@ html body .mh15-home .ed-home :is(h1, h2, h3) {
 }
 
 /* ── listings ───────────────────────────────────────────────────────────── */
+
+/* The reference uses two widths: a 1200 text column and a 1390 media band.
+   Records are media, so a listing grid takes the wide band even though the
+   section heading above it stays on the text column. The width is capped by
+   the viewport, and the plate's side tracks absorb the overflow, so no page
+   can scroll sideways. */
+:is(.mp-page--ed, .ed-home) .mp-grid,
+:is(.mp-page--ed, .ed-home) .mh-explorer {
+  --ed-listing-width: min(var(--ed-wide-max), calc(100vw - var(--ed-margin) * 2));
+  width: var(--ed-listing-width);
+  /* Auto margins do not centre an item wider than its grid area: they collapse
+     to zero and the item overflows to the right, where the shell's overflow
+     clip hides the cut. A computed negative margin centres it exactly. */
+  margin-inline: calc((100% - var(--ed-listing-width)) / 2);
+}
 
 :is(.mp-page--ed, .ed-home) .mp-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));

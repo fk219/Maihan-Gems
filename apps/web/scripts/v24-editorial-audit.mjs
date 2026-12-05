@@ -116,6 +116,21 @@ for (const route of ROUTES) {
           }
         });
       }
+      // The shell clips overflow, so the document metric alone cannot see a
+      // wide band that has slid off the edge. Check the editorial primitives
+      // against the viewport directly.
+      const clipped = [];
+      document.querySelectorAll('.mp-grid, .ed-band, .ed-pair, .ed-strip, .mh-explorer').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        if (r.left < -1 || r.right > doc.clientWidth + 1) {
+          clipped.push({
+            cls: (el.className || '').toString().slice(0, 60),
+            left: Math.round(r.left),
+            right: Math.round(r.right),
+          });
+        }
+      });
       return {
         scrollWidth: doc.scrollWidth,
         clientWidth: doc.clientWidth,
@@ -124,6 +139,7 @@ for (const route of ROUTES) {
         height: doc.scrollHeight,
         h1: document.querySelector('h1')?.textContent?.trim().slice(0, 90) ?? null,
         offenders: offenders.slice(0, 8),
+        clipped: clipped.slice(0, 8),
       };
     });
 
@@ -146,13 +162,21 @@ for (const route of ROUTES) {
     if (SHOT_WIDTHS.includes(width)) {
       if (width === 390 || width === 1440) {
         await page.screenshot({
-          path: path.join(OUT_DIR, `${route.name}-${width}-fold.png`),
+          path: path.join(OUT_DIR, `${route.name}-${width}-fold.jpg`),
+          type: 'jpeg',
+          quality: 86,
           fullPage: false,
           timeout: 60000,
         });
       }
-      shot = `v24/${route.name}-${width}.png`;
-      await page.screenshot({ path: path.join(OUT_DIR, `${route.name}-${width}.png`), fullPage: true, timeout: 120000 });
+      shot = `v24/${route.name}-${width}.jpg`;
+      await page.screenshot({
+        path: path.join(OUT_DIR, `${route.name}-${width}.jpg`),
+        type: 'jpeg',
+        quality: 86,
+        fullPage: true,
+        timeout: 120000,
+      });
     }
 
     results.push({
@@ -168,7 +192,7 @@ for (const route of ROUTES) {
     });
 
     console.log(
-      `${route.name.padEnd(15)} ${String(width).padStart(4)}  status ${status}  overflow ${geometry.overflow}  axe ${axe.reduce((t, i) => t + i.nodes, 0)}  errors ${errors.length}`,
+      `${route.name.padEnd(15)} ${String(width).padStart(4)}  status ${status}  overflow ${geometry.overflow}  clipped ${geometry.clipped.length}  axe ${axe.reduce((t, i) => t + i.nodes, 0)}  errors ${errors.length}`,
     );
     await ctx.close();
   }
@@ -179,14 +203,16 @@ writeFileSync(
   JSON.stringify({ base: BASE, generatedAt: new Date().toISOString(), widths: WIDTHS, results }, null, 2),
 );
 
-const fails = results.filter((row) => row.axeCount > 0 || row.overflow !== 0 || row.consoleErrors.length > 0 || row.status !== 200);
+const fails = results.filter(
+  (row) => row.axeCount > 0 || row.overflow !== 0 || row.consoleErrors.length > 0 || row.status !== 200 || row.clipped.length > 0,
+);
 await browser.close();
 
 if (fails.length > 0) {
   console.error(`\n${fails.length} failing row(s):`);
   for (const row of fails) {
     console.error(
-      `  ${row.route}@${row.width}: status=${row.status} overflow=${row.overflow} axe=${row.axeCount} errors=${row.consoleErrors.length}`,
+      `  ${row.route}@${row.width}: status=${row.status} overflow=${row.overflow} clipped=${row.clipped.length} axe=${row.axeCount} errors=${row.consoleErrors.length}`,
     );
   }
   process.exit(1);
