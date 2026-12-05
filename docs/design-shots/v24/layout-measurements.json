@@ -1,0 +1,429 @@
+{
+  "home": {
+    "doc": {
+      "width": 1440,
+      "height": 7155
+    },
+    "masthead": null,
+    "h1": {
+      "family": "Montserrat",
+      "size": 96,
+      "lineHeight": 97.92,
+      "weight": "300",
+      "tracking": -3.36,
+      "x": 170,
+      "y": 401,
+      "w": 1100,
+      "h": 98
+    },
+    "lede": null,
+    "band": {
+      "x": 0,
+      "y": 1616,
+      "w": 1440,
+      "h": 675
+    },
+    "bandMedia": {
+      "x": 0,
+      "y": 1616,
+      "w": 720,
+      "h": 675
+    },
+    "grid": {
+      "x": 120,
+      "y": 2590,
+      "w": 1390,
+      "h": 558,
+      "gap": "44px 24px"
+    },
+    "card": {
+      "x": 120,
+      "y": 2590,
+      "w": 447,
+      "h": 558
+    },
+    "cardMedia": {
+      "x": 120,
+      "y": 2590,
+      "w": 447,
+      "h": 447
+    },
+    "cardName": {
+      "family": "Montserrat",
+      "size": 15.12,
+      "lineHeight": 20.41,
+      "weight": "500",
+      "tracking": -0.27,
+      "x": 120,
+      "y": 3072,
+      "w": 447,
+      "h": 20
+    },
+    "cardKind": {
+      "family": "Manrope",
+      "size": 11,
+      "lineHeight": 15.4,
+      "weight": "700",
+      "tracking": 1.54,
+      "x": 120,
+      "y": 3051,
+      "w": 447,
+      "h": 15
+    },
+    "pairMedia": {
+      "x": 120,
+      "y": 3596,
+      "w": 588,
+      "h": 420
+    },
+    "strip": {
+      "x": 25,
+      "y": 1215,
+      "w": 1390,
+      "h": 278,
+      "gap": "24px"
+    },
+    "stripItem": {
+      "x": 25,
+      "y": 1215,
+      "w": 212,
+      "h": 212
+    },
+    "sections": [
+      {
+        "cls": "ed-section ed-section--lead",
+        "x": 0,
+        "y": 916,
+        "w": 1440,
+        "h": 700
+      },
+      {
+        "cls": "ed-band",
+        "x": 0,
+        "y": 1616,
+        "w": 1440,
+        "h": 675
+      },
+      {
+        "cls": "ed-section",
+        "x": 0,
+        "y": 2291,
+        "w": 1440,
+        "h": 1007
+      },
+      {
+        "cls": "ed-section",
+        "x": 0,
+        "y": 3298,
+        "w": 1440,
+        "h": 1002
+      },
+      {
+        "cls": "ed-band ed-band--reverse ed-band--ink",
+        "x": 0,
+        "y": 4300,
+        "w": 1440,
+        "h": 675
+      },
+      {
+        "cls": "ed-section",
+        "x": 0,
+        "y": 4975,
+        "w": 1440,
+        "h": 539
+      },
+      {
+        "cls": "ed-band",
+        "x": 0,
+        "y": 5513,
+        "w": 1440,
+        "h": 675
+      },
+      {
+        "cls": "ed-close",
+        "x": 0,
+        "y": 6188,
+        "w": 1440,
+        "h": 371
+      }
+    ]
+  },
+  "gemstones": {
+    "doc": {
+      "width": 1440,
+      "height": 7196
+    },
+    "masthead": {
+      "x": 120,
+      "y": 197,
+      "w": 1200,
+      "h": 375
+    },
+    "h1": {
+      "family": "Montserrat",
+      "size": 52,
+      "lineHeight": 56.16,
+      "weight": "500",
+      "tracking": -2.08,
+      "x": 120,
+      "y": 277,
+      "w": 624,
+      "h": 112
+    },
+    "lede": {
+      "family": "Manrope",
+      "size": 16.56,
+      "lineHeight": 28.15,
+      "weight": "400",
+      "tracking": "normal",
+      "x": 120,
+      "y": 408,
+      "w": 566,
+      "h": 56
+    },
+    "band": {
+      "x": 0,
+      "y": 684,
+      "w": 1440,
+      "h": 675
+    },
+    "bandMedia": {
+      "x": 0,
+      "y": 684,
+      "w": 720,
+      "h": 675
+    },
+    "grid": {
+      "x": 120,
+      "y": 1563,
+      "w": 1390,
+      "h": 2242,
+      "gap": "44px 24px"
+    },
+    "card": {
+      "x": 120,
+      "y": 1563,
+      "w": 447,
+      "h": 527
+    },
+    "cardMedia": {
+      "x": 120,
+      "y": 1563,
+      "w": 447,
+      "h": 447
+    },
+    "cardName": {
+      "family": "Montserrat",
+      "size": 15.12,
+      "lineHeight": 20.41,
+      "weight": "500",
+      "tracking": -0.27,
+      "x": 120,
+      "y": 2044,
+      "w": 447,
+      "h": 20
+    },
+    "cardKind": {
+      "family": "Manrope",
+      "size": 11,
+      "lineHeight": 15.4,
+      "weight": "700",
+      "tracking": 1.54,
+      "x": 120,
+      "y": 2024,
+      "w": 447,
+      "h": 15
+    },
+    "pairMedia": null,
+    "strip": null,
+    "stripItem": null,
+    "sections": []
+  },
+  "variety": {
+    "doc": {
+      "width": 1440,
+      "height": 3521
+    },
+    "masthead": {
+      "x": 120,
+      "y": 197,
+      "w": 1200,
+      "h": 318
+    },
+    "h1": {
+      "family": "Montserrat",
+      "size": 52,
+      "lineHeight": 56.16,
+      "weight": "500",
+      "tracking": -2.08,
+      "x": 120,
+      "y": 277,
+      "w": 624,
+      "h": 56
+    },
+    "lede": {
+      "family": "Manrope",
+      "size": 16.56,
+      "lineHeight": 28.15,
+      "weight": "400",
+      "tracking": "normal",
+      "x": 120,
+      "y": 352,
+      "w": 566,
+      "h": 56
+    },
+    "band": {
+      "x": 0,
+      "y": 628,
+      "w": 1440,
+      "h": 675
+    },
+    "bandMedia": {
+      "x": 0,
+      "y": 628,
+      "w": 720,
+      "h": 675
+    },
+    "grid": {
+      "x": 120,
+      "y": 1761,
+      "w": 1390,
+      "h": 1165,
+      "gap": "44px 24px"
+    },
+    "card": {
+      "x": 120,
+      "y": 1761,
+      "w": 447,
+      "h": 560
+    },
+    "cardMedia": {
+      "x": 120,
+      "y": 1761,
+      "w": 447,
+      "h": 447
+    },
+    "cardName": {
+      "family": "Montserrat",
+      "size": 15.12,
+      "lineHeight": 20.41,
+      "weight": "500",
+      "tracking": -0.27,
+      "x": 120,
+      "y": 2243,
+      "w": 447,
+      "h": 20
+    },
+    "cardKind": {
+      "family": "Manrope",
+      "size": 11,
+      "lineHeight": 15.4,
+      "weight": "700",
+      "tracking": 1.54,
+      "x": 120,
+      "y": 2222,
+      "w": 447,
+      "h": 15
+    },
+    "pairMedia": null,
+    "strip": null,
+    "stripItem": null,
+    "sections": []
+  },
+  "jewellery": {
+    "doc": {
+      "width": 1440,
+      "height": 6022
+    },
+    "masthead": {
+      "x": 120,
+      "y": 208,
+      "w": 1200,
+      "h": 318
+    },
+    "h1": {
+      "family": "Montserrat",
+      "size": 52,
+      "lineHeight": 56.16,
+      "weight": "500",
+      "tracking": -2.08,
+      "x": 120,
+      "y": 288,
+      "w": 624,
+      "h": 56
+    },
+    "lede": {
+      "family": "Manrope",
+      "size": 16.56,
+      "lineHeight": 28.15,
+      "weight": "400",
+      "tracking": "normal",
+      "x": 120,
+      "y": 362,
+      "w": 566,
+      "h": 56
+    },
+    "band": {
+      "x": 0,
+      "y": 1465,
+      "w": 1440,
+      "h": 675
+    },
+    "bandMedia": {
+      "x": 0,
+      "y": 1465,
+      "w": 720,
+      "h": 675
+    },
+    "grid": {
+      "x": 120,
+      "y": 2368,
+      "w": 1390,
+      "h": 1636,
+      "gap": "44px 24px"
+    },
+    "card": {
+      "x": 120,
+      "y": 2368,
+      "w": 683,
+      "h": 796
+    },
+    "cardMedia": {
+      "x": 120,
+      "y": 2368,
+      "w": 683,
+      "h": 683
+    },
+    "cardName": {
+      "family": "Montserrat",
+      "size": 15.12,
+      "lineHeight": 20.41,
+      "weight": "500",
+      "tracking": -0.27,
+      "x": 120,
+      "y": 3085,
+      "w": 683,
+      "h": 20
+    },
+    "cardKind": {
+      "family": "Manrope",
+      "size": 11,
+      "lineHeight": 15.4,
+      "weight": "700",
+      "tracking": 1.54,
+      "x": 120,
+      "y": 3065,
+      "w": 683,
+      "h": 15
+    },
+    "pairMedia": {
+      "x": 120,
+      "y": 825,
+      "w": 588,
+      "h": 420
+    },
+    "strip": null,
+    "stripItem": null,
+    "sections": []
+  }
+}
