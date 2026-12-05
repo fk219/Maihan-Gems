@@ -191,13 +191,67 @@ export async function adminUpdateBlocksHandler(ctx: RouteContext, deps: CmsHandl
   }
 }
 
+/**
+ * POST /api/v1/admin/cms/pages/{pageId}/submit
+ *
+ * The route names a PAGE, so the handler resolves that page's head revision
+ * (the newest version) and submits it. It never accepts a revision id from the
+ * caller: the route table has no such parameter, and inventing a second lookup
+ * key would let a client submit a revision that is not the page's head.
+ *
+ * Only the transition the repository accepts is attempted. The head is
+ * submittable when it is PENDING or REJECTED (`CmsRepository.submitForReview`
+ * accepts both); anything else is reported as a state, not retried until it
+ * happens to fit. A page with no revision, or with an approved head, answers
+ * NOTHING_TO_SUBMIT rather than a generic failure.
+ */
 export async function adminSubmitForReviewHandler(ctx: RouteContext, deps: CmsHandlerDeps = {}): Promise<HandlerOutcome> {
   const g = await gate(ctx, { module: 'content', action: 'write', allowRoleHeader: deps.allowRoleHeader }, deps);
   if ('failure' in g) return { status: g.failure.status, body: await g.failure.json() };
   const repo = cmsRepo(ctx);
-  const revisionId = ctx.params['revisionId'] ?? '';
+  const pageId = ctx.params['pageId'] ?? '';
+  if (pageId.trim().length === 0) {
+    return { status: 400, body: { code: 'VALIDATION_FAILED', message: 'A page id is required.' } };
+  }
+
+  const page = await repo.getPage(pageId);
+  if (page === null) return { status: 404, body: { code: 'NOT_FOUND', message: 'Page not found' } };
+
+  // `listRevisions` is ordered by version DESC, so the first row is the head.
+  const head = (await repo.listRevisions(pageId))[0] ?? null;
+  if (head === null) {
+    return {
+      status: 409,
+      body: {
+        code: 'NOTHING_TO_SUBMIT',
+        message: `"${page.title}" has no revision to submit. Editing its blocks creates one as PENDING.`,
+      },
+    };
+  }
+  if (head.review_state === 'IN_REVIEW') {
+    return {
+      status: 409,
+      body: {
+        code: 'ALREADY_IN_REVIEW',
+        message: `Revision ${head.version} of "${page.title}" is already in review.`,
+      },
+    };
+  }
+  if (head.review_state !== 'PENDING' && head.review_state !== 'REJECTED') {
+    return {
+      status: 409,
+      body: {
+        code: 'NOTHING_TO_SUBMIT',
+        message:
+          head.review_state === 'APPROVED'
+            ? `Revision ${head.version} of "${page.title}" is already approved; publish the page instead.`
+            : `Revision ${head.version} of "${page.title}" has no review state and cannot be submitted.`,
+      },
+    };
+  }
+
   try {
-    const revision = await repo.submitForReview({ revisionId, editorId: g.actor.sub });
+    const revision = await repo.submitForReview({ revisionId: head.id, editorId: g.actor.sub });
     return { status: 200, body: { data: revision } };
   } catch {
     return { status: 409, body: { code: 'INVALID_TRANSITION', message: 'The revision cannot move to review.' } };

@@ -4,19 +4,19 @@
  * apps/web/src/components/mgh/operator/screens/CmsScreen.tsx
  *
  * CMS page lifecycle inside the console frame: list by workflow state, create
- * a draft, read a page's revisions, decide a revision, publish and archive.
+ * a draft, read a page's revisions, submit the head revision for review, decide
+ * a revision, publish and archive.
  *
- * One endpoint is recorded as an API defect rather than worked around:
- *   POST /api/v1/admin/cms/pages/{pageId}/submit
- * routes on a page id, but the handler reads `ctx.params['revisionId']`, so a
- * revision cannot be moved from PENDING to IN_REVIEW through the route table.
- * The screen states that where a PENDING revision is shown and does not render
- * a control that cannot work. Everything else below calls a working route.
+ * `submit` names the page, not the revision: the handler resolves the page's
+ * head revision and moves it from PENDING (or REJECTED) to IN_REVIEW. The
+ * screen renders the control only when the head is in one of those states and
+ * prints the API's refusal verbatim for every other state.
  *
  * Endpoints:
  *   GET  /api/v1/admin/cms/pages?state=&limit=&offset=
  *   GET  /api/v1/admin/cms/pages/{pageId}
  *   POST /api/v1/admin/cms/pages
+ *   POST /api/v1/admin/cms/pages/{pageId}/submit
  *   POST /api/v1/admin/cms/revisions/{revisionId}/decide
  *   POST /api/v1/admin/cms/pages/{pageId}/publish
  *   POST /api/v1/admin/cms/pages/{pageId}/archive
@@ -201,8 +201,25 @@ export function CmsScreen({ grants }: { readonly grants: ConsoleGrants | null })
     await openPage(result.data.id);
   };
 
-  const decideRevision = async (revision: RevisionRow, approve: boolean): Promise<void> => {
+  const submitForReview = async (revision: RevisionRow): Promise<void> => {
     if (detail === null) return;
+    setBusy(true);
+    setNotice(null);
+    const result = await adminApi<RevisionRow>(
+      `/api/v1/admin/cms/pages/${encodeURIComponent(detail.id)}/submit`,
+      { method: 'POST' },
+    );
+    setBusy(false);
+    if (!result.ok) {
+      setNotice({ tone: 'error', text: result.message });
+      return;
+    }
+    setNotice({ tone: 'good', text: `Revision ${revision.version} submitted for review.` });
+    await refreshDetail(detail.id);
+    await loadPages();
+  };
+
+  const decideRevision = async (revision: RevisionRow, approve: boolean): Promise<void> => {    if (detail === null) return;
     const text = reviewNote.trim();
     if (!approve && text.length === 0) {
       setNotice({ tone: 'error', text: 'A reason is required to reject a revision.' });
@@ -287,7 +304,11 @@ export function CmsScreen({ grants }: { readonly grants: ConsoleGrants | null })
 
   const headRevision = detail?.revisions.at(0) ?? null;
   const headApproved = headRevision?.review_state === 'APPROVED';
-  const pendingRevision = detail?.revisions.find((revision) => revision.review_state === 'PENDING') ?? null;
+  const headInReview = headRevision?.review_state === 'IN_REVIEW';
+  const submittableRevision =
+    headRevision !== null && (headRevision.review_state === 'PENDING' || headRevision.review_state === 'REJECTED')
+      ? headRevision
+      : null;
 
   return (
     <div className="portal-section console-screen">
@@ -432,19 +453,32 @@ export function CmsScreen({ grants }: { readonly grants: ConsoleGrants | null })
                   : `v${headRevision.version} · ${revisionLabel(headRevision.review_state)}`}
               </p>
             </ConsoleFact>
-            <ConsoleFact label="Publishable">
-              <p>{headApproved ? 'The head revision is approved.' : 'Publishing needs an approved head revision.'}</p>
+            <ConsoleFact label="Next step">
+              <p>
+                {headRevision === null
+                  ? 'Editing the blocks creates a proposed revision.'
+                  : headApproved
+                    ? 'The head is approved; publish the page.'
+                    : headInReview
+                      ? 'A content publisher decides the revision.'
+                      : 'Submit the head revision for review.'}
+              </p>
             </ConsoleFact>
           </div>
 
-          {pendingRevision === null ? null : (
+          {submittableRevision === null ? null : (
             <ConsoleNotice tone="info">
-              Revision {pendingRevision.version} is PENDING. Submit for review is unavailable in this
-              build: the route supplies a page id where the handler reads a revision id, so the API
-              defect is recorded rather than worked around. The revision cannot reach IN_REVIEW from
-              here.
+              Revision {submittableRevision.version} is {revisionLabel(submittableRevision.review_state)}.
+              Submitting moves it to In review; the decision stays with a content publisher.
             </ConsoleNotice>
           )}
+
+          {headInReview ? (
+            <ConsoleNotice tone="info">
+              Revision {headRevision?.version} is in review. The decision controls are in the ledger row
+              below and appear only for a role that may decide.
+            </ConsoleNotice>
+          ) : null}
 
           <div className="portal-card portal-table-wrap" tabIndex={0}>
             <table className="portal-table">
@@ -525,6 +559,19 @@ export function CmsScreen({ grants }: { readonly grants: ConsoleGrants | null })
                   placeholder="Required to reject; recorded with the decision."
                 />
               </div>
+            </div>
+          ) : null}
+
+          {canWrite && submittableRevision !== null ? (
+            <div className="console-form__row">
+              <button
+                type="button"
+                className="portal-btn portal-btn--gold"
+                disabled={busy}
+                onClick={() => void submitForReview(submittableRevision)}
+              >
+                {busy ? 'Working…' : `Submit revision ${submittableRevision.version} for review`}
+              </button>
             </div>
           ) : null}
 
