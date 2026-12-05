@@ -24,6 +24,7 @@
     "settings:r2-cutover": "tsx src/switch-setting-assets-to-r2.ts",
     "settings:verify-media": "tsx src/verify-setting-media.ts",
     "recover:gaps": "tsx src/recover-live-gaps.ts",
+    "vendor:login": "tsx src/set-vendor-login.ts",
     "media:verify": "tsx src/verify-converted-media.ts",
     "test": "node ../../apps/web/node_modules/vitest/vitest.mjs run --testTimeout=30000 --hookTimeout=30000",
     "mail:drain": "tsx src/drain-outbox.ts",

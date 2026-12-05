@@ -160,8 +160,8 @@ Current result (2026-12-05): **10,349 variants / 951 designs**, of which
 **10,328 are ACTIVE** with a positive USD price and a PRIMARY image, and
 **21 are ARCHIVED** (19 pages now redirect to the homepage, 2 return HTTP 502).
 There are **39,527 setting image assets** (WebP on R2) and **10,328
-price-history rows**. With vendor media, the whole library is **79,275 assets /
-8.00 GB on R2**.
+price-history rows**. With vendor media and the 18 recovered assets, the whole
+library is **79,293 assets / 8.01 GB on R2**.
 
 Price extraction is deterministic: the numeric `price:` in the rendered Nuxt
 state is used, and the regex price was validated against the state price on 10
@@ -229,6 +229,29 @@ the live source URL, weight, price, availability and evidence label.
 Attributes come from the live page only. `SL-PA1687` has no stated origin and
 `SL-ST2287` has the stated colour Orange; no origin or colour was invented.
 
+## Vendor logins
+
+Both vendors are ACTIVE and onboarding APPROVED, with real email/password
+logins verified through `POST /api/v1/vendor/auth/login`:
+
+| Vendor | Code | Login email | Website |
+|---|---|---|---|
+| Starlanka | `V-TH-001` | `admin@starlanka.com` | https://www.starlanka.com |
+| Gemstock | `V-TH-002` | `admin@gemstock.org` | https://gemstock.org |
+
+Passwords are scrypt-hashed (`scrypt$N$r$p$salt$hash`); plaintext is never
+stored, logged or committed. Verification sessions are revoked immediately.
+
+```bash
+VENDOR_PASSWORD='...' pnpm --filter @maihan/fresh-api run vendor:login -- \
+  --code V-TH-001 --email admin@starlanka.com \
+  --website https://www.starlanka.com --apply
+```
+
+The current shared password is intentionally simple and should be rotated
+before production. Phone and tax details are still pending vendor confirmation;
+email, website, contact name and login are usable now.
+
 ## Folder rules
 
 ```text
@@ -264,27 +287,30 @@ tools/vendor-import/
    quantity `0`, `DRAFT` quantity `1`, no null variety/vendor, unique refs.
 2. Sample one Starlanka single, one Starlanka pair, one Gemstock set and one
    ready-made ring; confirm code, vendor ref, price and status.
-3. Confirm the three rejected records exist in `vendor_submissions` with their
-   reasons and no catalogue row.
+3. Confirm the three recovered records are APPROVED with a `resulting_ref`,
+   a catalogue row and a `recovery` object; 0 submissions remain rejected.
 4. Run the media ingest separately; catalogue rows must not wait for media.
 5. Activate in-stock items only after review.
 
-## Current first-load profile
+## Current profile after recovery
 
-| Measure | Expected |
+| Measure | Current |
 |---|---|
 | Source records | 8,044 |
-| Importable rows | 8,041 |
-| Rejected records | 3 at first load — all 3 recovered from live pages on 2026-12-05; current rejected: **0** |
-| Starlanka rows | 5,301 |
-| Gemstock rows | 2,740 |
-| Gemstones | 7,756 (6,893 singles, 863 pairs) |
+| Catalogue rows | **8,044** |
+| Rejected records | **0** (3 at first load, all recovered 2026-12-05) |
+| Starlanka rows | 5,303 gemstones |
+| Gemstock rows | 2,456 gemstones + 285 products |
+| Gemstones | **7,759** (6,895 singles, 864 pairs) |
 | Products | 285 (277 sets, 8 ready-made) |
-| In stock | 6,384 |
-| Sold | 1,657 |
-| Fixed / historical / on-request | 5,914 / 1,626 / 501 |
+| In stock | 6,386 (6,371 gemstones + 15 products) |
+| Sold | 1,658 (1,388 gemstones + 270 products) |
+| Fixed / historical / on-request | 5,917 / 1,626 / 501 |
 | Set member rows | 774 |
+| Assets | 79,293, all on R2, 8.01 GB |
+| Primary images | 18,372 — every catalogue item has one |
 
 Media and certificates are **not** written by the first-load CLI. The full
-source lists remain in `vendor_submissions.payload` until the R2/ImageKit ingest
-runs.
+source lists remain in `vendor_submissions.payload`; every catalogue item now
+has media in `fresh.assets`, and certificate claims remain in the payload
+because the source carries no certificate numbers.

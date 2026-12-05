@@ -1946,6 +1946,20 @@ return actual JSON-LD Product data and images:
   certificates remain 0 (no certificate numbers), DNS is owner-gated, and
   CMS/commerce data is runtime/owner-gated.
 
+**2026-12-05 VENDOR LOGINS CONFIGURED.** Both vendor profiles are now usable:
+- Starlanka `V-TH-001`: login `admin@starlanka.com`, website
+  `https://www.starlanka.com`; 5,303 gemstones, 25,744 assets.
+- Gemstock `V-TH-002`: login `admin@gemstock.org`, website
+  `https://gemstock.org`; 2,456 gemstones + 285 products, 14,022 assets.
+- Both vendors are ACTIVE, onboarding APPROVED, scrypt password hashes set,
+  and the real `POST /api/v1/vendor/auth/login` endpoint returned a valid
+  session for each. Test sessions were revoked.
+- Passwords are never stored or committed in plaintext; the shared password is
+  simple and should be rotated before production. Phone and tax details remain
+  pending vendor confirmation.
+- Total vendor assets 39,766 + 39,527 settings = **79,293, all on R2**.
+- `vendor:login` command added.
+
 Next: complete the `maihangems.com` nameserver change for the production media
 domain, then implement the remaining storefront surfaces on the complete
 8,044-row catalogue. Certificates remain deferred until a number or a private
