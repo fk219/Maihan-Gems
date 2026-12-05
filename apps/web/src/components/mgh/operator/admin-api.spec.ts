@@ -65,6 +65,21 @@ describe('adminApi', () => {
     });
   });
 
+  it('keeps a money total as text when the endpoint returns it as a decimal string', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({
+      data: [{ id: '1', amount: '850.00' }],
+      meta: { total: '850.00', from: null, to: null },
+    })));
+
+    const result = await adminApi<Array<{ id: string }>>('/api/v1/vendor/statement');
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.meta?.total).toBeUndefined();
+      expect(result.meta?.totalText).toBe('850.00');
+    }
+  });
+
   it('reports an unreachable service without throwing', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => {
       throw new TypeError('fetch failed');

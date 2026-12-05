@@ -45,6 +45,10 @@ const TSX_FILES = [
   'apps/web/src/components/mgh/operator/screens/MigrationScreen.tsx',
   'apps/web/src/components/mgh/operator/screens/CmsScreen.tsx',
   'apps/web/src/components/mgh/operator/screens/CertificateReviewScreen.tsx',
+  'apps/web/src/components/mgh/operator/screens/VendorOrdersScreen.tsx',
+  'apps/web/src/components/mgh/operator/screens/VendorStatementScreen.tsx',
+  'apps/web/src/components/mgh/operator/vendor-nav.ts',
+  'apps/web/src/components/mgh/operator/vendor-format.ts',
 ];
 
 const HITS = [];

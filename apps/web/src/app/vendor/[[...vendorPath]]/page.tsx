@@ -16,6 +16,10 @@ import { redirect } from 'next/navigation';
 import '../../../styles/mgh-applet.css';
 import '../../../styles/portal-premium.css';
 import '../../../styles/console-v21.css';
+// The vendor console renders the shared `EmptyState`; its console-side mapping
+// lives in the v22 layer, which the admin route already loads. Without this the
+// partner empty states render as unstyled text.
+import '../../../styles/console-v22.css';
 import { Toaster } from '../../../components/system/Toaster.js';
 import { getVendorSession } from '../../../lib/vendor-session.js';
 

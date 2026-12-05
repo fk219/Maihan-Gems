@@ -15,12 +15,12 @@
  * Server-compatible: no state, no effects, no handlers.
  */
 import {
-  Bell, Building2, ChevronRight, Gem, LayoutDashboard, Menu, Package,
-  PackageSearch, PlusCircle, Search, Settings, Sun, TrendingUp,
+  Bell, Building2, ChevronRight, Gem, Menu, PlusCircle, Search, Sun,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { EmptyState } from '../../system/EmptyState.js';
 import { ADMIN_NAV } from './admin-nav.js';
+import { VENDOR_NAV } from './vendor-nav.js';
 
 export type ConsoleSheetPortal = 'admin' | 'vendor';
 
@@ -57,22 +57,16 @@ const ADMIN_NAV_SHEET: ReadonlyArray<{ head: string; items: ReadonlyArray<NavIte
   }),
 );
 
-const VENDOR_NAV: ReadonlyArray<{ head: string; items: ReadonlyArray<NavItem> }> = [
-  {
-    head: 'Shop',
-    items: [
-      { label: 'Overview', icon: LayoutDashboard, active: true },
-      { label: 'Sales', icon: TrendingUp },
-      { label: 'My Submissions', icon: PackageSearch },
-      { label: 'Live Inventory', icon: Package },
-      { label: 'Add Product', icon: PlusCircle },
-    ],
-  },
-  {
-    head: 'Support',
-    items: [{ label: 'Settings', icon: Settings }],
-  },
-];
+const VENDOR_NAV_SHEET: ReadonlyArray<{ head: string; items: ReadonlyArray<NavItem> }> = VENDOR_NAV.map(
+  (group) => ({
+    head: group.head,
+    items: group.items.map((item) => ({
+      label: item.label,
+      icon: item.icon,
+      active: item.id === 'overview',
+    })),
+  }),
+);
 
 const ADMIN_KPIS: ReadonlyArray<Kpi> = [
   { label: 'Pieces listed', value: '1,248', note: '+12 this week' },
@@ -108,7 +102,7 @@ export function ConsoleStateSheet({ portal }: { readonly portal: ConsoleSheetPor
   const admin = portal === 'admin';
   const name = admin ? 'Maihan Gems' : 'Sample Atelier';
   const eyebrow = admin ? 'Operations' : 'Partners';
-  const nav = admin ? ADMIN_NAV_SHEET : VENDOR_NAV;
+  const nav = admin ? ADMIN_NAV_SHEET : VENDOR_NAV_SHEET;
   const kpis = admin ? ADMIN_KPIS : VENDOR_KPIS;
   const action = admin ? 'New partner' : 'Add product';
   const foot = admin ? 'Administrator' : 'V-AE-000';
@@ -318,6 +312,8 @@ export function ConsoleStateSheet({ portal }: { readonly portal: ConsoleSheetPor
           </div>
 
           <div className="console-sheet__screens">
+            {admin ? (
+              <>
             <section className="portal-card portal-card--pad">
               <header className="portal-card__head">
                 <div>
@@ -490,6 +486,7 @@ export function ConsoleStateSheet({ portal }: { readonly portal: ConsoleSheetPor
               </div>
 
               <div className="console-form__row">
+                <span className="portal-btn portal-btn--ghost">Submit revision 3 for review</span>
                 <span className="portal-btn portal-btn--gold">Publish approved revision</span>
                 <span className="portal-btn portal-btn--danger">Archive page</span>
               </div>
@@ -606,6 +603,152 @@ export function ConsoleStateSheet({ portal }: { readonly portal: ConsoleSheetPor
                 <span className="portal-btn portal-btn--ghost portal-btn--sm">Open conflicts</span>
               </div>
             </section>
+              </>
+            ) : (
+              <>
+                <section className="portal-card portal-card--pad">
+                  <header className="portal-card__head">
+                    <div>
+                      <h2 className="portal-card__title">Orders</h2>
+                      <p className="portal-card__sub">Your share of one order, with commission and payable.</p>
+                    </div>
+                    <span className="portal-badge portal-badge--active">2 allocations</span>
+                  </header>
+
+                  <div className="portal-table-wrap" role="region" aria-label="Sample vendor allocations" tabIndex={0}>
+                    <table className="portal-table">
+                      <caption className="visually-hidden">Sample vendor allocations</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col" data-sticky>Order</th>
+                          <th scope="col">Date</th>
+                          <th scope="col">Items</th>
+                          <th scope="col" className="num">Subtotal</th>
+                          <th scope="col" className="num">Commission</th>
+                          <th scope="col" className="num">Payable</th>
+                          <th scope="col">State</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td data-sticky><span className="strong">MG-2411</span><span className="dim">Allocation 0a1b2c3d</span></td>
+                          <td>02 Feb 2026<span className="dim">Placed</span></td>
+                          <td><span className="dim">Not recorded</span></td>
+                          <td className="num">$2,000.00</td>
+                          <td className="num">-$300.00</td>
+                          <td className="num strong">$1,700.00</td>
+                          <td><span className="portal-badge portal-badge--pending">Pending</span><span className="dim">Order Paid</span></td>
+                        </tr>
+                        <tr>
+                          <td data-sticky><span className="strong">MG-2440</span><span className="dim">Allocation 4e5f6071</span></td>
+                          <td>12 Feb 2026<span className="dim">Placed</span></td>
+                          <td><span className="dim">Not recorded</span></td>
+                          <td className="num">$2,400.00</td>
+                          <td className="num">-$360.00</td>
+                          <td className="num strong">$2,040.00</td>
+                          <td><span className="portal-badge portal-badge--active">Released</span><span className="dim">Order Fulfilled</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <p className="portal-card__sub">
+                    An allocation records money and state, not line items. The item count reads Not
+                    recorded and there is no per-allocation detail view.
+                  </p>
+                </section>
+
+                <section className="portal-card portal-card--pad">
+                  <header className="portal-card__head">
+                    <div>
+                      <h2 className="portal-card__title">Statement</h2>
+                      <p className="portal-card__sub">Every ledger entry, with the balance after it.</p>
+                    </div>
+                    <span className="portal-btn portal-btn--ghost portal-btn--sm">Refresh</span>
+                  </header>
+
+                  <div className="portal-grid--stats">
+                    <div className="portal-card portal-stat">
+                      <span className="portal-stat__label">Total earned</span>
+                      <span className="portal-stat__value">$4,200.00</span>
+                      <span className="portal-stat__meta">Sum of 2 sale entries</span>
+                    </div>
+                    <div className="portal-card portal-stat">
+                      <span className="portal-stat__label">Total paid</span>
+                      <span className="portal-stat__value">$3,000.00</span>
+                      <span className="portal-stat__meta">Sum of 1 payout entry, shown as a debit</span>
+                    </div>
+                    <div className="portal-card portal-stat">
+                      <span className="portal-stat__label">Balance</span>
+                      <span className="portal-stat__value">$570.00</span>
+                      <span className="portal-stat__meta">Closing balance across the whole ledger</span>
+                    </div>
+                    <div className="portal-card portal-stat">
+                      <span className="portal-stat__label">Net movement</span>
+                      <span className="portal-stat__value">$570.00</span>
+                      <span className="portal-stat__meta">Every entry type, as the API reported it</span>
+                    </div>
+                  </div>
+
+                  <div className="portal-table-wrap" role="region" aria-label="Sample ledger statement" tabIndex={0}>
+                    <table className="portal-table">
+                      <caption className="visually-hidden">Sample ledger statement</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col" data-sticky>Date</th>
+                          <th scope="col">Entry</th>
+                          <th scope="col" className="num">Amount</th>
+                          <th scope="col" className="num">Balance</th>
+                          <th scope="col">Reference</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td data-sticky>02 Feb 2026</td>
+                          <td><span className="portal-badge portal-badge--active">Sale</span></td>
+                          <td className="num strong">$1,800.00</td>
+                          <td className="num">$1,800.00</td>
+                          <td><span className="mono">sale-2411</span></td>
+                        </tr>
+                        <tr>
+                          <td data-sticky>02 Feb 2026</td>
+                          <td><span className="portal-badge portal-badge--pending">Commission</span></td>
+                          <td className="num strong">-$270.00</td>
+                          <td className="num">$1,530.00</td>
+                          <td><span className="mono">comm-2411</span></td>
+                        </tr>
+                        <tr>
+                          <td data-sticky>12 Feb 2026</td>
+                          <td><span className="portal-badge portal-badge--active">Sale</span></td>
+                          <td className="num strong">$2,400.00</td>
+                          <td className="num">$3,930.00</td>
+                          <td><span className="mono">sale-2440</span></td>
+                        </tr>
+                        <tr>
+                          <td data-sticky>12 Feb 2026</td>
+                          <td><span className="portal-badge portal-badge--pending">Commission</span></td>
+                          <td className="num strong">-$360.00</td>
+                          <td className="num">$3,570.00</td>
+                          <td><span className="mono">comm-2440</span></td>
+                        </tr>
+                        <tr>
+                          <td data-sticky>20 Feb 2026</td>
+                          <td><span className="portal-badge portal-badge--sold">Payout</span></td>
+                          <td className="num strong">-$3,000.00</td>
+                          <td className="num">$570.00</td>
+                          <td><span className="mono">PO-0091</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <p className="portal-card__sub">
+                    Payouts are arranged by the house. This screen reports the ledger and never
+                    initiates a payout.
+                  </p>
+                </section>
+              </>
+            )}
           </div>
 
           <p className="console-sheet__notice">

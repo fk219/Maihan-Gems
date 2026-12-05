@@ -1,10 +1,12 @@
 /**
  * apps/web/src/components/mgh/operator/admin-api.ts
  *
- * The console's one client for the `/api/v1/admin/**` surface. It follows the
- * fetch pattern the mounted console already uses for `/api/fresh/**` (same
- * origin, no store, JSON) and adds the one thing the v1 envelope needs: the
- * `{ data, meta }` unwrap and the `{ error: { message } }` refusal message.
+ * The console's one client for the `/api/v1/**` surfaces it reads: `/admin/**`
+ * for the operator screens and `/vendor/**` for the partner settlement screens.
+ * It follows the fetch pattern the mounted consoles already use for
+ * `/api/fresh/**` (same origin, no store, JSON) and adds the one thing the v1
+ * envelope needs: the `{ data, meta }` unwrap and the `{ error: { message } }`
+ * refusal message.
  *
  * It is a transport helper only. It holds no capability check and no business
  * rule: the server decides, and a refusal is returned to the screen verbatim
@@ -12,6 +14,8 @@
  */
 export interface AdminApiMeta {
   readonly total?: number;
+  /** A decimal string when the endpoint's `total` is money, not a count. */
+  readonly totalText?: string;
   readonly limit?: number;
   readonly offset?: number;
   readonly open?: number;
@@ -37,6 +41,7 @@ function readMeta(value: unknown): AdminApiMeta | null {
   if (!isRecord(value)) return null;
   const meta: AdminApiMeta = {
     total: numeric(value['total']),
+    totalText: typeof value['total'] === 'string' ? value['total'] : undefined,
     limit: numeric(value['limit']),
     offset: numeric(value['offset']),
     open: numeric(value['open']),
@@ -89,3 +94,10 @@ export async function adminApi<T>(
     return { ok: false, status: 0, message: 'The service is unreachable.' };
   }
 }
+
+/**
+ * The same transport under the name the vendor screens read. One client, not
+ * two: the envelope, the refusal message and the unreachable case belong to the
+ * console, and splitting them per module would let them drift.
+ */
+export const consoleApi = adminApi;

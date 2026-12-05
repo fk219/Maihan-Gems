@@ -5,12 +5,15 @@ import { MediaImage } from '@/components/mgh/ui/MediaImage';
 import type { LucideIcon } from 'lucide-react';
 import {
   AlertCircle, ArrowUpRight, Bell, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck,
-  Clock, CreditCard, DollarSign, Eye, EyeOff, Gem, ImagePlus, LayoutDashboard,
-  LogOut, Menu, MoreVertical, PanelLeftClose, Moon, Package, PackageSearch, Plus, PlusCircle, Search,
-  Settings, Sun, Trash2, TrendingDown, TrendingUp, XCircle,
+  Clock, CreditCard, DollarSign, Eye, EyeOff, Gem, ImagePlus,
+  LogOut, Menu, MoreVertical, PanelLeftClose, Moon, Package, Plus, PlusCircle, Search,
+  Sun, Trash2, TrendingDown, TrendingUp, XCircle,
 } from 'lucide-react';
 import { EmptyState } from '../../system/EmptyState.js';
 import { ConsoleSkeleton } from './ConsoleSkeleton.js';
+import { VENDOR_NAV, type VendorTab } from './vendor-nav.js';
+import { VendorOrdersScreen } from './screens/VendorOrdersScreen.js';
+import { VendorStatementScreen } from './screens/VendorStatementScreen.js';
 
 const badgeClass = (status: string) => {
   if (['ACTIVE', 'APPROVED'].includes(status)) return 'portal-badge portal-badge--active';
@@ -20,7 +23,7 @@ const badgeClass = (status: string) => {
   return 'portal-badge portal-badge--draft';
 };
 
-type Tab = 'overview' | 'analytics' | 'submissions' | 'inventory' | 'new' | 'settings';
+type Tab = VendorTab;
 type SubTab = 'all' | 'APPROVED' | 'SUBMITTED' | 'HOLD' | 'REJECTED';
 type Kind = 'gemstone' | 'setting' | 'product';
 
@@ -66,22 +69,7 @@ const CHART_RANGES: Record<ChartRange, { label: string; previousLabel: string; t
   month: { label: 'This month', previousLabel: 'Last month', tab: 'Month', days: 30 },
 };
 
-const NAV_GROUPS: Array<{ head: string; items: Array<{ id: Tab; label: string; icon: LucideIcon }> }> = [
-  {
-    head: 'Shop',
-    items: [
-      { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-      { id: 'analytics', label: 'Sales', icon: TrendingUp },
-      { id: 'submissions', label: 'My Submissions', icon: PackageSearch },
-      { id: 'inventory', label: 'Live Inventory', icon: Package },
-      { id: 'new', label: 'Add Product', icon: PlusCircle },
-    ],
-  },
-  {
-    head: 'Support',
-    items: [{ id: 'settings', label: 'Settings', icon: Settings }],
-  },
-];
+const NAV_GROUPS = VENDOR_NAV;
 
 const statusLabel = (status: string) => STATUS_LABELS[status] ?? status.replaceAll('_', ' ').toLowerCase();
 
@@ -1458,6 +1446,10 @@ export default function VendorPortalApp() {
             </div>
           </div>
         ) : null}
+
+        {tab === 'orders' ? <VendorOrdersScreen /> : null}
+
+        {tab === 'statement' ? <VendorStatementScreen /> : null}
 
         {tab === 'submissions' ? (
           <div className="portal-section">
