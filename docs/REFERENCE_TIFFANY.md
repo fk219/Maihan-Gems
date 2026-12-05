@@ -47,9 +47,11 @@ Measured anchors:
 - The PLP grid is **full-bleed with a 24 px margin** (1392 px of 1440), not the 1200 column.
   Listing pages are wider than editorial pages. This is the single most important proportion.
 
-**Our translation:** `--ed-max: 1200px` for text; `--ed-margin: clamp(16px, 1.7vw, 25px)` for
-image bands and listings; `--ed-gutter: clamp(8px, 1.7vw, 24px)`. At 1440 this yields
-120 px auto margins on text and 24 px on media.
+**Our translation:** `--ed-max: 1200px` for text; `--ed-wide-max: 1390px` for media
+and listings; `--ed-margin: clamp(16px, 1.7vw, 25px)`; `--ed-gutter: clamp(8px, 1.7vw, 24px)`.
+At 1440 this yields 120 px auto margins on text, 24 px on media, and a listing grid of
+**1390 px** whose 3-up cards are **447 px** against the reference's 448 px, on the same
+24 px gutter.
 
 ---
 
@@ -102,11 +104,13 @@ Two families, one job each: a high-contrast serif for display and card names, a 
 sans for body, labels and buttons. **No display weight above 500.** The display's tracking is
 negative at every size and the labels' is positive; nothing else is tracked.
 
-Our families stay **Montserrat** (display) and **Manrope** (body) — ADR-030. Montserrat is
-wider than the reference serif, so the scale is set one step smaller than the reference at
-equal column width, and the tracking is kept at the reference's proportional values:
-`-0.04em` display, `+0.14em` label (our existing label tracking, which is wider than the
-reference's 0.08em because Manrope's 11 px caps read tighter).
+Our families stay **Montserrat** (display) and **Manrope** (body) — ADR-030. The
+display scale is set to the reference's own 52 px at 1440 and its tracking to
+`-0.04em`, so the heading occupies the same optical width as the reference's
+serif; the leading is 1.08 instead of the reference's 1.10 because Montserrat's
+larger x-height already fills the line. Labels keep our existing `0.14em`
+tracking (wider than the reference's 0.08em) because Manrope's 11 px caps read
+tighter than the reference's sans.
 
 ---
 
@@ -129,7 +133,8 @@ second screen holds **five** product tiles. The 3-up band holds **three**. The 6
 row, and at 390 **two**.
 
 **Our translation:** hero untouched; listing and strip media **1:1**; editorial band media
-**16:15** on desktop and **1:1** stacked; two-up media **7:5**.
+**16:15** on desktop (720 × 675, the reference's exact half) and **1:1** stacked; two-up
+media **7:5** (588 × 420 at 1440).
 
 ---
 
