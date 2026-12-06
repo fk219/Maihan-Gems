@@ -21,16 +21,17 @@ const BASE = process.env['BASE_URL'] ?? 'http://localhost:3100';
 const WIDTH = Number(process.env['WIDTH'] ?? 1440);
 const OUT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  process.env['OUT_DIR'] ?? '../../../docs/design-shots/v9/sections',
+  process.env['OUT_DIR'] ?? '../../../docs/design-shots/v11/sections',
 );
 const SELECTORS = [
-  ['gallery', '.v9-gallery'],
-  ['dyo', '.v9-dyo'],
-  ['ai', '.v9-gemologist'],
-  ['certificate', '.v9-certificate'],
-  ['atelier', '.v9-atelier'],
-  ['vendor', '.v9-vendor'],
-  ['close', '.v9-close'],
+  ['marquee', '.v11-marquee'],
+  ['collection', '.v11-collection__head'],
+  ['atelier', '.v11-atelier__grid'],
+  ['dyo', '.v11-dyo'],
+  ['certificate', '.v11-cert__grid'],
+  ['gemologist', '.v11-gem'],
+  ['tryon', '.v11-tryon__grid'],
+  ['close', '.v11-close'],
 ];
 
 mkdirSync(OUT, { recursive: true });
@@ -55,6 +56,21 @@ await page.evaluate(async () => {
   await new Promise((resolve) => setTimeout(resolve, 200));
 });
 await page.waitForTimeout(500);
+
+// Freeze the v11 scroll-driven entrances at their settled state for the plate;
+// a reader sees the settled section once it has entered. The live page is
+// untouched.
+await page.addStyleTag({
+  content: `
+    .v11-enter,
+    .v11-enter-media {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  `,
+});
 
 // Remove the fixed chrome from the plate without changing the section layout.
 await page.addStyleTag({
