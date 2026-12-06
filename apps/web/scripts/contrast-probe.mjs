@@ -22,20 +22,25 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:3108';
 
 const TARGETS = [
   ['hero lede', '.mh6-hero__lede'],
-  ['gallery caption', '.v9-gallery__caption'],
-  ['gallery origin', '.v9-gallery__origin'],
-  ['gallery cert', '.v9-gallery__cert'],
-  ['gallery title', '.v9-gallery__title'],
-  ['dyo caption', '.v9-dyo__caption'],
-  ['dyo step copy', '.v9-step__copy'],
-  ['ai fact body', '.v9-gemologist__facts dd'],
-  ['ai caption', '.v9-gemologist__caption'],
-  ['certificate note', '.v9-certificate__note'],
-  ['certificate fact', '.v9-certificate__facts dd'],
-  ['atelier meta', '.v9-atelier__meta'],
-  ['atelier spec', '.v9-atelier__row-spec'],
-  ['vendor note', '.v9-vendor__note'],
-  ['close action', '.v9-close__action'],
+  ['marquee name', '.v11-marquee__name'],
+  ['marquee meta', '.v11-marquee__meta'],
+  ['collection caption', '.v11-collection__figcap-inner'],
+  ['atelier name', '.v11-atelier__name'],
+  ['atelier meta', '.v11-atelier__meta'],
+  ['atelier line', '.v11-atelier__copy .v11-line'],
+  ['dyo statement', '.v11-dyo .v11-statement'],
+  ['dyo line', '.v11-dyo .v11-line'],
+  ['dyo caption', '.v11-dyo__figure figcaption'],
+  ['certificate label', '.v11-cert__facts dt'],
+  ['certificate value', '.v11-cert__facts dd'],
+  ['certificate caption', '.v11-cert__figure figcaption'],
+  ['gem statement', '.v11-gem .v11-statement'],
+  ['gem line', '.v11-gem .v11-line'],
+  ['gem caption', '.v11-gem__figcap'],
+  ['tryon caption', '.v11-tryon__copy .v11-caption'],
+  ['tryon figcaption', '.v11-tryon__figcap'],
+  ['close statement', '.v11-close .v11-statement'],
+  ['close action label', '.v11-close__label'],
 ];
 
 const browser = await chromium.launch();
@@ -56,6 +61,14 @@ await page.waitForTimeout(500);
 await page.addStyleTag({
   content: `
     .mh6-hero__light { animation: none !important; }
+    .v11-marquee__track { animation: none !important; }
+    .v11-enter,
+    .v11-enter-media {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
     .demo-content-badge,
     .ai-concierge-trigger,
     [data-testid='scroll-to-top-button'],

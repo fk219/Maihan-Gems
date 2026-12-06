@@ -188,7 +188,22 @@ const results = [];
  * the image and which axe composites into false contrast failures (it reported
  * white-on-white for a solid black CTA). The capture must show the page a
  * reader actually gets.
+ *
+ * The v11 homepage adds scroll-driven entrances (animation-timeline: view()).
+ * They are reversible, so after the walk they are frozen at their settled
+ * state — what a reader sees once a section has entered — for the audit and
+ * the capture only. The live page is untouched.
  */
+const FREEZE_SDAS = `
+  .v11-enter,
+  .v11-enter-media {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+`;
+
 async function settleReveals(page) {
   await page.evaluate(async () => {
     const step = Math.max(window.innerHeight * 0.75, 360);
@@ -200,6 +215,7 @@ async function settleReveals(page) {
     window.scrollTo(0, 0);
     await new Promise((resolve) => setTimeout(resolve, 150));
   });
+  await page.addStyleTag({ content: FREEZE_SDAS });
   await page.waitForTimeout(650);
 }
 
