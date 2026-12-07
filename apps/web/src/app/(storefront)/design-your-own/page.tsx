@@ -64,7 +64,7 @@ const DYOJ_SUBCATEGORY_CREATIONS = [
     name: 'Custom Engagement & Solitaire Rings',
     material: 'Loose Stone + Ring Setting',
     carat: 'Platinum 950 & 18k Gold',
-    price: 5850,
+    price: 0,
     image: '/mgh/images/elysian-ring.jpg',
     href: '#dyoj-studio',
   },
@@ -73,7 +73,7 @@ const DYOJ_SUBCATEGORY_CREATIONS = [
     name: 'Custom Gemstone Pendants',
     material: 'Loose Stone + Necklace Bail',
     carat: '18k Yellow, Rose & White Gold',
-    price: 4900,
+    price: 0,
     image: '/mgh/images/verdant-drop.jpg',
     href: '#dyoj-studio',
   },
@@ -82,7 +82,7 @@ const DYOJ_SUBCATEGORY_CREATIONS = [
     name: 'Custom Stud & Drop Earrings',
     material: 'Matched Stones + Earring Mounts',
     carat: 'Martini & Leverback Styles',
-    price: 4200,
+    price: 0,
     image: '/mgh/images/gems/earrings-pair.jpg',
     href: '#dyoj-studio',
   },
@@ -338,18 +338,25 @@ export default async function DesignYourOwnPage(props: PageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {DYOJ_SUBCATEGORY_CREATIONS.map((card) => (
-              <ProductCard
-                key={card.name}
-                category={card.kicker}
-                name={card.name}
-                material={card.material}
-                carat={card.carat}
-                price={card.price}
-                image={card.image}
-                href={card.href}
-              />
-            ))}
+            {DYOJ_SUBCATEGORY_CREATIONS.map((card, index) => {
+              // Category photography comes from a real setting in the DYOJ
+              // pool when one exists; the fixture image is only a fallback.
+              const category = ['ring', 'pendant', 'earrings'][index];
+              const realImage = settings.find((s) => s.category === category && s.images[0])?.images[0];
+              return (
+                <ProductCard
+                  key={card.name}
+                  category={card.kicker}
+                  name={card.name}
+                  material={card.material}
+                  carat={card.carat}
+                  price={0}
+                  image={realImage ?? card.image}
+                  href={card.href}
+                  disableAcquire
+                />
+              );
+            })}
           </div>
         </div>
       </section>

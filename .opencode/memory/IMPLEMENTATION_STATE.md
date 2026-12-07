@@ -2011,6 +2011,22 @@ contains only `maihan_dev` plus Neon's internal `postgres` database.
   submissions; Starlanka 5,303 lifetime / 5,272 live). fresh-api tests
   **58/58** passed after consolidation.
 
+**2026-12-07 RUNTIME RESTORED AND STOREFRONT POLISH CONTINUED.**
+- After the environment restart both servers were brought back against
+  `maihan_dev`: fresh-api on `127.0.0.1:3010`, web on `http://localhost:3000`.
+- The DYO landing's three editorial category cards no longer show fabricated
+  prices; they use a real setting image from the DYO pool when available and
+  display "Price on request".
+- The full checkout path was exercised with a real stone: cart → address →
+  `MG-2026-727696` → secure-payment step. The test order, its cart, order
+  item, reservation and event were then removed, and the stone was restored
+  to ACTIVE; `fresh.orders` and `fresh.carts` are back to 0 rows.
+- Storefront smoke pass: 19 routes returned 200 (`/`, `/gemstones`, `/browse`,
+  `/settings`, `/jewellery`, `/products`, `/pairs`, `/design-your-own`,
+  `/cart`, `/checkout/order-summary`, `/account`, `/favorites`, `/compare`,
+  `/search`, `/contact`, `/ai-gemologist`, `/about`, `/varieties`, `/shop`).
+- Database state remains `maihan_dev` only (plus Neon's internal `postgres`).
+
 Next: complete the `maihangems.com` nameserver change for the production media
 domain, then continue storefront polish on the complete 8,044-row catalogue.
 Certificates remain deferred until a number or a private document is available.
